@@ -84,7 +84,7 @@
     .release-notes-list { max-width: 44rem; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.94rem; color: var(--stone); }
     .liner-notes-box-wrap { width: 100%; max-width: 40rem; display: flex; flex-direction: column; gap: 0.5rem; }
     .liner-notes-box { width: 100%; max-width: 40rem; min-height: 7.5rem; resize: vertical; overflow-y: auto; background: rgba(13, 13, 13, 0.85); color: var(--chalk); border: 1px solid rgba(241, 241, 238, 0.4); padding: 0.7rem 0.8rem; font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-size: 1rem; line-height: 1.5; letter-spacing: -0.01em; }
-    .section-green { background: var(--neon); color: var(--ink); padding: var(--side-pad); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+    .section-green { background: #f7f5ef; color: var(--ink); padding: var(--side-pad); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
     .spec-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(1.25rem, 3vw, 3rem); align-items: start; }
     .spec-tables-col { display: flex; flex-direction: column; gap: 1.75rem; }
     .spec-table { width: 100%; border-collapse: collapse; }
@@ -95,15 +95,21 @@
     .spec-table td:last-child { width: 62%; }
     .spec-value-inline { display: inline-flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
     .copy-id-btn { min-height: 36px; background: var(--ink); color: var(--neon); border: 0; padding: 0.3rem 0.7rem; cursor: pointer; }
-    .portal-box { border: 1px solid var(--ink); padding: clamp(1rem, 2.2vw, 1.5rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.15rem; background: rgba(0, 255, 31, 0.35); }
+    .portal-box { border: 1px solid var(--ink); padding: clamp(1rem, 2.2vw, 1.5rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.15rem; background: #f1f1ee; }
     .portal-title { margin: 0; font-size: clamp(1.85rem, 4vw, 3.4rem); line-height: 0.95; letter-spacing: -0.035em; }
     .portal-link-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 48px; background: var(--ink); color: var(--neon); text-decoration: none; padding: 0.9rem 1.15rem; transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }
     .portal-link-btn:hover, .portal-link-btn:focus-visible { background: var(--chalk); color: var(--ink); }
     .footer { background: var(--ink); color: var(--chalk); padding: var(--side-pad) var(--side-pad) max(var(--side-pad), env(safe-area-inset-bottom)); }
     @media (max-width: 1024px) { .ss-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .feature-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 759px) { body { font-size: 16px; } .field-layer { padding-left: var(--side-pad); padding-right: var(--side-pad); } .hero-actions { flex-direction: column; } .btn-neon-primary, .btn-ghost-chalk { width: 100%; } .ss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ss-grid .ss-card:last-child { grid-column: 1 / -1; } .ss-grid .ss-card:last-child .ss-img-wrap { aspect-ratio: 16 / 10; } .feature-matrix, .stats-grid, .spec-layout { grid-template-columns: 1fr; } .feature-cell { border-right: none; } .booklet-controls { justify-content: stretch; } .seg-control { max-width: none; width: 100%; } .copy-booklet-btn { width: 100%; } .booklet-line--ears { margin-left: 10%; } }
+    @media (max-width: 759px) { body { font-size: 16px; } .field-layer { padding-left: var(--side-pad); padding-right: var(--side-pad); } .hero-actions { flex-direction: column; } .btn-neon-primary, .btn-ghost-chalk { width: 100%; } .ss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ss-grid .ss-card:last-child .ss-img-wrap { aspect-ratio: 9 / 16; } .feature-matrix, .stats-grid, .spec-layout { grid-template-columns: 1fr; } .feature-cell { border-right: none; } .booklet-controls { justify-content: stretch; } .seg-control { max-width: none; width: 100%; } .copy-booklet-btn { width: 100%; } .booklet-line--ears { margin-left: 10%; } }
     @media (prefers-reduced-motion: reduce) { .hero-wordmark { opacity: 1; transform: none; animation: none; } .reveal-item, .lede-word { opacity: 1; transform: none; transition: none; } }
   </style>
+  
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230d0d0d%27/%3E%3Crect x=%2712%27 y=%2714%27 width=%2710%27 height=%2736%27 rx=%275%27 fill=%27%23f1f1ee%27/%3E%3Crect x=%2727%27 y=%2710%27 width=%2710%27 height=%2744%27 rx=%275%27 fill=%27%2300ff1f%27/%3E%3Crect x=%2742%27 y=%2718%27 width=%2710%27 height=%2728%27 rx=%275%27 fill=%27%23f1f1ee%27/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0d0d0d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230d0d0d%27/%3E%3Crect x=%2712%27 y=%2714%27 width=%2710%27 height=%2736%27 rx=%275%27 fill=%27%23f1f1ee%27/%3E%3Crect x=%2727%27 y=%2710%27 width=%2710%27 height=%2744%27 rx=%275%27 fill=%27%2300ff1f%27/%3E%3Crect x=%2742%27 y=%2718%27 width=%2710%27 height=%2728%27 rx=%275%27 fill=%27%23f1f1ee%27/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230d0d0d%27/%3E%3Crect x=%2712%27 y=%2714%27 width=%2710%27 height=%2736%27 rx=%275%27 fill=%27%23f1f1ee%27/%3E%3Crect x=%2727%27 y=%2710%27 width=%2710%27 height=%2744%27 rx=%275%27 fill=%27%2300ff1f%27/%3E%3Crect x=%2742%27 y=%2718%27 width=%2710%27 height=%2728%27 rx=%275%27 fill=%27%23f1f1ee%27/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0d0d0d" />
 </head>
 <body>
   <div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
@@ -198,6 +204,7 @@
             <tr><td>Release Portal</td><td><span class="spec-value-inline"><span id="edition-id-value">https://abdultafeem.github.io/Veyraq-Releases/</span><button class="copy-id-btn mono-caps" type="button" id="copy-id-btn">Copy</button></span></td></tr>
             <tr><td>Version</td><td id="spec-version-cell">5.7.3</td></tr>
             <tr><td>Captures Included</td><td>5 PNG Screenshots (085034 - 085118)</td></tr>
+              <tr><td>Copyright</td><td>© 2026 Veyraq · All rights reserved.</td></tr>
           </tbody></table>
           <table class="spec-table mono-caps" aria-label="Highlights"><tbody>
             <tr><td>Mixes</td><td>Your Spatial Mix, Kitty Spatial Mix &amp; Your Mix</td></tr>
@@ -214,7 +221,7 @@
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="strip-row mono-caps"><span class="bullet-label">Veyraq / Releases</span><a class="nav-link bullet-label" href="https://abdultafeem.github.io/Veyraq-Releases/" target="_blank" rel="noopener">Veyraq-Releases Portal</a></div></footer>
+  <footer class="footer"><div class="strip-row mono-caps"><span class="bullet-label">© 2026 Veyraq · All rights reserved.</span><span class="bullet-label">Veyraq App Showcase</span><a class="nav-link bullet-label" href="https://abdultafeem.github.io/Veyraq-Releases/" target="_blank" rel="noopener">Veyraq-Releases Portal</a></div></footer>
   <script type="importmap">{"imports":{"lenis":"https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.mjs"}}</script>
   <script type="module">
     import Lenis from "lenis";
