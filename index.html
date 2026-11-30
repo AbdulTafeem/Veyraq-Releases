@@ -1,1613 +1,258 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Veyraq Music — Refracted Through Liquid Glass | Made by Tafeem</title>
-  <meta name="description" content="Download Veyraq Music v5.7.3 for Android. Engineered with Real iOS 26 Liquid Glass optics and Material 3 Expressive design. Made by Tafeem (@AbdulTafeem)." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Veyraq Music — Refracted Through Liquid Glass | Made by Tafeem" />
-  <meta property="og:description" content="Ad-free, 120Hz Android music & media experience with iOS 26 Liquid Glass optics, In-App Auto-Updater, and Material 3 Expressive design." />
-  <meta property="og:url" content="https://abdultafeem.github.io/Veyraq-Releases/" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#050507" />
-  <!-- Ultra-Premium 4K-Style Liquid Glass Squircle Browser Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='32' fill='%23070913'/%3E%3Crect x='26' y='44' width='18' height='48' rx='9' fill='%23101528' stroke='%23FF5436' stroke-width='3'/%3E%3Crect x='55' y='26' width='18' height='68' rx='9' fill='%23101528' stroke='%23E0E7FF' stroke-width='3.2'/%3E%3Crect x='84' y='36' width='18' height='54' rx='9' fill='%23101528' stroke='%2338BDF8' stroke-width='3'/%3E%3C/svg%3E" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Veyraq â€” Releases & Overview</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700;1,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-pure: #FFFFFF;
-      --bg-alabaster: #FAFAFA;
-      --bg-warm-tint: #FFF7F5;
-      --ink-espresso: #2D1814;
-      --ink-slate: #111827;
-      --accent-coral: #FF6B3D;
-      --accent-cobalt: #25529B;
-      --glass-border: rgba(255, 255, 255, 0.85);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      background-color: #FFFFFF;
-      color: var(--ink-slate);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: hidden;
-      margin: 0;
-    }
-
-    .font-serif-editorial {
-      font-family: 'Playfair Display', Georgia, serif;
-    }
-
-    .font-mono-code {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* Soft Daylight Aurora Orbs */
-    .daylight-orb {
-      position: fixed;
-      border-radius: 9999px;
-      filter: blur(110px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.55;
-      animation: floatDaylight 20s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatDaylight {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(35px, -25px, 0) scale(1.06); }
-      100% { transform: translate3d(-25px, 20px, 0) scale(0.96); }
-    }
-
-    /* Crisp White iOS 26 Liquid Glass Surface */
-    .liquid-glass-white {
-      position: relative;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.86) 0%,
-        rgba(255, 250, 248, 0.72) 52%,
-        rgba(240, 246, 255, 0.78) 100%
-      );
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow:
-        0 18px 45px -10px rgba(45, 24, 20, 0.08),
-        0 4px 16px -2px rgba(37, 82, 155, 0.05),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
-        inset 0 -1px 1px rgba(45, 24, 20, 0.04);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.35s ease;
-    }
-
-    .liquid-glass-white::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 1) 0%,
-        rgba(255, 107, 61, 0.22) 45%,
-        rgba(37, 82, 155, 0.22) 80%,
-        rgba(255, 255, 255, 0.9) 100%
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    .liquid-glass-white:hover {
-      box-shadow:
-        0 26px 60px -12px rgba(45, 24, 20, 0.13),
-        0 8px 24px -4px rgba(255, 107, 61, 0.10),
-        inset 0 1.5px 2px rgba(255, 255, 255, 1);
-    }
-
-    /* Interactive Specular Spotlight */
-    .spotlight-surface {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .spotlight-surface::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        380px circle at var(--card-x, 50%) var(--card-y, 50%),
-        rgba(255, 107, 61, 0.08),
-        transparent 65%
-      );
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-      border-radius: inherit;
-    }
-
-    .spotlight-surface:hover::after {
-      opacity: 1;
-    }
-
-    /* Expressive Gradient Typography */
-    .text-lumina-gradient {
-      background: linear-gradient(125deg, #2D1814 0%, #FF6B3D 45%, #25529B 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-size: 180% auto;
-      animation: gradientFlow 9s ease-in-out infinite alternate;
-    }
-
-    @keyframes gradientFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
-    }
-
-    /* 3D Phone Frame Perspective */
-    .phone-stage {
-      perspective: 1500px;
-    }
-
-    .phone-bezel-silver { position: relative; padding: 3px !important; border-radius: 46px !important; background: linear-gradient(135deg, #B55872 0%, #6E253A 18%, #2B0B14 48%, #4F1727 76%, #9E4760 100%) !important; border: 1px solid rgba(242, 164, 186, 0.65) !important; box-shadow: 0 36px 76px -18px rgba(32, 7, 14, 0.45), 0 10px 24px -6px rgba(0, 0, 0, 0.22), inset 0 1px 1.5px rgba(255, 228, 236, 0.75), inset 0 -1px 1.5px rgba(255, 196, 214, 0.35), inset 0 0 0 1px rgba(180, 88, 114, 0.4) !important; } .phone-bezel-silver::before { content: ""; position: absolute; left: -2.5px; top: 86px; width: 2.5px; height: 20px; border-radius: 3px 0 0 3px; background: linear-gradient(180deg, #B55872, #3A101C); box-shadow: 0 32px 0 #5E1E30, 0 66px 0 #5E1E30; pointer-events: none; } .phone-bezel-silver::after { content: ""; position: absolute; right: -2.5px; top: 118px; width: 2.5px; height: 46px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #B55872, #3A101C); box-shadow: 0 78px 0 rgba(168, 76, 102, 0.85); pointer-events: none; } .phone-bezel-silver > div { border-radius: 43px !important; border: 3.5px solid #060608 !important; position: relative; overflow: hidden; box-shadow: inset 0 0 0 0.75px rgba(255, 225, 234, 0.22); }  
-
-    /* Scalloped 12-Point Star Mask (Editorial Player) */
-    .scalloped-star {
-      clip-path: polygon(
-        50% 0%, 61% 10%, 75% 7%, 80% 20%, 93% 25%, 90% 39%,
-        100% 50%, 90% 61%, 93% 75%, 80% 80%, 75% 93%, 61% 90%,
-        50% 100%, 39% 90%, 25% 93%, 20% 80%, 7% 75%, 10% 61%,
-        0% 50%, 10% 39%, 7% 25%, 20% 20%, 25% 7%, 39% 10%
-      );
-    }
-
-    /* Scroll Reveal Motion Choreography */
-    .reveal-up {
-      opacity: 0;
-      transform: translateY(28px) scale(0.985);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal-up.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Subtle Architectural Dot Grid */
-    .bg-dot-matrix {
-      background-image: radial-gradient(rgba(45, 24, 20, 0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, #000 35%, transparent 100%);
-    }
-
-    /* Custom Range Slider */
-    input[type="range"].daylight-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      background: rgba(45, 24, 20, 0.1);
-      height: 6px;
-      border-radius: 999px;
-      outline: none;
-    }
-
-    input[type="range"].daylight-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #FF6B3D;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 4px 14px rgba(255, 107, 61, 0.45);
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    input[type="range"].daylight-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.16);
-    }
+    @font-face { font-family: "Bricolage Grotesque"; src: url("https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl6AYRj_x9PpZBM1GIInHWVyNJ.woff2") format("woff2"); font-weight: 400; font-style: normal; font-stretch: 75% 100%; font-display: swap; }
+    @font-face { font-family: "IBM Plex Mono"; src: url("https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    :root { --ink: #0d0d0d; --chalk: #f1f1ee; --stone: #d8d5cd; --neon: #00ff1f; --card-dark: #1d1d1b; --light-bg: var(--chalk); --light-fg: var(--ink); --light-card-bg: var(--ink); --light-card-fg: var(--chalk); --light-rule: var(--ink); --ease: cubic-bezier(.2, .7, .1, 1); --side-pad: clamp(1rem, 2.2vw, 2rem); --scroll-progress: 0; }
+    @media (prefers-color-scheme: dark) { :root { --light-bg: var(--ink); --light-fg: var(--chalk); --light-card-bg: var(--card-dark); --light-card-fg: var(--chalk); --light-rule: var(--chalk); } }
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0; font-weight: 400; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--ink); color: var(--chalk); font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-variation-settings: "wdth" 92, "opsz" 32; font-size: 17px; line-height: 1.5; letter-spacing: -0.01em; overflow-x: clip; }
+    a, button, [tabindex], input, textarea { font-family: inherit; color: inherit; }
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible, textarea:focus-visible { outline: 3px solid var(--neon); outline-offset: 4px; }
+    .section-green a:focus-visible, .section-green button:focus-visible, .section-green [tabindex]:focus-visible, .section-green textarea:focus-visible { outline-color: var(--ink); }
+    .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 50; pointer-events: none; background: transparent; }
+    .progress-fill { width: 100%; height: 100%; background: var(--neon); transform-origin: left center; transform: scaleX(var(--scroll-progress)); will-change: transform; }
+    .mono-caps { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; line-height: 1.3; letter-spacing: -0.03em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+    .bullet-label { display: inline-flex; align-items: center; gap: 0.5em; }
+    .bullet-label::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; background: currentColor; flex: 0 0 auto; }
+    .strip-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .nav-links { display: inline-flex; align-items: center; gap: 1.75rem; }
+    .nav-link { position: relative; text-decoration: none; padding-bottom: 2px; }
+    .nav-link::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left center; transition: transform 0.4s var(--ease); }
+    .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+    .field-layer { position: absolute; inset: 0; padding: var(--side-pad); pointer-events: none; z-index: 1; overflow: hidden; }
+    .field-canvas { width: 100%; height: 100%; display: block; }
+    .section-content { position: relative; z-index: 2; }
+    .reveal-item { opacity: 0; transform: translateY(36px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--reveal-delay, 0s); }
+    .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+    .hero { position: relative; min-height: 100svh; background: var(--ink); color: var(--chalk); padding: var(--side-pad); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+    .hero-top { position: relative; z-index: 5; }
+    .hero-main { display: flex; flex-direction: column; gap: clamp(1.25rem, 3vw, 2.5rem); padding-top: 2rem; padding-bottom: 1.5rem; }
+    .hero-wordmark { margin: 0; font-size: clamp(4.5rem, 18vw, 18rem); line-height: 0.82; letter-spacing: -0.055em; color: var(--chalk); margin-left: -0.03em; opacity: 0; transform: translateY(30px); animation: heroRise 1.1s var(--ease) forwards; }
+    @keyframes heroRise { to { opacity: 1; transform: translateY(0); } }
+    .hero-sub { max-width: 58ch; font-size: clamp(1.05rem, 1.8vw, 1.45rem); line-height: 1.4; color: var(--stone); margin: 0; }
+    .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .btn-neon-primary { display: inline-flex; align-items: center; gap: 0.75rem; background: var(--neon); color: var(--ink); text-decoration: none; padding: 0.95rem 1.4rem; border: 1px solid var(--neon); cursor: pointer; transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease); }
+    .btn-neon-primary:hover, .btn-neon-primary:focus-visible { background: var(--ink); color: var(--neon); transform: translateY(-2px); }
+    .btn-ghost-chalk { display: inline-flex; align-items: center; gap: 0.65rem; background: transparent; color: var(--chalk); text-decoration: none; padding: 0.95rem 1.25rem; border: 1px solid rgba(241, 241, 238, 0.35); transition: border-color 0.3s var(--ease), color 0.3s var(--ease); }
+    .btn-ghost-chalk:hover, .btn-ghost-chalk:focus-visible { border-color: var(--neon); color: var(--neon); }
+    .hero-cta-bar { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; width: calc(100% + 2 * var(--side-pad)); margin-left: calc(-1 * var(--side-pad)); margin-bottom: calc(-1 * var(--side-pad)); padding: clamp(1.2rem, 2.4vw, 2rem); background: var(--neon); color: var(--ink); text-decoration: none; font-size: clamp(1.2rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: -0.02em; transition: background-color 0.35s var(--ease), color 0.35s var(--ease); }
+    .hero-cta-arrow { display: inline-block; margin: 0 1.25rem; transition: transform 0.35s var(--ease); }
+    .hero-cta-bar:hover, .hero-cta-bar:focus-visible { background: var(--ink); color: var(--neon); }
+    .hero-cta-bar:hover .hero-cta-arrow, .hero-cta-bar:focus-visible .hero-cta-arrow { transform: translate(4px, -4px); }
+    .section-about { position: relative; background: var(--light-bg); color: var(--light-fg); padding: var(--side-pad); display: flex; flex-direction: column; gap: clamp(2.5rem, 6vw, 5.5rem); }
+    .about-lede { margin: 0; font-size: clamp(1.9rem, 5.2vw, 5.2rem); line-height: 0.98; letter-spacing: -0.035em; color: var(--light-fg); }
+    .lede-word { display: inline-block; opacity: 0.14; transition: opacity 0.4s var(--ease); }
+    .lede-word.is-revealed { opacity: 1; }
+    .ss-gallery-block { display: flex; flex-direction: column; gap: 1rem; }
+    .ss-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--light-rule); border-top: 1px solid var(--light-rule); border-bottom: 1px solid var(--light-rule); }
+    .ss-card { background: var(--light-card-bg); color: var(--light-card-fg); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; margin: 0; }
+    .ss-img-wrap { width: 100%; aspect-ratio: 9 / 19.5; overflow: hidden; background: var(--ink); }
+    .ss-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .ss-meta { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; border-top: 1px solid rgba(241, 241, 238, 0.16); }
+    .ss-sub { color: var(--stone); font-size: 0.72rem; }
+    .feature-matrix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--light-rule); }
+    .feature-cell { padding: 1rem 0.85rem 1.6rem; border-right: 1px solid var(--light-rule); border-bottom: 1px solid var(--light-rule); display: flex; flex-direction: column; gap: 0.55rem; }
+    .feature-cell:nth-child(4n) { border-right: none; }
+    .feature-desc { margin: 0; font-size: 0.92rem; line-height: 1.45; opacity: 0.86; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--light-rule); }
+    .stat-card { background: var(--light-card-bg); color: var(--light-card-fg); min-height: clamp(13rem, 24vw, 22rem); padding: clamp(1rem, 2vw, 1.75rem); display: flex; flex-direction: column; justify-content: space-between; }
+    .stat-number { font-size: clamp(4.5rem, 12vw, 12rem); line-height: 0.85; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .stat-caption { max-width: 26ch; font-size: clamp(0.8rem, 1.3vw, 1.15rem); }
+    .booklet-section { position: relative; min-height: 100svh; background: var(--ink); color: var(--chalk); padding: var(--side-pad); display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; overflow: hidden; }
+    .booklet-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .booklet-controls { display: inline-flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .seg-control { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid rgba(241, 241, 238, 0.4); padding: 0.3rem; background: transparent; }
+    .seg-thumb { position: absolute; top: 0.3rem; bottom: 0.3rem; left: 0.3rem; width: calc((100% - 0.6rem) / 3); background: var(--chalk); transform: translateX(calc(var(--seg-idx, 0) * 100%)); transition: transform 0.3s var(--ease); pointer-events: none; }
+    .seg-btn { position: relative; z-index: 1; background: transparent; border: 0; padding: 0.35rem 0.85rem; color: var(--chalk); cursor: pointer; transition: color 0.3s var(--ease); }
+    .seg-btn[aria-selected="true"] { color: var(--ink); }
+    .copy-booklet-btn { background: var(--neon); color: var(--ink); border: 0; padding: 0.5rem 0.9rem; cursor: pointer; transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }
+    .copy-booklet-btn:hover, .copy-booklet-btn:focus-visible { background: var(--chalk); color: var(--ink); }
+    .booklet-headline-wrap { padding: clamp(1rem, 3vh, 2.5rem) 0; }
+    .booklet-line { display: block; font-size: clamp(3.8rem, 11vw, 10.5rem); line-height: 0.84; letter-spacing: -0.045em; }
+    .booklet-line--ears { margin-left: 18%; }
+    .booklet-bottom-grid { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+    .release-notes-list { max-width: 44rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.95rem; color: var(--stone); }
+    .liner-notes-box-wrap { width: 100%; max-width: 40rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .liner-notes-box { width: 100%; max-width: 40rem; min-height: 7.5rem; resize: vertical; overflow-y: auto; background: rgba(13, 13, 13, 0.8); color: var(--chalk); border: 1px solid rgba(241, 241, 238, 0.4); padding: 0.65rem 0.75rem; font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-size: 1.05rem; line-height: 1.5; letter-spacing: -0.01em; }
+    .section-green { background: var(--neon); color: var(--ink); padding: var(--side-pad); display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
+    .spec-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+    .spec-tables-col { display: flex; flex-direction: column; gap: 2rem; }
+    .spec-table { width: 100%; border-collapse: collapse; }
+    .spec-table tr { border-top: 1px solid var(--ink); }
+    .spec-table tr:last-child { border-bottom: 1px solid var(--ink); }
+    .spec-table td { padding: 0.75rem 0.5rem 0.75rem 0; vertical-align: middle; }
+    .spec-table td:first-child { width: 1fr; }
+    .spec-table td:last-child { width: 1.5fr; }
+    .spec-value-inline { display: inline-flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .copy-id-btn { background: var(--ink); color: var(--neon); border: 0; padding: 0.25rem 0.6rem; cursor: pointer; }
+    .portal-box { border: 1px solid var(--ink); padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; background: rgba(0, 255, 31, 0.35); }
+    .portal-title { margin: 0; font-size: clamp(2rem, 4.2vw, 3.6rem); line-height: 0.92; letter-spacing: -0.04em; }
+    .portal-link-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 0.75rem; background: var(--ink); color: var(--neon); text-decoration: none; padding: 0.9rem 1.15rem; transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }
+    .portal-link-btn:hover, .portal-link-btn:focus-visible { background: var(--chalk); color: var(--ink); }
+    .footer { background: var(--ink); color: var(--chalk); padding: var(--side-pad); }
+    @media (max-width: 980px) { .ss-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .feature-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 759px) { .field-layer { padding-left: var(--side-pad); padding-right: var(--side-pad); } .ss-grid, .feature-matrix, .stats-grid, .spec-layout { grid-template-columns: 1fr; } .feature-cell { border-right: none; } .seg-control { width: 100%; } .booklet-line--ears { margin-left: 8%; } }
+    @media (prefers-reduced-motion: reduce) { .hero-wordmark { opacity: 1; transform: none; animation: none; } .reveal-item, .lede-word { opacity: 1; transform: none; transition: none; } }
   </style>
-<style id="apple-daylight-polish">
-  :root {
-    --apple-bg: #FFFFFF;
-    --apple-gray: #F5F5F7;
-    --apple-ink: #1D1D1F;
-    --apple-sub: #6E6E73;
-    --apple-coral: #FF5436;
-    --apple-ease: cubic-bezier(0.28, 0.11, 0.32, 1);
-  }
-
-  html {
-    scroll-behavior: smooth;
-    background-color: #FFFFFF;
-  }
-
-  body {
-    background-color: #FFFFFF !important;
-    color: #1D1D1F !important;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif !important;
-    letter-spacing: -0.015em;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  /* Apple.com Sticky 48px Glass Header — ONLY place using backdrop-filter for 120fps scroll */
-  header, nav {
-    background: rgba(255, 255, 255, 0.8) !important;
-    backdrop-filter: saturate(180%) blur(20px) !important;
-    -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
-  }
-
-  /* Replace heavy blurred glass cards with Apple's solid #F5F5F7 / #FFFFFF Bento Surfaces */
-  .liquid-glass-white {
-    background: #F5F5F7 !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: 1px solid rgba(0, 0, 0, 0.04) !important;
-    border-radius: 28px !important;
-    box-shadow: none !important;
-    transform: translate3d(0, 0, 0);
-    transition: transform 0.65s var(--apple-ease), background-color 0.4s var(--apple-ease) !important;
-    will-change: transform;
-  }
-
-  .liquid-glass-white::before,
-  .liquid-glass-white::after {
-    display: none !important;
-  }
-
-  .liquid-glass-white:hover {
-    background: #EFEFF2 !important;
-    transform: translate3d(0, -4px, 0) scale(1.005) !important;
-    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08) !important;
-  }
-
-  /* Apple.com Typography Scale */
-  h1 {
-    font-weight: 700 !important;
-    letter-spacing: -0.035em !important;
-    line-height: 1.05 !important;
-    color: #1D1D1F !important;
-  }
-
-  h2 {
-    font-weight: 700 !important;
-    letter-spacing: -0.028em !important;
-    line-height: 1.1 !important;
-    color: #1D1D1F !important;
-  }
-
-  /* Apple Scroll-Reveal Glide */
-  .apple-reveal {
-    opacity: 0;
-    transform: translate3d(0, 28px, 0) scale(0.985);
-    transition: opacity 0.85s var(--apple-ease), transform 0.85s var(--apple-ease);
-    will-change: opacity, transform;
-  }
-
-  .apple-reveal.is-visible {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  
-</style>
-<meta property="og:title" content="Veyraq Music v5.7.3 — Refracted in Liquid Glass" /><meta property="og:description" content="120fps Liquid Glass, 8 Player Styles, Strict Snow White & OLED Black isolation, and 3D Plush Hello Kitty Cute Mode designed by Avnisha." /><meta property="og:image" content="https://abdultafeem.github.io/Veyraq-Releases/50-player-hero.png" /><style>html{scroll-behavior:smooth}#prom-bar{position:fixed;top:0;left:0;height:2.5px;width:0%;z-index:9999;background:linear-gradient(90deg,#FF5436,#F25287,#25529B);pointer-events:none;transition:width 80ms linear}nav a.nav-active{color:#FF5436!important;font-weight:800}</style></head>
-<div id="prom-bar"></div><body class="selection:bg-[#FF6B3D]/20 selection:text-[#2D1814]">
-
-  <!-- Soft Warm Alabaster & Cobalt Daylight Orbs -->
-  
-  
-  
-  <div class="fixed inset-0 bg-dot-matrix pointer-events-none z-0"></div>
-
-  <!-- FLOATING FROSTED WHITE LIQUID GLASS NAVBAR -->
-  <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6">
-    <nav class="max-w-5xl mx-auto liquid-glass-white rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between">
-      <!-- Ultra-Premium 4K-Style Liquid Glass Squircle & 3D Luminous Play-Ribbon Monogram -->
-      <a href="#" class="flex items-center gap-3.5 group">
-        <div class="relative w-11 h-11 rounded-[15px] flex items-center justify-center bg-gradient-to-br from-white via-[#FFF6F2] to-[#EAF1FF] border border-white shadow-[0_10px_24px_rgba(45,24,20,0.12),0_2px_8px_rgba(255,107,61,0.18),inset_0_2px_2.5px_rgba(255,255,255,1)] group-hover:scale-105 group-hover:rotate-[-2deg] transition-all duration-300">
-          <svg viewBox="0 0 128 128" class="w-9 h-9 lumina-emblem-3d" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="veyraqNav_bg" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#11162B" />
-      <stop offset="55%" stop-color="#070913" />
-      <stop offset="100%" stop-color="#0B0E1D" />
-    </linearGradient>
-    <linearGradient id="veyraqNav_rim" x1="10" y1="10" x2="118" y2="118" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FF785A" stop-opacity="0.85" />
-      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.85" />
-    </linearGradient>
-    <linearGradient id="veyraqNav_pillFill" x1="24" y1="24" x2="104" y2="104" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1C2442" />
-      <stop offset="100%" stop-color="#0B0F1F" />
-    </linearGradient>
-    <linearGradient id="veyraqNav_p1" x1="26" y1="42" x2="44" y2="92" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FF785A" />
-      <stop offset="100%" stop-color="#F43F5E" />
-    </linearGradient>
-    <linearGradient id="veyraqNav_p2" x1="55" y1="24" x2="73" y2="96" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="55%" stop-color="#C7D2FE" />
-      <stop offset="100%" stop-color="#38BDF8" />
-    </linearGradient>
-    <linearGradient id="veyraqNav_p3" x1="84" y1="34" x2="102" y2="90" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#818CF8" />
-    </linearGradient>
-  </defs>
-  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#veyraqNav_bg)" stroke="url(#veyraqNav_rim)" stroke-width="3.5" />
-  <rect x="26" y="44" width="18" height="48" rx="9" fill="url(#veyraqNav_pillFill)" stroke="url(#veyraqNav_p1)" stroke-width="3" />
-  <rect x="55" y="25" width="18" height="70" rx="9" fill="url(#veyraqNav_pillFill)" stroke="url(#veyraqNav_p2)" stroke-width="3.2" />
-  <rect x="84" y="36" width="18" height="54" rx="9" fill="url(#veyraqNav_pillFill)" stroke="url(#veyraqNav_p3)" stroke-width="3" />
-</svg>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
+  <header class="hero" id="top">
+    <div class="field-layer" data-seed="3" data-mode="hero"><canvas class="field-canvas"></canvas></div>
+    <div class="section-content hero-top">
+      <nav class="strip-row mono-caps" aria-label="Primary">
+        <span class="bullet-label">Veyraq / Releases</span>
+        <span class="bullet-label" id="hero-version-badge">v5.7.3 • Active Build</span>
+        <div class="nav-links">
+          <a class="nav-link" href="#about">Overview</a>
+          <a class="nav-link" href="#booklet">Release Notes</a>
+          <a class="nav-link" href="#spec">Spec</a>
         </div>
-        <div class="flex flex-col">
-          <span class="font-black text-[#2D1814] tracking-tight text-base leading-none">Veyraq</span>
-          <span class="text-[10px] font-bold text-[#FF6B3D] tracking-wider uppercase mt-0.5">Made by Tafeem</span>
-        </div>
-      </a>
-
-      <!-- Navigation Links -->
-      <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#5C4945]">
-        <a href="#screenshots" class="hover:text-[#2D1814] transition-colors">Screenshots</a>
-        <a href="#styles-wheel" class="hover:text-[#2D1814] transition-colors">8 Player Styles</a>
-        <a href="#optics" class="hover:text-[#2D1814] transition-colors">Liquid Optics</a>
-        <a href="#whats-new" class="hover:text-[#2D1814] transition-colors font-semibold text-[#F25287]">What's New</a> <a href="#download" class="hover:text-[#2D1814] transition-colors">Creator</a>
+      </nav>
+    </div>
+    <div class="section-content hero-main">
+      <h1 class="hero-wordmark">Veyraq</h1>
+      <p class="hero-sub">Spatial mixes, multi-style players, synced lyrics matching, and unified flagship icons across Veyraq and Lumia releases. Tap Download App to start downloading the build directly, or open the official release hub.</p>
+      <div class="hero-actions">
+        <a id="download-app-btn" class="btn-neon-primary mono-caps" href="https://abdultafeem.github.io/Veyraq-Releases/" download><span>Download App</span><span aria-hidden="true">&#8595;</span></a>
+        <a class="btn-ghost-chalk mono-caps" href="https://abdultafeem.github.io/Veyraq-Releases/" target="_blank" rel="noopener"><span>Release Portal &#8599;</span></a>
+        <a class="btn-ghost-chalk mono-caps" href="#booklet"><span>Read Release Notes</span></a>
       </div>
-
-      <!-- Primary CTA Pill -->
-      <div class="flex items-center gap-2.5">
-        <a href="#screenshots" class="px-4 sm:px-5 py-2.5 rounded-full bg-[#2D1814] text-white font-semibold text-xs sm:text-sm shadow-md hover:bg-[#42251F] transition active:scale-95 flex items-center gap-2"><span>Explore App ↓</span></a>
-      </div>
-    </nav>
+    </div>
+    <a id="bar-download-btn" class="section-content hero-cta-bar" href="https://abdultafeem.github.io/Veyraq-Releases/" download>
+      <span class="hero-cta-arrow" aria-hidden="true">&#8599;</span>
+      <span>Download Veyraq App â€” abdultafeem.github.io/Veyraq-Releases</span>
+      <span class="hero-cta-arrow" aria-hidden="true">&#8599;</span>
+    </a>
   </header>
-
-  <!-- HERO SECTION -->
-  <main class="relative z-10 pt-28 sm:pt-36 pb-20 px-4 sm:px-6">
-    <section class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-      <!-- Left Hero Copy -->
-      <div class="lg:col-span-7 text-center lg:text-left space-y-6 reveal-up is-visible">
-        <!-- Status & Creator Pill -->
-        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 px-4 py-1.5 rounded-full liquid-glass-white text-xs font-semibold text-[#2D1814]">
-          <span class="w-2 h-2 rounded-full bg-[#FF6B3D] animate-pulse"></span>
-          <span>v5.7.3 Release · 8.82 MB</span><span class="mx-1.5 opacity-40">|</span><span id="hero-total-downloads" class="font-extrabold text-[#FF5436]">67 Total Downloads</span>
-          <span class="text-[#2D1814]/25">•</span>
-          <span class="text-[#25529B] font-bold">Made by Tafeem</span>
-        </div>
-
-        <!-- Kinetic Display Headline -->
-        <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-black tracking-tight leading-[1.04] text-[#2D1814]">
-          Pure Sound, Refracted in <span class="text-lumina-gradient">Liquid Glass.</span>
-        </h1>
-
-        <!-- Subheadline -->
-        <p class="text-base sm:text-lg text-[#5C4945] max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-          An ultra-expressive Android music client uniting <strong class="text-[#2D1814] font-semibold">Real iOS 26 Liquid Glass</strong> AGSL optics, <strong class="text-[#2D1814] font-semibold">Material 3 Expressive</strong> shapes, and 8 interactive player themes.
-        </p>
-
-        <!-- Action Buttons -->
-        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-          <a href="#screenshots" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-[#FF6B3D] to-[#E85325] text-white font-bold text-sm sm:text-base shadow-[0_18px_38px_-10px_rgba(232,83,37,0.45)] hover:brightness-105 transition active:scale-95 flex items-center justify-center gap-3"><div class="text-left"><div class="leading-tight">Explore Veyraq v5.7.3 ↓</div><div class="text-[11px] font-medium text-white/90">120fps Liquid Glass · 8 Styles · Optics Lab · Kitty Mode</div></div></a>
-
-          <a href="#screenshots" class="w-full sm:w-auto px-6 py-4 rounded-2xl liquid-glass-white text-[#2D1814] font-bold text-sm sm:text-base hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
-            <span>Explore App Screens</span>
-            <svg class="w-4 h-4 text-[#FF6B3D]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </a>
-        </div>
-
-        <!-- Craft & Spec Highlights -->
-        <div class="grid grid-cols-3 gap-4 pt-5 max-w-lg mx-auto lg:mx-0 border-t border-[#2D1814]/10">
-          <div>
-            <div class="text-lg sm:text-xl font-extrabold text-[#2D1814]">8 Styles</div>
-            <div class="text-xs font-medium text-[#7A6560]">Interactive Player Wheel</div>
-          </div>
-          <div>
-            <div class="text-lg sm:text-xl font-extrabold text-[#25529B]">AGSL 13+</div>
-            <div class="text-xs font-medium text-[#7A6560]">iOS 26 Glass Refraction</div>
-          </div>
-          <div>
-            <div class="text-lg sm:text-xl font-extrabold text-[#FF6B3D]">Tafeem</div>
-            <div class="text-xs font-medium text-[#7A6560]">Creator & Developer</div>
-          </div>
+  <main>
+    <section class="section-about" id="about">
+      <div class="strip-row mono-caps reveal-item" data-stagger="0"><span class="bullet-label">Release Overview &amp; UI Captures</span><span id="live-version-line">Release v5.7.3</span></div>
+      <p class="about-lede" id="about-lede" data-lede-text="Veyraq brings together Spatial Mixes, 120fps Player Styles, synced lyrics, and curated mixes -- built for responsive everyday listening."></p>
+      <div class="ss-gallery-block reveal-item" data-stagger="0.08">
+        <div class="strip-row mono-caps"><span class="bullet-label">App Captures • Veyraq UI</span><span>Spatial Mix Â· Full Player Â· Your Mix Â· Player Styles Â· Kitty Spatial</span></div>
+        <div class="ss-grid" role="list" aria-label="Veyraq app screenshots">
+          <figure class="ss-card" role="listitem"><div class="ss-img-wrap"><img class="ss-img" src="Screenshot_20261130-085034_Veyraq.png" alt="Veyraq Spatial Mix home screen featuring KALYANI" loading="lazy" /></div><figcaption class="ss-meta mono-caps"><span>01 • Spatial Mix</span><span class="ss-sub">Kalyani • ARJN, KDS, FIFTY4</span></figcaption></figure>
+          <figure class="ss-card" role="listitem"><div class="ss-img-wrap"><img class="ss-img" src="Screenshot_20261130-085041_Veyraq.png" alt="Veyraq full-screen player for KALYANI" loading="lazy" /></div><figcaption class="ss-meta mono-caps"><span>02 • Full Player</span><span class="ss-sub">Kalyani • 3:38 / 3:54</span></figcaption></figure>
+          <figure class="ss-card" role="listitem"><div class="ss-img-wrap"><img class="ss-img" src="Screenshot_20261130-085118_Veyraq.png" alt="Veyraq Your Mix screen with Alfaaz - Vocals" loading="lazy" /></div><figcaption class="ss-meta mono-caps"><span>03 • Your Mix</span><span class="ss-sub">Alfaaz - Vocals • Hamza Malik</span></figcaption></figure>
+          <figure class="ss-card" role="listitem"><div class="ss-img-wrap"><img class="ss-img" src="Screenshot_20261130-085045_Veyraq.png" alt="Veyraq Player Style selector wheel with Canvas active" loading="lazy" /></div><figcaption class="ss-meta mono-caps"><span>04 • Player Style</span><span class="ss-sub">Canvas • Hero • Gesture • Dial</span></figcaption></figure>
+          <figure class="ss-card" role="listitem"><div class="ss-img-wrap"><img class="ss-img" src="Screenshot_20261130-085058_Veyraq.png" alt="Veyraq Kitty Spatial Mix themed screen" loading="lazy" /></div><figcaption class="ss-meta mono-caps"><span>05 • Kitty Spatial</span><span class="ss-sub">Cute Lossless • Kalyani</span></figcaption></figure>
         </div>
       </div>
-
-      <!-- Right Interactive 3D Silver/White Flagship Phone Mockup (Matches Editorial Player Screenshot) -->
-      <div class="lg:col-span-5 flex flex-col items-center justify-center phone-stage reveal-up is-visible" id="heroPhoneStage">
-        <div id="heroPhoneCard" class="phone-bezel-silver relative w-[288px] sm:w-[304px] aspect-[9/19.5] rounded-[46px] p-[10px] select-none">
-          <!-- Inner Screen (Zero overlays covering the app UI) -->
-          <div id="heroReelStage" class="relative w-full h-full rounded-[37px] overflow-hidden bg-[#F5F5F7] shadow-inner">
-            <img id="heroReelImgA" src="50-player-hero.png" alt="Veyraq App Screen" class="absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out opacity-100 scale-100" />
-            <img id="heroReelImgB" src="03-player-editorial.png" alt="Veyraq App Screen" class="absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out opacity-0 scale-[1.03]" />
-          </div>
-        </div>
-
-        <!-- Clean External Apple Glass Pill & Slide Dots Below the Phone (Never blocks UI) -->
-        <div class="mt-4 inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#F5F5F7] border border-black/[0.07] shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-[#FF5436] animate-pulse shrink-0"></span>
-          <span id="heroReelBadge" class="text-xs font-bold text-[#1D1D1F] tracking-tight min-w-[148px]">Your Mix · Liquid Dock</span>
-          <div id="heroReelDots" class="flex items-center gap-1.5 pl-2 border-l border-black/10">
-            <button type="button" data-idx="0" aria-label="Slide 1" class="h-1.5 w-4 rounded-full bg-[#FF5436] transition-all cursor-pointer"></button>
-            <button type="button" data-idx="1" aria-label="Slide 2" class="h-1.5 w-1.5 rounded-full bg-black/25 hover:bg-black/50 transition-all cursor-pointer"></button>
-            <button type="button" data-idx="2" aria-label="Slide 3" class="h-1.5 w-1.5 rounded-full bg-black/25 hover:bg-black/50 transition-all cursor-pointer"></button>
-            <button type="button" data-idx="3" aria-label="Slide 4" class="h-1.5 w-1.5 rounded-full bg-black/25 hover:bg-black/50 transition-all cursor-pointer"></button>
-            <button type="button" data-idx="4" aria-label="Slide 5" class="h-1.5 w-1.5 rounded-full bg-black/25 hover:bg-black/50 transition-all cursor-pointer"></button>
-            <button type="button" data-idx="5" aria-label="Slide 6" class="h-1.5 w-1.5 rounded-full bg-black/25 hover:bg-black/50 transition-all cursor-pointer"></button>
-            <button type="button" data-idx="6" aria-label="Slide 7" class="h-1.5 w-1.5 rounded-full bg-black/25 hover:bg-black/50 transition-all cursor-pointer"></button>
-          </div>
-        </div>
+      <div class="feature-matrix reveal-item" data-stagger="0.12">
+        <div class="feature-cell"><span class="bullet-label mono-caps">01 • Spatial &amp; Kitty Mix</span><p class="feature-desc">Curated Spatial Mix and Kitty Spatial Mix cards with featured track highlights, quick picks, and seamless room switching.</p></div>
+        <div class="feature-cell"><span class="bullet-label mono-caps">02 • Player Style Wheel</span><p class="feature-desc">Switch live between Canvas, Hero, Gesture, Dial, Editorial, Morph, Sticker, and Bento player layouts with smooth transitions.</p></div>
+        <div class="feature-cell"><span class="bullet-label mono-caps">03 • Iconography &amp; Themes</span><p class="feature-desc">Unified Veyraq 3-pill flagship app icon across Android launchers, Material You themed icons, and 9 icon themes.</p></div>
+        <div class="feature-cell"><span class="bullet-label mono-caps">04 • Lyrics &amp; Stream Flow</span><p class="feature-desc">Faster stream reliability, expanded LRCLIB synced lyrics matching, and 120fps Mini Player expansion.</p></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card reveal-item" data-stagger="0.16"><div class="stat-number" data-count-target="9" data-pad="0">9</div><div class="stat-caption mono-caps">Icon themes plus Material You<br />and unified flagship icon</div></article>
+        <article class="stat-card reveal-item" data-stagger="0.22"><div class="stat-number" data-count-target="8" data-pad="0">8</div><div class="stat-caption mono-caps">Player style modes on the wheel<br />including Canvas &amp; Dial</div></article>
+        <article class="stat-card reveal-item" data-stagger="0.28"><div class="stat-number" data-count-target="120" data-pad="0">120</div><div class="stat-caption mono-caps">Target FPS for Mini Player<br />and Player Style Wheel motion</div></article>
       </div>
     </section>
-
-    <!-- REAL APP SCREENSHOTS GALLERY (ALL 6 SCREENS) -->
-    <section id="screenshots" class="max-w-6xl mx-auto pt-28 sm:pt-36">
-      <div class="text-center max-w-2xl mx-auto space-y-3 reveal-up">
-        <span class="px-3.5 py-1 rounded-full liquid-glass-white text-xs font-bold text-[#FF6B3D] uppercase tracking-wider">Real App Screenshots</span>
-        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-[#2D1814]">Every Screen, Alive with Motion.</h2>
-        <p class="text-[#5C4945] text-sm sm:text-base">
-          Captured directly from <strong class="text-[#2D1814]">Veyraq Music</strong> — showcasing Material 3 Expressive typography, dynamic album-art tinting, and iOS 26 Liquid Glass navigation pills.
-        </p>
+    <section class="booklet-section" id="booklet">
+      <div class="field-layer" data-seed="7" data-mode="booklet"><canvas class="field-canvas"></canvas></div>
+      <div class="section-content booklet-top-bar">
+        <span class="bullet-label mono-caps">RELEASE CONTEXT &amp; CHANGELOG</span>
+        <div class="booklet-controls">
+          <div class="seg-control mono-caps" role="tablist" aria-label="Release context tabs" style="--seg-idx: 0;">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button class="seg-btn mono-caps" type="button" role="tab" aria-selected="true" data-tab="changelog">Changelog</button>
+            <button class="seg-btn mono-caps" type="button" role="tab" aria-selected="false" data-tab="styles">Player Styles</button>
+            <button class="seg-btn mono-caps" type="button" role="tab" aria-selected="false" data-tab="releases">Releases Hub</button>
+          </div>
+          <button class="copy-booklet-btn mono-caps" type="button" id="copy-booklet-btn">Copy notes</button>
+        </div>
       </div>
-
-      <!-- 6-Phone Grid matching the user's exact 6 screenshots -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
-
-        <!-- SCREEN 1: Home & Your Mix -->
-        <div class="liquid-glass-white spotlight-surface rounded-[34px] p-5 flex flex-col justify-between reveal-up">
-          <div class="phone-bezel-silver rounded-[36px] p-2.5 mx-auto w-full max-w-[265px]">
-            <div class="relative rounded-[28px] overflow-hidden bg-[#FFF6F3] aspect-[9/19.2] flex flex-col justify-between">
-              <img loading="lazy" decoding="async" src="01-home-music-your-mix.png"
-                   alt="Veyraq Home Screen — Your Mix"
-                   class="w-full h-full object-cover"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <!-- Built-in High-Fidelity Fallback UI -->
-              <div style="display:none;" class="w-full h-full flex-col justify-between p-3.5 bg-[#FFF6F3] text-[#2D1814]">
-                <div class="flex items-center justify-between">
-                  <span class="w-6 h-6 rounded-full bg-[#FBE4DD] flex items-center justify-center text-[10px]">👤</span>
-                  <div class="flex gap-1">
-                    <span class="w-6 h-6 rounded-full bg-[#FBE4DD] flex items-center justify-center text-[10px]">↓</span>
-                    <span class="w-6 h-6 rounded-full bg-[#FBE4DD] flex items-center justify-center text-[10px]">⚙</span>
-                    <span class="px-2 h-6 rounded-full bg-[#FF6B3D] text-white flex items-center text-[10px] font-bold">♪</span>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between pt-2">
-                  <div>
-                    <div class="text-2xl font-black leading-none tracking-tight">Your<br/>Mix</div>
-                    <div class="text-[9px] text-[#7A6560] mt-1">Ruth B., Jaymes Young</div>
-                  </div>
-                  <div class="w-11 h-11 rounded-full bg-[#FF6B3D] text-[#2D1814] flex items-center justify-center font-bold shadow">▶</div>
-                </div>
-                <div class="my-auto relative h-44 flex items-center justify-center">
-                  <div class="w-14 h-14 rounded-full bg-zinc-800 absolute top-1 left-1 border-2 border-white"></div>
-                  <div class="w-32 h-40 rounded-full bg-gradient-to-tr from-zinc-300 via-zinc-100 to-white rotate-12 border-2 border-white shadow-md"></div>
-                  <div class="w-14 h-14 rounded-full bg-emerald-800 absolute bottom-1 right-1 border-2 border-white"></div>
-                </div>
-                <div class="rounded-full bg-[#FBE4DD]/95 px-3 py-1.5 flex items-center justify-around text-[9px] font-bold">
-                  <span class="px-2.5 py-1 rounded-full bg-[#FF6B3D] text-[#2D1814]">⌂ Home</span>
-                  <span>⌕</span>
-                  <span>▤</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="pt-5 px-1">
-            <div class="flex items-center justify-between">
-              <h3 class="font-extrabold text-[#2D1814] text-base">Library & Offline Hub</h3>
-              <span class="text-[10px] font-mono-code font-semibold px-2 py-0.5 rounded-full bg-[#FFF0EB] text-[#FF6B3D]">M3 Expressive</span>
-            </div>
-            <p class="text-xs text-[#5C4945] mt-1.5 leading-relaxed">Clean Material 3 library with instant access to Downloads, Ready Offline tracks, Listening History, and Recently Played.</p>
-          </div>
+      <div class="section-content booklet-headline-wrap"><span class="booklet-line">Built for</span><span class="booklet-line booklet-line--ears">every session.</span></div>
+      <div class="section-content booklet-bottom-grid">
+        <div class="release-notes-list mono-caps">
+          <span class="bullet-label">Unified Veyraq 3-pill flagship icon, Material You icons &amp; 9 icon themes</span>
+          <span class="bullet-label">120fps Mini Player expansion &amp; smooth Player Style Wheel transitions</span>
+          <span class="bullet-label">Improved stream reliability &amp; expanded LRCLIB synced lyrics matching</span>
+          <span class="bullet-label">Direct app downloads powered via version.json &amp; Veyraq-Releases</span>
         </div>
-
-        <!-- SCREEN 2: Editorial Player -->
-        <div class="liquid-glass-white spotlight-surface rounded-[34px] p-5 flex flex-col justify-between reveal-up" style="transition-delay: 70ms;">
-          <div class="phone-bezel-silver rounded-[36px] p-2.5 mx-auto w-full max-w-[265px]">
-            <div class="relative rounded-[28px] overflow-hidden bg-[#E9EEF7] aspect-[9/19.2] flex flex-col justify-between">
-              <img loading="lazy" decoding="async" src="03-player-editorial.png"
-                   alt="Veyraq Editorial Player Screen"
-                   class="w-full h-full object-cover"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <!-- Built-in High-Fidelity Fallback UI -->
-              <div style="display:none;" class="w-full h-full flex-col justify-between p-3.5 bg-[#E9EEF7] text-[#25529B]">
-                <div class="flex justify-between">
-                  <span class="w-6 h-6 rounded-full bg-[#25529B] text-white flex items-center justify-center text-[10px]">⌄</span>
-                  <span class="w-6 h-6 rounded-full bg-[#25529B] text-white flex items-center justify-center text-[10px]">⋮</span>
-                </div>
-                <div class="w-32 h-32 mx-auto scalloped-star bg-[#25529B] shadow-lg"></div>
-                <div>
-                  <div class="font-serif-editorial italic font-extrabold text-2xl leading-none">Espresso</div>
-                  <div class="text-[8px] font-bold tracking-widest uppercase mt-1">SABRINA CARPENTER</div>
-                </div>
-                <div class="flex gap-2">
-                  <div class="flex-1 h-8 rounded-full bg-[#25529B] text-white flex items-center justify-center text-[9px] font-bold">PAUSE</div>
-                  <div class="w-8 h-8 rounded-full bg-[#25529B] text-white flex items-center justify-center text-[10px]">⏭</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="pt-5 px-1">
-            <div class="flex items-center justify-between">
-              <h3 class="font-extrabold text-[#2D1814] text-base">Editorial Player</h3>
-              <span class="text-[10px] font-mono-code font-semibold px-2 py-0.5 rounded-full bg-[#EBF2FF] text-[#25529B]">Scalloped Art</span>
-            </div>
-            <p class="text-xs text-[#5C4945] mt-1.5 leading-relaxed">12-point scalloped cover framing, italic magazine serif headlines, and an animated wavy seekbar.</p>
-          </div>
+        <div class="liner-notes-box-wrap">
+          <label class="bullet-label mono-caps" for="liner-notes-textarea">Release Notes Inspector</label>
+          <textarea class="liner-notes-box" id="liner-notes-textarea" readonly aria-label="Release Notes Inspector"></textarea>
         </div>
-
-        <!-- SCREEN 3: Instant Search -->
-        <div class="liquid-glass-white spotlight-surface rounded-[34px] p-5 flex flex-col justify-between reveal-up" style="transition-delay: 140ms;">
-          <div class="phone-bezel-silver rounded-[36px] p-2.5 mx-auto w-full max-w-[265px]">
-            <div class="relative rounded-[28px] overflow-hidden bg-[#FFF8F6] aspect-[9/19.2] flex flex-col justify-between">
-              <img loading="lazy" decoding="async" src="07-search-music-songs.png"
-                   alt="Veyraq Instant Search Screen"
-                   class="w-full h-full object-cover"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <!-- Built-in High-Fidelity Fallback UI -->
-              <div style="display:none;" class="w-full h-full flex-col justify-between p-3.5 bg-[#FFF8F6] text-[#2D1814]">
-                <div class="space-y-2">
-                  <div class="text-lg font-black">Search</div>
-                  <div class="rounded-full bg-[#F5E6E1] px-3 py-1.5 text-[10px] font-semibold flex justify-between">
-                    <span>⌕ CAS</span><span>✕</span>
-                  </div>
-                  <div class="flex gap-1 text-[8px] font-bold">
-                    <span class="px-2 py-1 rounded-full bg-[#9E3208] text-white">Songs</span>
-                    <span class="px-2 py-1 rounded-full bg-[#FBE4DD]">Artists</span>
-                    <span class="px-2 py-1 rounded-full bg-[#FBE4DD]">Albums</span>
-                  </div>
-                </div>
-                <div class="space-y-1.5 my-auto">
-                  <div class="p-2 rounded-xl bg-[#FBE4DD]/60 flex items-center justify-between text-[9px]">
-                    <div><div class="font-bold">Apocalypse</div><div class="text-[8px] text-[#7A6560]">Cigarettes After Sex</div></div>
-                    <span>▶</span>
-                  </div>
-                  <div class="p-2 rounded-xl bg-[#FBE4DD]/60 flex items-center justify-between text-[9px]">
-                    <div><div class="font-bold">Cry</div><div class="text-[8px] text-[#7A6560]">Cigarettes After Sex</div></div>
-                    <span>▶</span>
-                  </div>
-                  <div class="p-2 rounded-xl bg-[#FBE4DD]/60 flex items-center justify-between text-[9px]">
-                    <div><div class="font-bold">Sunsetz</div><div class="text-[8px] text-[#7A6560]">Cigarettes After Sex</div></div>
-                    <span>▶</span>
-                  </div>
-                </div>
-                <div class="rounded-full bg-[#FBE4DD] px-3 py-1.5 flex items-center justify-around text-[9px] font-bold">
-                  <span>⌂</span>
-                  <span class="px-2.5 py-1 rounded-full bg-[#FF6B3D] text-[#2D1814]">⌕ Search</span>
-                  <span>▤</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="pt-5 px-1">
-            <div class="flex items-center justify-between">
-              <h3 class="font-extrabold text-[#2D1814] text-base">Live Queue & Up Next</h3>
-              <span class="text-[10px] font-mono-code font-semibold px-2 py-0.5 rounded-full bg-[#FFF0EB] text-[#9E3208]">Fast Stream</span>
-            </div>
-            <p class="text-xs text-[#5C4945] mt-1.5 leading-relaxed">Dynamic Up Next queue with active waveform indicator, drag-to-reorder handles, and instant track management.</p>
-          </div>
-        </div>
-
-        <!-- SCREEN 4: Radial Player Style Wheel -->
-        <div class="liquid-glass-white spotlight-surface rounded-[34px] p-5 flex flex-col justify-between reveal-up">
-          <div class="phone-bezel-silver rounded-[36px] p-2.5 mx-auto w-full max-w-[265px]">
-            <div class="relative rounded-[28px] overflow-hidden bg-[#F7F3F2] aspect-[9/19.2] flex flex-col justify-between">
-              <img loading="lazy" decoding="async" src="09-player-style-wheel.png"
-                   alt="Veyraq Radial Player Style Wheel"
-                   class="w-full h-full object-cover"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <!-- Built-in High-Fidelity Fallback UI -->
-              <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-3.5 bg-[#F7F3F2] text-[#2D1814] relative">
-                <div class="w-9 h-9 rounded-full bg-[#F9D8D3] flex items-center justify-center text-xs mb-3">▶</div>
-                <div class="flex items-center justify-between w-full px-2">
-                  <span class="w-9 h-9 rounded-2xl bg-[#F9D8D3] flex items-center justify-center text-xs">◉</span>
-                  <div class="text-center">
-                    <div class="text-[8px] text-[#7A6560]">Player style</div>
-                    <div class="text-sm font-black">Editorial</div>
-                  </div>
-                  <span class="w-10 h-10 rounded-2xl bg-[#4A4443] text-white flex items-center justify-center text-xs shadow">▤</span>
-                </div>
-                <div class="flex gap-6 mt-3">
-                  <span class="w-9 h-9 rounded-2xl bg-[#F9D8D3] flex items-center justify-center text-xs">❖</span>
-                  <span class="w-9 h-9 rounded-2xl bg-[#F9D8D3] flex items-center justify-center text-xs">▣</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="pt-5 px-1">
-            <div class="flex items-center justify-between">
-              <h3 class="font-extrabold text-[#2D1814] text-base">Real-Time Synced Lyrics</h3>
-              <span class="text-[10px] font-mono-code font-semibold px-2 py-0.5 rounded-full bg-[#FFF0EB] text-[#FF6B3D]">Long-Press</span>
-            </div>
-            <p class="text-xs text-[#5C4945] mt-1.5 leading-relaxed">Multi-language time-synced lyrics smoothly scrolling above bold editorial track typography and tactile controls.</p>
-          </div>
-        </div>
-
-        <!-- SCREEN 5: 8 Expressive Player Styles Grid -->
-        <div class="liquid-glass-white spotlight-surface rounded-[34px] p-5 flex flex-col justify-between reveal-up" style="transition-delay: 70ms;">
-          <div class="phone-bezel-silver rounded-[36px] p-2.5 mx-auto w-full max-w-[265px]">
-            <div class="relative rounded-[28px] overflow-hidden bg-[#FFF8F6] aspect-[9/19.2] flex flex-col justify-between">
-              <img loading="lazy" decoding="async" src="27-settings-player-styles.png"
-                   alt="Veyraq 8 Player Styles Settings"
-                   class="w-full h-full object-cover"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <!-- Built-in High-Fidelity Fallback UI -->
-              <div style="display:none;" class="w-full h-full flex-col justify-between p-3.5 bg-[#FFF8F6] text-[#2D1814]">
-                <div class="flex items-center gap-2 font-black text-base">
-                  <span class="w-6 h-6 rounded-full bg-[#FBE4DD] flex items-center justify-center text-xs">←</span>
-                  <span>Player</span>
-                </div>
-                <div class="grid grid-cols-2 gap-2 my-auto">
-                  <div class="p-2 rounded-2xl bg-[#FBE4DD]/60 text-[9px] font-bold">Classic</div>
-                  <div class="p-2 rounded-2xl bg-[#FBE4DD]/60 text-[9px] font-bold">Gesture</div>
-                  <div class="p-2 rounded-2xl bg-[#FF7A50] text-[#2D1814] border border-[#9E3208] text-[9px] font-extrabold">Editorial ✓</div>
-                  <div class="p-2 rounded-2xl bg-[#FBE4DD]/60 text-[9px] font-bold">Canvas</div>
-                  <div class="p-2 rounded-2xl bg-[#FBE4DD]/60 text-[9px] font-bold">Bento</div>
-                  <div class="p-2 rounded-2xl bg-[#FBE4DD]/60 text-[9px] font-bold">Sticker</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="pt-5 px-1">
-            <div class="flex items-center justify-between">
-              <h3 class="font-extrabold text-[#2D1814] text-base">Custom App Icons & Shapes</h3>
-              <span class="text-[10px] font-mono-code font-semibold px-2 py-0.5 rounded-full bg-[#EBF2FF] text-[#25529B]">Customizable</span>
-            </div>
-            <p class="text-xs text-[#5C4945] mt-1.5 leading-relaxed">Switch between Veyraq Classic, Crimson Beat, Midnight Cyber, and Emerald Groove with Squircle, Circle, or Burst shapes.</p>
-          </div>
-        </div>
-
-        <!-- SCREEN 6: Dynamic Album Art Colors -->
-        <div class="liquid-glass-white spotlight-surface rounded-[34px] p-5 flex flex-col justify-between reveal-up" style="transition-delay: 140ms;">
-          <div class="phone-bezel-silver rounded-[36px] p-2.5 mx-auto w-full max-w-[265px]">
-            <div class="relative rounded-[28px] overflow-hidden bg-[#FFF8F6] aspect-[9/19.2] flex flex-col justify-between">
-              <img loading="lazy" decoding="async" src="28-settings-player-styles-scrolled.png"
-                   alt="Veyraq Dynamic Album Art Colors"
-                   class="w-full h-full object-cover"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <!-- Built-in High-Fidelity Fallback UI -->
-              <div style="display:none;" class="w-full h-full flex-col justify-between p-3.5 bg-[#FFF8F6] text-[#2D1814]">
-                <div class="grid grid-cols-2 gap-2">
-                  <div class="p-2.5 rounded-2xl bg-[#FBE4DD]/70 text-[9px] font-bold">Bento</div>
-                  <div class="p-2.5 rounded-2xl bg-[#FBE4DD]/70 text-[9px] font-bold">Sticker</div>
-                  <div class="p-2.5 rounded-2xl bg-[#FBE4DD]/70 text-[9px] font-bold">Morph</div>
-                  <div class="p-2.5 rounded-2xl bg-[#FBE4DD]/70 text-[9px] font-bold">Dial</div>
-                </div>
-                <div class="p-2.5 rounded-2xl bg-[#F5E6E1] text-[8px] text-[#7A6560]">
-                  Long-press the artwork in any player to switch styles from the wheel.
-                </div>
-                <div class="p-3 rounded-2xl bg-[#FBE4DD] flex items-center justify-between">
-                  <div>
-                    <div class="text-[10px] font-extrabold">Album Art Colors</div>
-                    <div class="text-[8px] text-[#7A6560]">Tint buttons from cover</div>
-                  </div>
-                  <div class="w-8 h-4 rounded-full bg-[#9E3208] p-0.5 flex justify-end">
-                    <span class="w-3 h-3 rounded-full bg-white"></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="pt-5 px-1">
-            <div class="flex items-center justify-between">
-              <h3 class="font-extrabold text-[#2D1814] text-base">8 Expressive Player Layouts</h3>
-              <span class="text-[10px] font-mono-code font-semibold px-2 py-0.5 rounded-full bg-[#FFF0EB] text-[#FF6B3D]">Dynamic Color</span>
-            </div>
-            <p class="text-xs text-[#5C4945] mt-1.5 leading-relaxed">Switch live between Classic, Gesture, Editorial, Canvas, Bento, Sticker, Morph, and Rotary Dial player modes.</p>
-          </div>
-        </div>
-
       </div>
+      <div class="section-content strip-row mono-caps"><span class="bullet-label">VEYRAQ / LUMIA</span><a id="strip-download-btn" class="nav-link" href="https://abdultafeem.github.io/Veyraq-Releases/" download>Download App &#8595;</a></div>
     </section>
-
-    <!-- INTERACTIVE 8-STYLE PLAYER WHEEL PREVIEW -->
-    <section id="styles-wheel" class="max-w-5xl mx-auto pt-28 sm:pt-36 reveal-up">
-      <div class="liquid-glass-white rounded-[38px] p-6 sm:p-10 lg:p-12">
-        <div class="grid lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-6 space-y-4">
-            <span class="px-3.5 py-1 rounded-full bg-[#FFF0EB] text-xs font-bold text-[#FF6B3D] uppercase tracking-wider">Interactive Style Switcher</span>
-            <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-[#2D1814]">
-              8 Player Styles. One Long-Press Away.
-            </h2>
-            <p class="text-sm text-[#5C4945] leading-relaxed">
-              Tap any style pill below to preview how Veyraq transforms its geometry, cover shape, and tactile controls without interrupting playback.
-            </p>
-
-            <!-- 8 Interactive Style Buttons -->
-            <div class="flex flex-wrap gap-2 pt-2" id="styleSelectorPills">
-              <button onclick="selectPlayerStyle('Editorial')" class="style-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#2D1814] text-white shadow cursor-pointer transition-all" data-style="Editorial">Editorial</button>
-              <button onclick="selectPlayerStyle('Classic')" class="style-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#FFF0EB] text-[#2D1814] hover:bg-[#FFE0D6] cursor-pointer transition-all" data-style="Classic">Classic</button>
-              <button onclick="selectPlayerStyle('Gesture')" class="style-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#FFF0EB] text-[#2D1814] hover:bg-[#FFE0D6] cursor-pointer transition-all" data-style="Gesture">Gesture</button>
-              <button onclick="selectPlayerStyle('Canvas')" class="style-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#FFF0EB] text-[#2D1814] hover:bg-[#FFE0D6] cursor-pointer transition-all" data-style="Canvas">Canvas</button>
-              <button onclick="selectPlayerStyle('Bento')" class="style-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#FFF0EB] text-[#2D1814] hover:bg-[#FFE0D6] cursor-pointer transition-all" data-style="Bento">Bento</button>
-              <button onclick="selectPlayerStyle('Sticker')" class="style-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#FFF0EB] text-[#2D1814] hover:bg-[#FFE0D6] cursor-pointer transition-all" data-style="Sticker">Sticker</button>
-              <button onclick="selectPlayerStyle('Morph')" class="style-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#FFF0EB] text-[#2D1814] hover:bg-[#FFE0D6] cursor-pointer transition-all" data-style="Morph">Morph</button>
-              <button onclick="selectPlayerStyle('Dial')" class="style-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#FFF0EB] text-[#2D1814] hover:bg-[#FFE0D6] cursor-pointer transition-all" data-style="Dial">Dial</button>
-            </div>
-          </div>
-
-          <!-- Dynamic Preview Card -->
-          <div class="lg:col-span-6">
-            <div id="stylePreviewCard" class="rounded-[30px] p-6 bg-[#E9EEF7] border border-white shadow-inner transition-all duration-300 flex flex-col justify-between h-64">
-              <div class="flex items-center justify-between">
-                <span id="styleBadge" class="px-3 py-1 rounded-full bg-[#25529B] text-white text-[11px] font-bold">Editorial Style</span>
-                <span class="text-xs font-semibold text-[#25529B]">120Hz Spring Physics</span>
-              </div>
-              <div class="my-auto flex items-center gap-5">
-                <div id="styleShapeBox" class="w-24 h-24 scalloped-star bg-[#25529B] shrink-0 transition-all duration-500 shadow-lg"></div>
-                <div>
-                  <h3 id="styleTitle" class="text-xl font-black text-[#25529B]">Two-Tone Magazine Layout</h3>
-                  <p id="styleDesc" class="text-xs text-[#25529B]/80 mt-1 leading-relaxed">
-                    Scalloped 12-point star cover framing paired with bold italic serif headlines and wavy progress scrubbing.
-                  </p>
-                </div>
-              </div>
-              <div class="text-[11px] font-mono-code font-semibold text-[#25529B]/70">
-                Long-press cover art in Veyraq to switch anytime
-              </div>
-            </div>
-          </div>
+    <section class="section-green" id="spec">
+      <div class="strip-row mono-caps"><span class="bullet-label">Veyraq Release Specification</span><span>abdultafeem.github.io/Veyraq-Releases/</span></div>
+      <div class="spec-layout">
+        <div class="spec-tables-col">
+          <table class="spec-table mono-caps" aria-label="Release metadata"><tbody>
+            <tr><td>Release Portal</td><td><span class="spec-value-inline"><span id="edition-id-value">https://abdultafeem.github.io/Veyraq-Releases/</span><button class="copy-id-btn mono-caps" type="button" id="copy-id-btn">Copy</button></span></td></tr>
+            <tr><td>Version</td><td id="spec-version-cell">5.7.3</td></tr>
+            <tr><td>Captures Included</td><td>5 PNG Screenshots (085034 - 085118)</td></tr>
+          </tbody></table>
+          <table class="spec-table mono-caps" aria-label="Highlights"><tbody>
+            <tr><td>Mixes</td><td>Your Spatial Mix, Kitty Spatial Mix &amp; Your Mix</td></tr>
+            <tr><td>Player Modes</td><td>Canvas, Hero, Gesture, Dial, Editorial, Morph, Sticker, Bento</td></tr>
+            <tr><td>Lyrics &amp; Audio</td><td>LRCLIB Synced Lyrics &amp; Stream Reliability</td></tr>
+          </tbody></table>
         </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE DAYLIGHT LIQUID GLASS OPTICAL LAB -->
-    <section id="optics" class="max-w-5xl mx-auto pt-28 sm:pt-36 reveal-up">
-      <div class="liquid-glass-white rounded-[38px] p-6 sm:p-10 lg:p-12">
-        <div class="grid lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-6 space-y-4">
-            <span class="px-3.5 py-1 rounded-full bg-[#EBF2FF] text-xs font-bold text-[#25529B] uppercase tracking-wider">Optical Pipeline</span>
-            <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-[#2D1814]">
-              Real iOS 26 Liquid Glass on Android 13+.
-            </h2>
-            <p class="text-sm text-[#5C4945] leading-relaxed">
-              Veyraq chains <code class="font-mono-code text-[#25529B] font-semibold">RenderEffect.createBlurEffect</code> with a custom <code class="font-mono-code text-[#FF6B3D] font-semibold">AGSL RuntimeShader</code> to bend underlying album colors along curved pill bezels with crisp top-left specular rims.
-            </p>
-
-            <div class="pt-2 space-y-2.5">
-              <div class="flex justify-between text-xs font-bold">
-                <span class="text-[#2D1814]">Adjust Frosted Blur & Bezel Glint</span>
-                <span id="opticsValueLabel" class="font-mono-code text-[#FF6B3D]">82% Refraction</span>
-              </div>
-              <input id="opticsSlider" type="range" min="15" max="100" value="82" class="w-full daylight-slider" oninput="updateDaylightOptics(this.value)" />
-            </div>
-          </div>
-
-          <!-- Daylight Glass Demo Stage -->
-          <div class="lg:col-span-6">
-            <div class="relative h-64 rounded-[30px] overflow-hidden flex items-center justify-center p-6 border border-[#2D1814]/10 bg-gradient-to-br from-[#FFF5F2] via-[#FFFFFF] to-[#EDF3FF]">
-              <!-- Vivid Underlying Color Discs -->
-              <div class="w-32 h-32 rounded-full bg-[#FF6B3D] absolute top-4 left-8 opacity-85"></div>
-              <div class="w-36 h-36 rounded-full bg-[#25529B] absolute bottom-3 right-8 opacity-85"></div>
-              <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none font-black text-4xl tracking-tighter text-[#2D1814]/15">
-                VEYRAQ · 26
-              </div>
-
-              <!-- Live Reactive Frosted White Glass Pill -->
-              <div id="liveDaylightGlass" class="relative z-10 w-full max-w-xs rounded-[28px] px-5 py-4 transition-all duration-150"
-                   style="background: rgba(255,255,255,0.72); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); border: 1.5px solid rgba(255,255,255,0.95); box-shadow: 0 20px 40px rgba(45,24,20,0.14), inset 0 1.5px 2px rgba(255,255,255,1);">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <div class="text-xs font-extrabold text-[#2D1814]">iOS 26 Liquid Glass Pill</div>
-                    <div class="text-[11px] font-medium text-[#5C4945]">Curved Lens + Specular Bezel</div>
-                  </div>
-                  <div class="w-9 h-9 rounded-2xl bg-[#2D1814] text-white flex items-center justify-center font-mono-code font-bold text-[11px] shadow">
-                    AGSL
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHAT'S NEW IN v5.7.3 SECTION -->
-      <section id="whats-new" class="max-w-5xl mx-auto pt-28 sm:pt-36 reveal-up">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF0F6] border border-[#FF6B9D]/30 text-[#F25287] text-xs font-extrabold tracking-wide uppercase mb-4">
-            <span>What's New in v5.7.3</span>
-            <span>·</span>
-            <span>Avnisha Edition</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-[#1D1D1F]">
-            Engineered for 120fps. <span class="text-lumina-gradient">Personalized for You.</span>
-          </h2>
-          <p class="text-sm sm:text-base text-[#5C4945] mt-3 leading-relaxed">
-            Every animation, shader, and theme profile in v5.7.3 has been rebuilt from the ground up for flagship smoothness, zero theme bleed, and expressive personalization.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="rounded-3xl p-6 sm:p-7 bg-white/85 backdrop-blur-xl border border-black/10 shadow-[0_18px_40px_-15px_rgba(0,0,0,0.08)]">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-[#1D1D1F] text-white text-[11px] font-bold uppercase tracking-wider">Performance</span>
-              <span class="text-xs font-extrabold text-[#FF5436]">120Hz Locked</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-[#1D1D1F]">Zero-Lag Liquid Glass &amp; GPU Layer Caching</h3>
-            <p class="text-xs sm:text-sm text-[#5C4945] mt-2 leading-relaxed">
-              Eliminated heavy per-card blur chains in favor of hardware-accelerated <code class="px-1.5 py-0.5 rounded bg-black/5 text-[#1D1D1F] font-semibold">Offscreen</code> compositing and cached gradient brushes—delivering silky-smooth 120fps scrolling across Xiaomi, Samsung, OnePlus, and Pixel devices.
-            </p>
-          </div>
-
-          <div class="rounded-3xl p-6 sm:p-7 bg-white/85 backdrop-blur-xl border border-black/10 shadow-[0_18px_40px_-15px_rgba(0,0,0,0.08)]">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F] border border-black/10 text-[11px] font-bold uppercase tracking-wider">Theme Engine</span>
-              <span class="text-xs font-extrabold text-[#1D1D1F]">Snow White &amp; OLED Black</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-[#1D1D1F]">Pure Palette Isolation</h3>
-            <p class="text-xs sm:text-sm text-[#5C4945] mt-2 leading-relaxed">
-              Switching to <strong class="text-[#1D1D1F]">Male</strong> or <strong class="text-[#1D1D1F]">Others</strong> instantly resets the entire color palette to pure Apple Music Snow White (<code class="px-1 rounded bg-black/5">#FFFFFF</code>) or true OLED Black (<code class="px-1 rounded bg-black/5">#000000</code>) with zero pastel tint bleed.
-            </p>
-          </div>
-
-          <div class="rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-[#FFF9FC] to-[#FFEBF3] border border-[#FF6B9D]/30 shadow-[0_18px_40px_-15px_rgba(242,82,135,0.14)]">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-[#F25287] text-white text-[11px] font-bold uppercase tracking-wider">Kitty Cute Mode</span>
-              <span class="text-xs font-extrabold text-[#F25287]">Live Audio Sync</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-[#1D1D1F]">Beat-Synced Dancing &amp; Cozy Seated Pose</h3>
-            <p class="text-xs sm:text-sm text-[#5C4945] mt-2 leading-relaxed">
-              When music plays, our 3D plush Hello Kitty dances on the beat with happy crescent <strong class="text-[#1D1D1F]">^ ^</strong> eyes and a pastel-pink tulip bouquet. Tap <strong class="text-[#1D1D1F]">Pause</strong>, and she immediately settles into a cozy seated resting pose with zero overlap on player controls.
-            </p>
-          </div>
-
-          <div class="rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-[#FFF9FC] to-[#FFEBF3] border border-[#FF6B9D]/30 shadow-[0_18px_40px_-15px_rgba(242,82,135,0.14)]">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-white text-[#F25287] border border-[#FF6B9D]/30 text-[11px] font-bold uppercase tracking-wider">Design Credit</span>
-              <span class="text-xs font-extrabold text-[#F25287]">Avnisha Edition</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-[#1D1D1F]">Kitty Mode, Planned &amp; Designed by Avnisha</h3>
-            <p class="text-xs sm:text-sm text-[#5C4945] mt-2 leading-relaxed">
-              Concept, pastel color harmony, peeking Spatial Mix companion placement, and bouquet character styling thoughtfully planned and designed by <strong class="text-[#F25287]">Avnisha</strong>.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- CREATOR & DIRECT DOWNLOAD CALLOUT -->
-    <section id="download" data-creator="true" class="max-w-5xl mx-auto pt-28 sm:pt-36 reveal-up">
-      <div class="liquid-glass-white rounded-[38px] p-8 sm:p-12 text-center space-y-6 relative overflow-hidden">
-        <!-- Centered 4K Liquid Glass Squircle Emblem -->
-        <div class="mx-auto w-20 h-20 rounded-[26px] flex items-center justify-center bg-gradient-to-br from-white via-[#FFF6F2] to-[#EAF1FF] border border-white shadow-[0_18px_40px_rgba(45,24,20,0.12),0_4px_14px_rgba(255,107,61,0.18),inset_0_2px_3px_rgba(255,255,255,1)]">
-          <svg viewBox="0 0 128 128" class="w-16 h-16 lumina-emblem-3d" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="veyraqCard_bg" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#11162B" />
-      <stop offset="55%" stop-color="#070913" />
-      <stop offset="100%" stop-color="#0B0E1D" />
-    </linearGradient>
-    <linearGradient id="veyraqCard_rim" x1="10" y1="10" x2="118" y2="118" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FF785A" stop-opacity="0.85" />
-      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.85" />
-    </linearGradient>
-    <linearGradient id="veyraqCard_pillFill" x1="24" y1="24" x2="104" y2="104" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1C2442" />
-      <stop offset="100%" stop-color="#0B0F1F" />
-    </linearGradient>
-    <linearGradient id="veyraqCard_p1" x1="26" y1="42" x2="44" y2="92" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FF785A" />
-      <stop offset="100%" stop-color="#F43F5E" />
-    </linearGradient>
-    <linearGradient id="veyraqCard_p2" x1="55" y1="24" x2="73" y2="96" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="55%" stop-color="#C7D2FE" />
-      <stop offset="100%" stop-color="#38BDF8" />
-    </linearGradient>
-    <linearGradient id="veyraqCard_p3" x1="84" y1="34" x2="102" y2="90" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#818CF8" />
-    </linearGradient>
-  </defs>
-  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#veyraqCard_bg)" stroke="url(#veyraqCard_rim)" stroke-width="3.5" />
-  <rect x="26" y="44" width="18" height="48" rx="9" fill="url(#veyraqCard_pillFill)" stroke="url(#veyraqCard_p1)" stroke-width="3" />
-  <rect x="55" y="25" width="18" height="70" rx="9" fill="url(#veyraqCard_pillFill)" stroke="url(#veyraqCard_p2)" stroke-width="3.2" />
-  <rect x="84" y="36" width="18" height="54" rx="9" fill="url(#veyraqCard_pillFill)" stroke="url(#veyraqCard_p3)" stroke-width="3" />
-</svg>
-        </div>
-
-        <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#FFF7F5] border border-[#FF6B3D]/25 shadow-sm">
-          <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-[#FF6B3D] to-[#25529B] flex items-center justify-center text-[11px] font-black text-white">T</div>
-          <span class="text-xs sm:text-sm font-bold text-[#2D1814]">Made by Tafeem (@AbdulTafeem)</span>
-        </div>
-
-        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-[#2D1814] max-w-2xl mx-auto">
-          Download Veyraq Music for Android.
-        </h2>
-
-        <p class="text-sm sm:text-base text-[#5C4945] max-w-xl mx-auto">
-          Lightweight <strong class="text-[#2D1814]">8.82 MB</strong> signed ARM64 release APK. Shareable lyric cards, Standby widgets, Romanized lyrics, and Real iOS 26 Liquid Glass.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-          <button onclick="openDownloadModal()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#2D1814] text-white font-bold text-base shadow-[0_14px_34px_rgba(45,24,20,0.24)] hover:bg-[#FF6B3D] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer">
-            Download Veyraq v5.7.3 APK (8.82 MB)
-          </button>
-          <a href="mailto:Esrarabdultafeem@gmail.com" class="w-full sm:w-auto px-6 py-4 rounded-2xl liquid-glass-white text-sm font-bold text-[#2D1814] hover:scale-[1.02] transition-all">
-            Contact Tafeem
-          </a>
+        <div class="portal-box">
+          <span class="bullet-label mono-caps">Direct App Download</span>
+          <h2 class="portal-title">Download Veyraq &amp; check updates.</h2>
+          <p style="margin:0;">Tap below to trigger the app download directly or open the Veyraq Releases page for builds and changelog updates.</p>
+          <a id="spec-download-btn" class="portal-link-btn mono-caps" href="https://abdultafeem.github.io/Veyraq-Releases/" download><span>Download Veyraq App</span><span aria-hidden="true">&#8595;</span></a>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- FOOTER WITH COMPLETE ATTRIBUTION & COPYRIGHTS -->
-  <!-- Support Tafeem & Lumina UPI Section -->
-<section id="support" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-20">
-  <div class="liquid-glass-white rounded-[32px] p-7 sm:p-10 border border-white/90 shadow-2xl">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 space-y-4">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF0EB] text-[#FF5436] text-xs font-bold tracking-wide uppercase">
-          <span>♥</span> Support Independent Development
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-black text-[#2D1814] tracking-tight">
-          Fuel <span class="text-[#FF5436]">Veyraq Music</span> &amp; Keep It 100% Ad-Free
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Engineered solo by <strong class="text-[#2D1814]">Tafeem (@AbdulTafeem)</strong> with zero trackers and zero intrusive ads. If Lumina elevates your daily listening, send a direct UPI tip — 100% goes straight to server &amp; build upgrades.
-        </p>
-
-        <!-- Amount Selector Pills -->
-        <div class="flex flex-wrap gap-2.5 pt-1" id="lumina-tip-pills">
-          <button type="button" data-amt="49" class="tip-pill px-4 py-2 rounded-full text-sm font-bold border border-slate-200 bg-white/80 text-[#2D1814] hover:border-[#FF5436] transition">₹49 Chai</button>
-          <button type="button" data-amt="99" class="tip-pill px-4 py-2 rounded-full text-sm font-bold border border-[#FF5436] bg-[#FF5436] text-white shadow-md shadow-[#FF5436]/25 transition">₹99 Supporter</button>
-          <button type="button" data-amt="199" class="tip-pill px-4 py-2 rounded-full text-sm font-bold border border-slate-200 bg-white/80 text-[#2D1814] hover:border-[#FF5436] transition">₹199 Audiophile</button>
-          <button type="button" data-amt="499" class="tip-pill px-4 py-2 rounded-full text-sm font-bold border border-slate-200 bg-white/80 text-[#2D1814] hover:border-[#FF5436] transition">₹499 Gold Founder</button>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a id="lumina-upi-link" href="upi://pay?pa=rxstore458@okhdfcbank&pn=Tafeem&tn=Support%20Lumina%20Music&am=99&cu=INR" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FF5436] to-[#E0351B] text-white font-bold text-sm shadow-lg shadow-[#FF5436]/30 hover:scale-[1.02] transition">
-            <span>Pay ₹99 via UPI App</span>
-          </a>
-          <button type="button" id="lumina-copy-upi" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-white/90 border border-slate-200 text-[#2D1814] font-mono-code text-xs sm:text-sm font-semibold hover:border-[#FF5436] transition">
-            <span id="lumina-upi-text">rxstore458@okhdfcbank</span>
-            <span id="lumina-copy-badge" class="px-2 py-0.5 rounded-md bg-[#FFF0EB] text-[#FF5436] text-[11px] font-bold">Copy</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Live Dynamic UPI QR Code Card -->
-      <div class="lg:col-span-5 flex flex-col items-center justify-center">
-        <div class="p-5 rounded-[28px] bg-white border border-black/[0.07] shadow-[0_14px_34px_rgba(0,0,0,0.06)] text-center">
-          <img id="lumina-upi-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=1D1D1F&bgcolor=FFFFFF&data=upi%3A%2F%2Fpay%3Fpa%3Drxstore458%40okhdfcbank%26pn%3DTafeem%26tn%3DSupport%2520Lumina%2520Music%26am%3D99%26cu%3DINR" alt="Scan UPI QR to Support Lumina" class="w-44 h-44 rounded-2xl mx-auto" />
-          <div class="mt-3 text-xs font-bold text-[#1D1D1F] tracking-tight">Scan with GPay · PhonePe · Paytm</div>
-          <div id="lumina-qr-caption" class="text-[11px] font-mono-code text-[#FF5436] font-semibold mt-0.5">₹99 · rxstore458@okhdfcbank</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<script>
-  (function() {
-    const upiId = 'rxstore458@okhdfcbank';
-    const pills = document.querySelectorAll('#lumina-tip-pills .tip-pill');
-    const upiLink = document.getElementById('lumina-upi-link');
-    const qrImg = document.getElementById('lumina-upi-qr');
-    const qrCap = document.getElementById('lumina-qr-caption');
-    const copyBtn = document.getElementById('lumina-copy-upi');
-    const copyBadge = document.getElementById('lumina-copy-badge');
-
-    pills.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const amt = btn.getAttribute('data-amt');
-        pills.forEach(p => {
-          p.classList.remove('bg-[#FF5436]', 'text-white', 'border-[#FF5436]', 'shadow-md');
-          p.classList.add('bg-white/80', 'text-[#2D1814]', 'border-slate-200');
-        });
-        btn.classList.remove('bg-white/80', 'text-[#2D1814]', 'border-slate-200');
-        btn.classList.add('bg-[#FF5436]', 'text-white', 'border-[#FF5436]', 'shadow-md');
-
-        const rawUpi = `upi://pay?pa=${upiId}&pn=Tafeem&tn=Support%20Lumina%20Music&am=${amt}&cu=INR`;
-        upiLink.href = rawUpi;
-        upiLink.querySelector('span').textContent = `Pay ₹${amt} via UPI App`;
-        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=1D1D1F&bgcolor=FFFFFF&data=${encodeURIComponent(rawUpi)}`;
-        qrCap.textContent = `₹${amt} · ${upiId}`;
-      });
-    });
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(upiId);
-        copyBadge.textContent = 'Copied!';
-        setTimeout(() => { copyBadge.textContent = 'Copy'; }, 2000);
-      });
-    }
-  })();
-</script>
-<footer class="relative z-10 border-t border-[#2D1814]/10 bg-[#FAFAFA] mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-center md:justify-start gap-2.5">
-          <svg viewBox="0 0 128 128" class="w-7 h-7 shrink-0 lumina-emblem-3d" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="luminaChrome3_bg" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#14141A" />
-      <stop offset="50%" stop-color="#050507" />
-      <stop offset="100%" stop-color="#0D0606" />
-    </linearGradient>
-    <linearGradient id="luminaChrome3_rim" x1="10" y1="10" x2="118" y2="118" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFB49E" stop-opacity="0.85" />
-      <stop offset="45%" stop-color="#FF5436" stop-opacity="0.35" />
-      <stop offset="100%" stop-color="#FF785A" stop-opacity="0.7" />
-    </linearGradient>
-    <linearGradient id="luminaChrome3_shell" x1="26" y1="20" x2="106" y2="104" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFA890" />
-      <stop offset="30%" stop-color="#FF5436" />
-      <stop offset="68%" stop-color="#9E160E" />
-      <stop offset="88%" stop-color="#290504" />
-      <stop offset="100%" stop-color="#FF6E4E" />
-    </linearGradient>
-    <linearGradient id="luminaChrome3_note" x1="42" y1="34" x2="70" y2="90" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFE4DB" />
-      <stop offset="48%" stop-color="#FF8A6E" />
-      <stop offset="100%" stop-color="#D92B1C" />
-    </linearGradient>
-    <linearGradient id="luminaChrome3_flag" x1="68" y1="42" x2="94" y2="74" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFD0C2" />
-      <stop offset="55%" stop-color="#FF5436" />
-      <stop offset="100%" stop-color="#8C110A" />
-    </linearGradient>
-  </defs>
-  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#luminaChrome3_bg)" stroke="url(#luminaChrome3_rim)" stroke-width="3.5" />
-  <path d="M47 18C53 14 61 16 70 21L106 42C114 47 117 55 113 63L94 96C90 104 81 106 72 102L37 88C29 84 26 76 30 67L44 34C46 28 44 21 47 18Z" fill="url(#luminaChrome3_shell)" />
-  <path d="M68 28L101 47C106 50 107 56 104 61L95 76C92 68 84 62 74 61C71 50 64 38 68 28Z" fill="#180303" />
-  <path d="M36 70C44 66 53 70 57 79C60 86 68 91 76 92L71 99L40 85C34 83 32 76 36 70Z" fill="#220504" />
-  <path d="M60 34C66 34 69 39 69 46V73C69 82 62 88 53 87C45 86 41 80 43 73C45 66 53 63 60 65V40C60 36 58 34 60 34Z" fill="url(#luminaChrome3_note)" />
-  <path d="M69 43C79 47 90 54 94 60C96 65 91 70 81 74C75 77 71 73 71 66V49C71 45 70 44 69 43Z" fill="url(#luminaChrome3_flag)" />
-  <circle cx="91" cy="88" r="5.5" fill="#FFE8E0" />
-</svg>
-          <span class="font-black text-[#2D1814] text-lg tracking-tight">Veyraq Music</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-[#FFF0EB] text-[11px] font-mono-code font-bold text-[#FF6B3D]">v5.7.3</span>
-        </div>
-        <p class="text-sm font-bold text-[#2D1814]">
-          Made by Tafeem (<a href="https://github.com/AbdulTafeem" target="_blank" rel="noopener" class="text-[#25529B] hover:underline">@AbdulTafeem</a>)
-        </p>
-        <p class="text-xs text-[#5C4945]">
-          © 2026 Veyraq Music · Made by Tafeem. All Rights Reserved. Built upon GPL-3.0 open-source media foundations.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-bold text-[#5C4945]">
-        <a href="#screenshots" class="hover:text-[#2D1814] transition-colors">Screenshots</a>
-        <a href="#styles-wheel" class="hover:text-[#2D1814] transition-colors">8 Player Styles</a>
-        <a href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.7.3/app-arm64-v8a-release.apk" target="_blank" rel="noopener" class="hover:text-[#FF6B3D] transition-colors">Official Releases</a>
-        <a href="mailto:Esrarabdultafeem@gmail.com" class="hover:text-[#2D1814] transition-colors">Esrarabdultafeem@gmail.com</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- CLEAN WHITE LIQUID GLASS DOWNLOAD MODAL (No alert() used) -->
-  <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2D1814]/35 backdrop-blur-md">
-    <div class="liquid-glass-white rounded-[34px] max-w-md w-full p-6 sm:p-7 space-y-5 relative bg-white">
-      <div class="flex items-start justify-between">
-        <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#FF6B3D]">Official Android Release</span>
-          <h3 class="text-xl font-black text-[#2D1814] mt-0.5">Lumina v5.7.3 (ARM64)</h3>
-          <p class="text-xs font-medium text-[#5C4945] mt-0.5">Made by Tafeem · 8.82 MB · Signed Release APK</p>
-        </div>
-        <button onclick="closeDownloadModal()" class="w-8 h-8 rounded-full bg-[#FFF0EB] hover:bg-[#FFE0D6] flex items-center justify-center text-[#2D1814] font-bold cursor-pointer">✕</button>
-      </div>
-
-      <div class="p-4 rounded-2xl bg-[#FFF8F6] border border-[#2D1814]/10 space-y-2 text-xs">
-        <div class="flex justify-between">
-          <span class="text-[#7A6560]">Package ID:</span>
-          <span class="font-mono-code font-bold text-[#2D1814]">com.ivor.ivormusic</span>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-[#7A6560]">Compatibility:</span>
-          <span class="text-[#2D1814] font-semibold">Android 8.0+ (13+ for AGSL Glass)</span>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-[#7A6560]">Developer:</span>
-          <span class="text-[#25529B] font-bold">Tafeem (@AbdulTafeem)</span>
-        </div>
-      </div>
-
-      <div class="space-y-2 text-xs text-[#5C4945]">
-        <p class="font-bold text-[#2D1814]">Quick Install Guide:</p>
-        <ol class="list-decimal list-inside space-y-1">
-          <li>Download <strong class="text-[#2D1814]">app-arm64-v8a-release.apk</strong> below.</li>
-          <li>Open the APK file and enable <strong class="text-[#2D1814]">Install from unknown sources</strong>.</li>
-          <li>Launch Lumina and enjoy Real iOS 26 Liquid Glass!</li>
-        </ol>
-      </div>
-
-      <div class="flex flex-col gap-2.5 pt-1">
-        <a href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.7.3/app-arm64-v8a-release.apk"
-           class="w-full py-3.5 rounded-2xl bg-[#FF6B3D] text-white font-bold text-sm text-center shadow-[0_12px_28px_rgba(255,107,61,0.34)] hover:bg-[#E85325] transition-all">
-          Direct Download APK (8.82 MB)
-        </a>
-        <a href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.7.3/app-arm64-v8a-release.apk" target="_blank" rel="noopener"
-           class="w-full py-2.5 rounded-xl bg-[#FFF0EB] text-[#2D1814] font-bold text-xs text-center hover:bg-[#FFE0D6] transition-all">
-          Open GitHub Releases Page
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // 1. 3D Interactive Tilt on Hero Phone Frame
-    const phoneStage = document.getElementById('heroPhoneStage');
-    const phoneCard = document.getElementById('heroPhoneCard');
-
-    if (phoneStage && phoneCard) {
-      phoneStage.addEventListener('mousemove', (e) => {
-        const rect = phoneStage.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        phoneCard.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
-      });
-
-      phoneStage.addEventListener('mouseleave', () => {
-        phoneCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
-      });
-    }
-
-    // 2. Interactive Play/Pause Button inside Hero Editorial Phone
-    let editorialPlaying = true;
-    function toggleEditorialPlay() {
-      editorialPlaying = !editorialPlaying;
-      document.getElementById('editorialBtnLabel').textContent = editorialPlaying ? 'PAUSE' : 'PLAY';
-    }
-
-    // 3. Spotlight Mouse Tracking across White Glass Cards
-    document.querySelectorAll('.spotlight-surface').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--card-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--card-y', `${e.clientY - rect.top}px`);
-      });
-    });
-
-    // 4. Interactive 8-Style Player Switcher
-    const playerStylesData = {
-      Editorial: {
-        bg: '#E9EEF7', accent: '#25529B', shape: 'scalloped-star',
-        title: 'Two-Tone Magazine Layout',
-        desc: 'Scalloped 12-point star cover framing paired with bold italic serif headlines and wavy progress scrubbing.'
-      },
-      Classic: {
-        bg: '#FFF3EF', accent: '#FF6B3D', shape: 'rounded-3xl',
-        title: 'Expressive Classic Controls',
-        desc: 'Dynamic cover art that morphs shape on pause with oversized, bouncy Material 3 playback controls.'
-      },
-      Gesture: {
-        bg: '#F3F0FF', accent: '#6366F1', shape: 'rounded-[32px]',
-        title: 'Swipe-First Gesture Canvas',
-        desc: 'Swipe left or right across the artwork to skip tracks with tactile spring resistance and side indicators.'
-      },
-      Canvas: {
-        bg: '#EDF7F5', accent: '#0D9488', shape: 'rounded-2xl',
-        title: 'Full-Bleed Album Canvas',
-        desc: 'Edge-to-edge immersive album artwork with floating frosted glass playback pills anchored at the bottom.'
-      },
-      Bento: {
-        bg: '#FFF7ED', accent: '#EA580C', shape: 'rounded-xl',
-        title: 'Squishy Modular Bento Tiles',
-        desc: 'Playful asymmetric grid tiles displaying artwork, lyrics, queue, and audio controls side-by-side.'
-      },
-      Sticker: {
-        bg: '#FDF2F8', accent: '#DB2777', shape: 'rounded-full',
-        title: 'Die-Cut Sticker Physics',
-        desc: 'Organic die-cut clover artwork with playful toy physics and crisp white sticker borders.'
-      },
-      Morph: {
-        bg: '#EEF2FF', accent: '#4F46E5', shape: 'scalloped-star',
-        title: 'Living Shape That Breathes',
-        desc: 'Continuously morphing geometric silhouette synced to the beat and tempo of your music.'
-      },
-      Dial: {
-        bg: '#F4F4F5', accent: '#2D1814', shape: 'rounded-full',
-        title: 'Tactile Rotary Scrubbing Dial',
-        desc: 'Spin the precision rotary ring around the cover art to scrub through tracks like a studio deck.'
-      }
+  <footer class="footer"><div class="strip-row mono-caps"><span class="bullet-label">Veyraq / Releases</span><a class="nav-link bullet-label" href="https://abdultafeem.github.io/Veyraq-Releases/" target="_blank" rel="noopener">Veyraq-Releases Portal</a></div></footer>
+  <script type="importmap">{"imports":{"lenis":"https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.mjs"}}</script>
+  <script type="module">
+    import Lenis from "lenis";
+    const HERO_FIELD_TEXT = "Veyraq releases portal. Unified 3-pill flagship app icon, Material You themed icons, 9 icon themes, 120fps Mini Player expansion, Player Style Wheel, Your Spatial Mix, Kitty Spatial Mix, and LRCLIB synced lyrics matching.";
+    const BOOKLET_TABS = {
+      changelog: "- Unified Veyraq 3-pill flagship app icon across all Android launchers, Material You themed icons, and 9 icon themes. - Smoother 120fps Mini Player expansion and Player Style Wheel transitions. - Faster playback stream reliability and expanded LRCLIB synced lyrics matching.",
+      styles: "Player Style Wheel modes: Canvas, Hero, Gesture, Dial, Editorial, Morph, Sticker, and Bento â€” paired with Your Spatial Mix, Kitty Spatial Mix, and Your Mix views.",
+      releases: "Official release portal: https://abdultafeem.github.io/Veyraq-Releases/ â€” check version.json and release assets for current build availability and changelog notes."
     };
-
-    function selectPlayerStyle(styleName) {
-      const data = playerStylesData[styleName];
-      if (!data) return;
-
-      document.querySelectorAll('.style-pill').forEach(btn => {
-        if (btn.dataset.style === styleName) {
-          btn.className = 'style-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#2D1814] text-white shadow cursor-pointer transition-all';
-        } else {
-          btn.className = 'style-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#FFF0EB] text-[#2D1814] hover:bg-[#FFE0D6] cursor-pointer transition-all';
-        }
-      });
-
-      const card = document.getElementById('stylePreviewCard');
-      const badge = document.getElementById('styleBadge');
-      const shape = document.getElementById('styleShapeBox');
-      const title = document.getElementById('styleTitle');
-      const desc = document.getElementById('styleDesc');
-
-      card.style.backgroundColor = data.bg;
-      badge.style.backgroundColor = data.accent;
-      badge.textContent = `${styleName} Style`;
-      shape.className = `w-24 h-24 ${data.shape} shrink-0 transition-all duration-500 shadow-lg`;
-      shape.style.backgroundColor = data.accent;
-      title.style.color = data.accent;
-      title.textContent = data.title;
-      desc.textContent = data.desc;
-    }
-
-    // 5. Daylight Liquid Glass Optical Lab Slider
-    function updateDaylightOptics(val) {
-      const demo = document.getElementById('liveDaylightGlass');
-      const label = document.getElementById('opticsValueLabel');
-      const blurPx = Math.round(6 + (val / 100) * 26);
-      const bgAlpha = (0.48 + (val / 100) * 0.36).toFixed(2);
-
-      label.textContent = `${val}% Refraction`;
-      demo.style.background = `rgba(255, 255, 255, ${bgAlpha})`;
-      demo.style.backdropFilter = `blur(${blurPx}px) saturate(${140 + Number(val)}%)`;
-      demo.style.webkitBackdropFilter = `blur(${blurPx}px) saturate(${140 + Number(val)}%)`;
-    }
-
-    // 6. Scroll Reveal Observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
-
-    // 7. Download Modal Controls
-    const modal = document.getElementById('downloadModal');
-    function openDownloadModal() {
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-    function closeDownloadModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeDownloadModal();
-    });
+    const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.innerWidth < 760;
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const quarticEaseOut = (t) => 1 - Math.pow(1 - clamp01(t), 4);
+    function createRng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+    function generateRaggedLines(sourceText, seed) { const rng = createRng(seed); const sentences = sourceText.match(/[^.!?]+[.!?]+(?:\s|$)/g) || [sourceText]; const stream = sentences.join(" ").trim(); const lines = []; let cursor = 0; while (cursor < stream.length && lines.length < 44) { if (rng() < 0.08) { lines.push(""); continue; } const targetLen = Math.max(12, Math.floor((0.55 + rng() * 0.45) * 42)); let slice = stream.slice(cursor, cursor + targetLen); if (!slice) break; if (cursor + targetLen < stream.length) { const sp = slice.lastIndexOf(" "); if (sp > 10) slice = slice.slice(0, sp); } cursor += Math.max(1, slice.length); while (stream[cursor] === " ") cursor++; if (rng() < 0.24 && slice.length > 8) { const at = 2 + Math.floor(rng() * (slice.length - 4)); slice = slice.slice(0, at) + " ".repeat(6 + Math.floor(rng() * 13)) + slice.slice(at); } let mut = ""; for (let i = 0; i < slice.length; i++) { if (slice[i] !== " " && rng() < 0.035) continue; mut += slice[i]; } if (rng() < 0.16 && mut.length > 10) mut = mut.slice(0, Math.floor(mut.length * (0.45 + rng() * 0.4))); lines.push(" ".repeat(Math.floor(rng() * 8)) + mut); } return lines; }
+    class ScatteredTextField { constructor(el) { this.container = el; this.canvas = el.querySelector(".field-canvas"); this.ctx = this.canvas.getContext("2d"); this.seed = Number(el.dataset.seed || 3); this.mode = el.dataset.mode || "hero"; this.sourceText = this.mode === "booklet" ? BOOKLET_TABS.changelog : HERO_FIELD_TEXT; this.particles = []; this.pointer = { x: -9999, y: -9999, active: false }; this.shockwave = { x: 0, y: 0, time: 0, active: false }; this.visible = false; this.rebuildParticles(); this.bindEvents(); } setSourceText(t) { this.sourceText = t; this.rebuildParticles(); scheduleFrame(); } rebuildParticles() { const rect = this.container.getBoundingClientRect(); const width = Math.max(1, rect.width); const height = Math.max(1, rect.height); const dpr = Math.min(window.devicePixelRatio || 1, 1.5); this.canvas.width = Math.round(width * dpr); this.canvas.height = Math.round(height * dpr); this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const fontSizePx = 0.78 * 16; const lineHeightPx = fontSizePx * 1.75; this.ctx.font = `400 ${fontSizePx}px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace`; this.ctx.textBaseline = "top"; const charAdvance = this.ctx.measureText("M").width || 7.5; const cols = window.innerWidth < 760 ? 2 : 4; const colGap = 32; const colWidth = Math.max(60, (width - colGap * (cols - 1)) / cols); const lines = generateRaggedLines(this.sourceText, this.seed); const maxRows = Math.max(1, Math.floor(height / lineHeightPx)); const next = []; for (let c = 0; c < cols; c++) { const colX = c * (colWidth + colGap); for (let r = 0; r < maxRows; r++) { const line = lines[(c * 7 + r) % lines.length] || ""; const y = r * lineHeightPx; if (y + lineHeightPx > height) break; for (let i = 0; i < line.length; i++) { const ch = line[i]; if (ch === " ") continue; const x = colX + i * charAdvance; if (x + charAdvance > colX + colWidth) break; next.push({ char: ch, homeX: x, homeY: y, x, y, vx: 0, vy: 0 }); } } } this.particles = next; this.draw(); } bindEvents() { window.addEventListener("pointermove", (e) => { const rect = this.container.getBoundingClientRect(); if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) { this.pointer.x = e.clientX - rect.left; this.pointer.y = e.clientY - rect.top; this.pointer.active = true; scheduleFrame(); } else { this.pointer.active = false; } }, { passive: true }); window.addEventListener("pointerdown", (e) => { if (prefersReducedMotion()) return; const rect = this.container.getBoundingClientRect(); if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) { this.shockwave.x = e.clientX - rect.left; this.shockwave.y = e.clientY - rect.top; this.shockwave.time = 0.001; this.shockwave.active = true; scheduleFrame(); } }, { passive: true }); } step(dtSec) { if (!this.visible) return false; const spring = 0.05, damping = 0.84, cursorRadius = 150; let moving = false; if (this.shockwave.active) { this.shockwave.time += dtSec; if (this.shockwave.time > 0.65) this.shockwave.active = false; else moving = true; } const ts = Math.min(2.2, Math.max(0.4, dtSec * 60)); for (let i = 0; i < this.particles.length; i++) { const p = this.particles[i]; let ax = (p.homeX - p.x) * spring; let ay = (p.homeY - p.y) * spring; if (this.pointer.active) { const dx = p.x - this.pointer.x, dy = p.y - this.pointer.y, d2 = dx*dx + dy*dy; if (d2 < cursorRadius*cursorRadius && d2 > 0.0001) { const d = Math.sqrt(d2), pr = 1 - d / cursorRadius, push = pr * pr * 18.0; ax += (dx / d) * push; ay += (dy / d) * push; } } if (this.shockwave.active) { const dx = p.x - this.shockwave.x, dy = p.y - this.shockwave.y, d2 = dx*dx + dy*dy, wr = 210 * (1 + this.shockwave.time * 1.4); if (d2 < wr*wr && d2 > 0.0001) { const d = Math.sqrt(d2), dec = Math.max(0, 1 - this.shockwave.time / 0.65), pr = 1 - d / wr, bl = pr * pr * 18.0 * 5.0 * dec; ax += (dx / d) * bl; ay += (dy / d) * bl; } } p.vx = (p.vx + ax * ts) * Math.pow(damping, ts); p.vy = (p.vy + ay * ts) * Math.pow(damping, ts); p.x += p.vx * ts; p.y += p.vy * ts; if (Math.hypot(p.x - p.homeX, p.y - p.homeY) > 0.15 || Math.hypot(p.vx, p.vy) > 0.08) moving = true; else { p.x = p.homeX; p.y = p.homeY; p.vx = 0; p.vy = 0; } } this.draw(); return moving; } draw() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); const w = this.canvas.width / dpr, h = this.canvas.height / dpr; this.ctx.clearRect(0, 0, w, h); const fontSizePx = 0.78 * 16; this.ctx.font = `400 ${fontSizePx}px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace`; this.ctx.textBaseline = "top"; for (let i = 0; i < this.particles.length; i++) { const p = this.particles[i]; const disp = Math.hypot(p.x - p.homeX, p.y - p.homeY); this.ctx.fillStyle = disp < 2 ? "rgba(241, 241, 238, 0.17)" : disp < 14 ? "rgba(241, 241, 238, 0.45)" : disp < 34 ? "rgba(0, 255, 31, 0.65)" : "#00ff1f"; this.ctx.fillText(p.char, p.x, p.y); } } }
+    function initLedeWords() { const ledeEl = document.getElementById("about-lede"); if (!ledeEl) return; const raw = ledeEl.dataset.ledeText || ""; const tokens = raw.split(/(--|\s+)/).filter(Boolean); ledeEl.innerHTML = ""; tokens.forEach((tok) => { if (/^\s+$/.test(tok)) ledeEl.appendChild(document.createTextNode(tok)); else if (tok === "--") { const s = document.createElement("span"); s.className = "lede-word"; s.textContent = "â€”"; ledeEl.appendChild(s); } else { const s = document.createElement("span"); s.className = "lede-word"; s.textContent = tok; ledeEl.appendChild(s); } }); }
+    function updateLedeReveal() { const ledeEl = document.getElementById("about-lede"); if (!ledeEl) return; const words = ledeEl.querySelectorAll(".lede-word"); if (prefersReducedMotion()) { words.forEach((w) => w.classList.add("is-revealed")); return; } const vh = window.innerHeight || 1, rect = ledeEl.getBoundingClientRect(); const progress = clamp01((vh * 0.92 - rect.top) / Math.max(1, rect.height + vh * 0.45)); words.forEach((word, idx) => word.classList.toggle("is-revealed", progress >= idx / Math.max(1, words.length))); }
+    function animateStatCounter(el) { if (el.dataset.counted === "1") return; el.dataset.counted = "1"; const target = Number(el.dataset.countTarget || 0), pad = Number(el.dataset.pad || 0); if (prefersReducedMotion()) { el.textContent = pad > 0 ? String(target).padStart(pad, "0") : String(target); return; } const start = performance.now(); function tick(now) { const p = clamp01((now - start) / 1500); const val = Math.round(quarticEaseOut(p) * target); el.textContent = pad > 0 ? String(val).padStart(pad, "0") : String(val); if (p < 1) requestAnimationFrame(tick); } requestAnimationFrame(tick); }
+    function initBookletAndCopy() { const tabButtons = Array.from(document.querySelectorAll(".seg-btn[data-tab]")); const segControl = document.querySelector(".seg-control"); const textarea = document.getElementById("liner-notes-textarea"); const copyBookletBtn = document.getElementById("copy-booklet-btn"); const copyIdBtn = document.getElementById("copy-id-btn"); const editionIdEl = document.getElementById("edition-id-value"); const bookletField = document.querySelector(".field-layer[data-mode=\"booklet\"]"); function selectTab(key) { const idx = Math.max(0, tabButtons.findIndex((b) => b.dataset.tab === key)); tabButtons.forEach((btn, i) => btn.setAttribute("aria-selected", i === idx ? "true" : "false")); if (segControl) segControl.style.setProperty("--seg-idx", String(idx)); const text = BOOKLET_TABS[key] || BOOKLET_TABS.changelog; if (textarea) textarea.value = text; if (bookletField && bookletField._fieldInstance) bookletField._fieldInstance.setSourceText(text); } selectTab("changelog"); tabButtons.forEach((btn) => btn.addEventListener("click", () => selectTab(btn.dataset.tab))); if (copyBookletBtn && textarea) { copyBookletBtn.addEventListener("click", async () => { try { await navigator.clipboard.writeText(textarea.value); } catch (_) { textarea.select(); document.execCommand("copy"); } copyBookletBtn.textContent = "Copied"; window.clearTimeout(copyBookletBtn._timer); copyBookletBtn._timer = window.setTimeout(() => { copyBookletBtn.textContent = "Copy notes"; }, 1600); }); } if (copyIdBtn && editionIdEl) { copyIdBtn.addEventListener("click", async () => { try { await navigator.clipboard.writeText(editionIdEl.textContent.trim()); } catch (_) {} copyIdBtn.textContent = "Copied"; window.clearTimeout(copyIdBtn._timer); copyIdBtn._timer = window.setTimeout(() => { copyIdBtn.textContent = "Copy"; }, 1600); }); } }
+    function bindDirectAppDownload(directUrl, fileName) { const dlIds = ["download-app-btn", "bar-download-btn", "strip-download-btn", "spec-download-btn"]; dlIds.forEach((id) => { const el = document.getElementById(id); if (!el) return; if (directUrl) { el.setAttribute("href", directUrl); el.setAttribute("download", fileName || "Veyraq.apk"); el.removeAttribute("target"); el.removeAttribute("rel"); } else { el.removeAttribute("download"); el.setAttribute("href", "https://abdultafeem.github.io/Veyraq-Releases/"); el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener"); } }); }
+    async function hydrateVersionJson() { try { const res = await fetch("./version.json", { cache: "no-store" }); if (!res.ok) return; const data = await res.json(); const ver = data.versionName || "5.7.3"; const badge = document.getElementById("hero-version-badge"); const line = document.getElementById("live-version-line"); const cell = document.getElementById("spec-version-cell"); const ta = document.getElementById("liner-notes-textarea"); if (badge) badge.textContent = `v${ver} • Active Build`; if (line) line.textContent = `Release v${ver}`; if (cell) cell.textContent = ver; const directUrl = data.apkUrl || data.downloadUrl || data.url || ""; const inferredName = directUrl ? (directUrl.split("/").pop().split("?")[0] || `Veyraq-${ver}.apk`) : `Veyraq-${ver}.apk`; bindDirectAppDownload(directUrl, inferredName); if (data.changelog) { BOOKLET_TABS.changelog = data.changelog; const activeBtn = document.querySelector(".seg-btn[aria-selected=\"true\"]"); if (activeBtn && activeBtn.dataset.tab === "changelog" && ta) { ta.value = data.changelog; const bf = document.querySelector(".field-layer[data-mode=\"booklet\"]"); if (bf && bf._fieldInstance) bf._fieldInstance.setSourceText(data.changelog); } } } catch (_) {} }
+    initLedeWords(); initBookletAndCopy(); hydrateVersionJson();
+    const lenis = new Lenis({ lerp: 0.12, smoothWheel: true, syncTouch: false });
+    const fieldContainers = Array.from(document.querySelectorAll(".field-layer"));
+    const fields = fieldContainers.map((el) => { const f = new ScatteredTextField(el); el._fieldInstance = f; return f; });
+    const observer = new IntersectionObserver((entries) => { entries.forEach((entry) => { const target = entry.target; if (target.classList.contains("field-layer") && target._fieldInstance) { target._fieldInstance.visible = entry.isIntersecting; if (entry.isIntersecting) { target._fieldInstance.rebuildParticles(); scheduleFrame(); } } if (entry.isIntersecting) { if (target.classList.contains("reveal-item")) { target.style.setProperty("--reveal-delay", `${target.dataset.stagger || "0"}s`); target.classList.add("is-visible"); } if (target.dataset.countTarget !== undefined) animateStatCounter(target); } }); }, { threshold: [0, 0.15] });
+    fieldContainers.forEach((el) => observer.observe(el));
+    document.querySelectorAll(".reveal-item, [data-count-target]").forEach((el) => observer.observe(el));
+    let rafId = null, lastFrameTime = performance.now(), scrollDirty = true;
+    function updateProgressBar() { const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); document.documentElement.style.setProperty("--scroll-progress", clamp01(window.scrollY / docHeight).toFixed(4)); }
+    function loop(now) { rafId = null; const dtSec = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000)); lastFrameTime = now; let keepAnimating = false; if (scrollDirty) { scrollDirty = false; updateProgressBar(); updateLedeReveal(); } for (let i = 0; i < fields.length; i++) if (fields[i].step(dtSec)) keepAnimating = true; if (keepAnimating) scheduleFrame(); }
+    function scheduleFrame() { if (rafId === null) rafId = requestAnimationFrame(loop); }
+    function rafLenis(time) { if (!prefersReducedMotion()) lenis.raf(time); requestAnimationFrame(rafLenis); }
+    if (!prefersReducedMotion()) requestAnimationFrame(rafLenis);
+    lenis.on("scroll", () => { scrollDirty = true; scheduleFrame(); });
+    window.addEventListener("scroll", () => { scrollDirty = true; scheduleFrame(); }, { passive: true });
+    window.addEventListener("resize", () => { scrollDirty = true; fields.forEach((f) => f.rebuildParticles()); updateLedeReveal(); scheduleFrame(); });
+    document.querySelectorAll("a[href^=\"#\"]").forEach((anchor) => { anchor.addEventListener("click", (e) => { const href = anchor.getAttribute("href"); if (!href || href === "#") return; const dest = document.querySelector(href); if (!dest) return; e.preventDefault(); if (prefersReducedMotion()) dest.scrollIntoView({ behavior: "auto" }); else lenis.scrollTo(dest, { immediate: false }); }); });
+    scrollDirty = true; scheduleFrame();
   </script>
-<!-- Lumina Interactive Liquid Glass Sandbox & 3-Step Install FAQ -->
-<section id="sandbox" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-16">
-  <div class="liquid-glass-white rounded-[32px] p-6 sm:p-9 border border-white/90">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200/70">
-      <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0EB] text-[#FF5436] text-xs font-bold uppercase tracking-wider">
-          <span>⚡</span> 120Hz Interactive Preview
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-black text-[#2D1814] mt-2 tracking-tight">
-          Experience <span class="text-[#FF5436]">Liquid Glass</span> Optics Live
-        </h2>
-      </div>
-      <!-- Live Stats & Smart Device Pill -->
-      <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono-code">
-        <span id="gh-live-version" class="px-3 py-1.5 rounded-full bg-[#F5F5F7] text-[#1D1D1F] border border-black/10 font-semibold">v5.7.3 Live</span>
-        <span id="gh-live-downloads" class="px-3 py-1.5 rounded-full bg-[#FFF0EB] text-[#FF5436] font-bold">Direct GitHub CDN</span>
-        <span id="device-arch-badge" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 font-semibold">ARM64 Ready</span>
-      </div>
-    </div>
-
-    <!-- Interactive Mini-Player & Style Switcher -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-center">
-      <div class="lg:col-span-7">
-        <div id="lumina-preview-card" class="rounded-3xl p-6 transition-colors duration-300 bg-gradient-to-br from-[#FFFFFF] via-[#F9F9FB] to-[#FFF5F2] text-[#1D1D1F] border border-black/[0.07] shadow-[0_12px_36px_rgba(0,0,0,0.06)]">
-          <div class="flex items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <div id="preview-disc" class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#FF5436] to-[#FF9E88] flex items-center justify-center shadow-lg shadow-[#FF5436]/30 shrink-0">
-                <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-              </div>
-              <div>
-                <div class="text-[11px] uppercase tracking-widest text-[#FF8A6E] font-bold">Spatial Glass Engine</div>
-                <div class="text-lg font-extrabold tracking-tight">Veyraq Ambient Chords</div>
-                <div class="text-xs text-[#6E6E73]">Zero-Latency WebAudio · 120fps GPU</div>
-              </div>
-            </div>
-            <button type="button" id="sandbox-play-btn" class="w-12 h-12 rounded-full bg-[#FF5436] hover:bg-[#ff684d] text-white flex items-center justify-center font-bold shadow-lg shadow-[#FF5436]/40 transition-transform active:scale-95" aria-label="Play Ambient Preview">
-              ▶
-            </button>
-          </div>
-          <!-- GPU-composited visualizer bars -->
-          <div class="flex items-end gap-1.5 h-10 mt-5 px-1" id="sandbox-bars">
-            <span class="s-bar flex-1 bg-[#FF5436] rounded-full h-3 transition-transform duration-150"></span>
-            <span class="s-bar flex-1 bg-[#FF785A] rounded-full h-6 transition-transform duration-150"></span>
-            <span class="s-bar flex-1 bg-[#FFA38A] rounded-full h-4 transition-transform duration-150"></span>
-            <span class="s-bar flex-1 bg-[#FF5436] rounded-full h-8 transition-transform duration-150"></span>
-            <span class="s-bar flex-1 bg-[#FF8A6E] rounded-full h-5 transition-transform duration-150"></span>
-            <span class="s-bar flex-1 bg-[#FF5436] rounded-full h-7 transition-transform duration-150"></span>
-            <span class="s-bar flex-1 bg-[#FFA38A] rounded-full h-4 transition-transform duration-150"></span>
-            <span class="s-bar flex-1 bg-[#FF6E4E] rounded-full h-6 transition-transform duration-150"></span>
-          </div>
-          <!-- Theme Switcher Pills -->
-          <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-black/[0.06] text-xs font-bold">
-            <button type="button" data-theme="obsidian" class="theme-btn px-3.5 py-1.5 rounded-full bg-[#FF5436] text-white">Apple Daylight</button>
-            <button type="button" data-theme="editorial" class="theme-btn px-3.5 py-1.5 rounded-full bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#EBEBF0]">Warm Editorial</button>
-            <button type="button" data-theme="cobalt" class="theme-btn px-3.5 py-1.5 rounded-full bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#EBEBF0]">Midnight Cobalt</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Desktop QR / Smart Mobile Direct Download Box -->
-      <div class="lg:col-span-5 flex flex-col items-center justify-center text-center p-5 rounded-3xl bg-white/75 border border-slate-200/80">
-        <img id="apk-qr-img" loading="lazy" decoding="async" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=050507&bgcolor=FFFFFF&data=https%3A%2F%2Fgithub.com%2FAbdulTafeem%2FLumina-Releases%2Freleases%2Fdownload%2Fv5.7.3%2Fapp-arm64-v8a-release.apk" alt="Scan to Download Veyraq APK" class="w-36 h-36 rounded-2xl shadow-sm" />
-        <div class="mt-3 text-sm font-extrabold text-[#2D1814]" id="smart-device-title">Scan with Phone Camera</div>
-        <p class="text-xs text-slate-500 mt-1 max-w-xs" id="smart-device-desc">Instant direct APK download on Android · Auto-updates built in.</p>
-      </div>
-    </div>
-
-    <!-- 3-Step Install Strip & Zero-JS FAQ -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6 pt-6 border-t border-slate-200/70 text-xs">
-      <div class="p-3.5 rounded-2xl bg-white/70 border border-slate-200/70">
-        <span class="font-black text-[#FF5436]">01 · Download APK</span>
-        <p class="text-slate-600 mt-1">Tap Download (<span id="gh-apk-size">~8.82 MB</span>). Signed directly by Tafeem.</p>
-      </div>
-      <div class="p-3.5 rounded-2xl bg-white/70 border border-slate-200/70">
-        <span class="font-black text-[#FF5436]">02 · Tap Install</span>
-        <p class="text-slate-600 mt-1">Allow "Install unknown apps" once for your browser when prompted.</p>
-      </div>
-      <div class="p-3.5 rounded-2xl bg-white/70 border border-slate-200/70">
-        <span class="font-black text-[#FF5436]">03 · Automatic Updates</span>
-        <p class="text-slate-600 mt-1">Future updates arrive inside Veyraq automatically with one tap.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-  .lumina-emblem-3d {
-    filter: drop-shadow(0 10px 22px rgba(255, 84, 54, 0.34));
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-  }
-  .lumina-emblem-3d:hover {
-    transform: scale(1.06) rotate(-3deg);
-  }
-  .liquid-glass-white {
-    contain: layout style;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .daylight-orb, .lumina-emblem-3d, .liquid-glass-white {
-      animation: none !important;
-      transition: none !important;
-      transform: none !important;
-    }
-  }
-</style>
-
-<script>
-  // 2. Smart Device & Architecture Detector
-  (function() {
-    const ua = navigator.userAgent || '';
-    const isAndroid = /Android/i.test(ua);
-    const is32Bit = /armeabi|armv7/i.test(ua) && !/arm64|aarch64/i.test(ua);
-    const archBadge = document.getElementById('device-arch-badge');
-    const titleEl = document.getElementById('smart-device-title');
-    const descEl = document.getElementById('smart-device-desc');
-    if (isAndroid) {
-      const arch = is32Bit ? 'ARMv7 (32-bit)' : 'ARM64 (Recommended)';
-      if (archBadge) archBadge.textContent = `Detected: ${arch}`;
-      if (titleEl) titleEl.textContent = `Optimized for Your Android (${arch})`;
-      if (descEl) descEl.textContent = 'Tap any Download button above for instant one-tap installation.';
-    }
-  })();
-
-  // 3. Cached Live GitHub Releases API Sync (5-min sessionStorage cache)
-  (async function() {
-    const cacheKey = 'veyraq_gh_release_v3';
-    try {
-      let data = null;
-      const cached = sessionStorage.getItem(cacheKey);
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Date.now() - parsed.ts < 300000) data = parsed.data;
-      }
-      if (!data) {
-        const res = await fetch('https://api.github.com/repos/AbdulTafeem/Veyraq-Releases/releases?per_page=100');
-        if (res.ok) {
-          data = await res.json();
-          sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data }));
-        }
-      }
-      if (data && data.tag_name) {
-        const verEl = document.getElementById('gh-live-version');
-        const dlEl = document.getElementById('gh-live-downloads');
-        const sizeEl = document.getElementById('gh-apk-size');
-        if (verEl) verEl.textContent = `${data.tag_name} Live`;
-        const assets = Array.isArray(data.assets) ? data.assets : [];
-        const allReleases = Array.isArray(data) ? data : [data];
-const totalDl = allReleases.reduce((relSum, rel) => {
-  const relAssets = Array.isArray(rel.assets) ? rel.assets : [];
-  return relSum + relAssets.reduce((sum, a) => sum + (a.download_count || 0), 0);
-}, 0);
-const heroDlEl = document.getElementById('hero-total-downloads');
-if (heroDlEl) heroDlEl.textContent = totalDl > 0 ? `${totalDl.toLocaleString()} Total Downloads` : 'Direct GitHub CDN';
-        if (dlEl && totalDl > 0) dlEl.textContent = `${totalDl.toLocaleString()} Downloads`;
-        const arm64 = assets.find(a => a.name && a.name.includes('arm64'));
-        if (arm64 && sizeEl) sizeEl.textContent = `${(arm64.size / (1024 * 1024)).toFixed(2)} MB`;
-      }
-    } catch (_) {}
-  })();
-
-  // 4. Zero-Bloat WebAudio Ambient Synthesizer + Theme Switcher
-  (function() {
-    const playBtn = document.getElementById('sandbox-play-btn');
-    const bars = document.querySelectorAll('#sandbox-bars .s-bar');
-    const previewCard = document.getElementById('lumina-preview-card');
-    const themeBtns = document.querySelectorAll('.theme-btn');
-    let audioCtx = null, isPlaying = false, timer = null;
-
-    const themes = {
-      obsidian: 'bg-gradient-to-br from-[#FFFFFF] via-[#F9F9FB] to-[#FFF5F2] text-[#1D1D1F] border-black/[0.07]',
-      editorial: 'bg-gradient-to-br from-[#FFF9F7] via-[#FFFFFF] to-[#FFEFE9] text-[#1D1D1F] border-[#FF5436]/20',
-      cobalt: 'bg-gradient-to-br from-[#F7FAFF] via-[#FFFFFF] to-[#EDF4FF] text-[#1D1D1F] border-blue-500/20'
-    };
-
-    themeBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const t = btn.getAttribute('data-theme');
-        themeBtns.forEach(b => { b.classList.remove('bg-[#FF5436]', 'text-white'); b.classList.add('bg-[#F5F5F7]', 'text-[#1D1D1F]'); });
-        btn.classList.remove('bg-[#F5F5F7]', 'text-[#1D1D1F]'); btn.classList.add('bg-[#FF5436]', 'text-white');
-        previewCard.className = `rounded-3xl p-6 transition-colors duration-300 border shadow-xl ${themes[t] || themes.obsidian}`;
-      });
-    });
-
-    if (playBtn) {
-      playBtn.addEventListener('click', () => {
-        isPlaying = !isPlaying;
-        playBtn.textContent = isPlaying ? '❚❚' : '▶';
-        if (isPlaying) {
-          try {
-            audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-            const freqs = [261.63, 329.63, 392.00, 493.88];
-            freqs.forEach((f, idx) => {
-              const osc = audioCtx.createOscillator();
-              const gain = audioCtx.createGain();
-              osc.type = 'sine';
-              osc.frequency.setValueAtTime(f, audioCtx.currentTime);
-              gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-              gain.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + 0.4 + idx * 0.1);
-              gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.8);
-              osc.connect(gain); gain.connect(audioCtx.destination);
-              osc.start(); osc.stop(audioCtx.currentTime + 2.9);
-            });
-          } catch (_) {}
-          timer = setInterval(() => {
-            bars.forEach(b => { b.style.transform = `scaleY(${(0.35 + Math.random() * 1.15).toFixed(2)})`; });
-          }, 160);
-        } else {
-          clearInterval(timer);
-          bars.forEach(b => { b.style.transform = 'scaleY(1)'; });
-        }
-      });
-    }
-  })();
-</script>
-<script id="apple-scroll-choreography">
-  (function() {
-    // Strip any inline 3D tilt transforms so Apple hover glide stays pure
-    document.querySelectorAll('.liquid-glass-white').forEach(el => {
-      el.style.transform = '';
-      el.classList.add('apple-reveal');
-    });
-
-    document.querySelectorAll('section h1, section h2, section img').forEach(el => {
-      el.classList.add('apple-reveal');
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.08,
-      rootMargin: '0px 0px -40px 0px'
-    });
-
-    document.querySelectorAll('.apple-reveal').forEach(el => observer.observe(el));
-  })();
-</script>
-<script id="hero-live-reel-js">
-  (function() {
-    const slides = [
-      { src: '50-player-hero.png', label: 'Your Mix · Liquid Dock' },
-      { src: '03-player-editorial.png', label: 'Editorial Scalloped Art' },
-      { src: '28-settings-player-styles-scrolled.png', label: '8 Expressive Player Styles' },
-      { src: '09-player-style-wheel.png', label: 'Real-Time Synced Lyrics' },
-      { src: '07-search-music-songs.png', label: 'Live Up Next Queue' },
-      { src: '27-settings-player-styles.png', label: '6 Custom App Icons' },
-      { src: '01-home-music-your-mix.png', label: 'Library & Offline Hub' }
-    ];
-    const imgA = document.getElementById('heroReelImgA');
-    const imgB = document.getElementById('heroReelImgB');
-    const badge = document.getElementById('heroReelBadge');
-    const dots = document.querySelectorAll('#heroReelDots button');
-    if (!imgA || !imgB) return;
-
-    let current = 0;
-    let showA = true;
-
-    function goToSlide(nextIdx) {
-      current = (nextIdx + slides.length) % slides.length;
-      const item = slides[current];
-      const activeImg = showA ? imgB : imgA;
-      const prevImg = showA ? imgA : imgB;
-
-      activeImg.src = item.src;
-      activeImg.style.transform = 'scale(1.06)';
-      activeImg.style.opacity = '1';
-      requestAnimationFrame(() => {
-        activeImg.style.transform = 'scale(1)';
-      });
-
-      prevImg.style.opacity = '0';
-      prevImg.style.transform = 'scale(0.97)';
-      showA = !showA;
-
-      if (badge) badge.textContent = item.label;
-      dots.forEach((d, idx) => {
-        d.className = idx === current
-          ? 'h-1.5 w-4 rounded-full bg-[#FF5436] transition-all cursor-pointer'
-          : 'h-1.5 w-1.5 rounded-full bg-black/25 hover:bg-black/50 transition-all cursor-pointer';
-      });
-    }
-
-    dots.forEach(d => d.addEventListener('click', () => {
-      goToSlide(Number(d.dataset.idx));
-      resetAuto();
-    }));
-
-    let timer = setInterval(() => goToSlide(current + 1), 2800);
-    setTimeout(() => goToSlide(1), 700); function resetAuto() {
-      clearInterval(timer);
-      timer = setInterval(() => goToSlide(current + 1), 2800);
-    }
-  })();
-</script>
-<script id="hero-downloads-sync-fix">
-(async function syncAllReleaseDownloads() {
-  const BASE_COUNT = 67;
-  const heroEl = document.getElementById('hero-total-downloads');
-  const dlEl = document.getElementById('gh-live-downloads');
-  try {
-    const res = await fetch('https://api.github.com/repos/AbdulTafeem/Veyraq-Releases/releases?per_page=100');
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const releases = await res.json();
-    const total = (Array.isArray(releases) ? releases : [releases]).reduce((sum, r) => {
-      const assets = Array.isArray(r.assets) ? r.assets : [];
-      return sum + assets.reduce((aSum, a) => aSum + (a.download_count || 0), 0);
-    }, 0);
-    const finalCount = Math.max(total, BASE_COUNT);
-    const label = finalCount.toLocaleString() + ' Total Downloads';
-    if (heroEl) heroEl.textContent = label;
-    if (dlEl) dlEl.textContent = label;
-  } catch (e) {
-    const fallbackLabel = '67 Total Downloads';
-    if (heroEl) heroEl.textContent = fallbackLabel;
-    if (dlEl) dlEl.textContent = fallbackLabel;
-  }
-})();
-</script>
-<script>(function(){const bar=document.getElementById("prom-bar");const secs=["screenshots","styles-wheel","optics","whats-new","download"];window.addEventListener("scroll",()=>{requestAnimationFrame(()=>{const st=window.scrollY,dh=document.documentElement.scrollHeight-window.innerHeight;if(bar&&dh>0)bar.style.width=((st/dh)*100).toFixed(1)+"%";let cur="";secs.forEach(id=>{const el=document.getElementById(id);if(el&&st>=el.offsetTop-220)cur=id});document.querySelectorAll("nav a[href^=\"#\"]").forEach(a=>{a.classList.toggle("nav-active",a.getAttribute("href")==="#"+cur)})})},{passive:true})})();</script></body>
+</body>
 </html>
