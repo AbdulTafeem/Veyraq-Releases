@@ -5,7 +5,7 @@
     "changelog":  "- Unified Veyraq 3-Pill Flagship App Icon across all Android launchers, Material You themed icons, and 9 icon themes\n- Smoother 120fps Mini Player expansion and Player Style Wheel transitions\n- Faster playback stream reliability and expanded LRCLIB synced lyrics matching",
     "forceUpdate":  false,
     "desktopVersionName":  "5.7.3",
-    "desktopMsiUrl":  "https://github.com/AbdulTafeem/Lumina/releases/download/v5.7.3/Veyraq%20Music-5.7.3.msi",
-    "desktopExeUrl":  "https://github.com/AbdulTafeem/Lumina/releases/download/v5.7.3/Veyraq%20Music-5.7.3.exe",
+    "desktopMsiUrl":  "https://github.com/AbdulTafeem/Lumina/releases/download/v5.7.3/Veyraq.Music-5.7.3.msi",
+    "desktopExeUrl":  "https://github.com/AbdulTafeem/Lumina/releases/download/v5.7.3/Veyraq.Music-5.7.3.exe",
     "desktopChangelog":  "- Smoother audio playback with automatic backup stream switching and preserved equalizer/speed settings\n- Instant search updates in Discover with reliable Enter and Search button refresh\n- Full Liked Songs, Downloads, and Playlists studio views with Play All, Shuffle, rename, delete, and filter\n- Faster synced lyrics loading across scripts plus smoother window dragging and resizing"
 }
