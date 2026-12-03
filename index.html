@@ -118,7 +118,7 @@
     <div class="section-content hero-top">
       <nav class="strip-row mono-caps" aria-label="Primary">
         <span class="bullet-label">Veyraq / Releases</span>
-        <span class="bullet-label" id="hero-version-badge">v5.7.3 &bull; Active Build</span>
+        <span class="bullet-label" id="hero-version-badge">Android v5.7.3 &bull; Windows v0.4.0</span>
         <div class="nav-links">
           <a class="nav-link" href="#about">Overview</a>
           <a class="nav-link" href="#booklet">Release Notes</a>
@@ -131,7 +131,8 @@
       <p class="hero-sub">Spatial mixes, multi-style players, synced lyrics matching, and unified flagship icons across Veyraq and Lumia releases. Tap Download App to start downloading the build directly, or open the official release hub.</p>
       <div class="hero-actions">
         <a id="download-app-btn" class="btn-neon-primary mono-caps" href="https://abdultafeem.github.io/Veyraq-Releases/" download><span>Download App</span><span aria-hidden="true">&#8595;</span></a>
-        <a class="btn-ghost-chalk mono-caps" href="https://abdultafeem.github.io/Veyraq-Releases/" target="_blank" rel="noopener"><span>Release Portal &#8599;</span></a>
+        <a id="download-win-btn" class="btn-ghost-chalk mono-caps" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v0.4.0-win/Veyraq-0.4.0.0-win-x64-portable.zip" download="Veyraq-0.4.0.0-win-x64-portable.zip"><span>Download Windows (x64) &#8595;</span></a>
+        <a class="btn-ghost-chalk mono-caps" href="https://github.com/AbdulTafeem/Veyraq-Windows" target="_blank" rel="noopener"><span>Windows Source &#8599;</span></a>
         <a class="btn-ghost-chalk mono-caps" href="#booklet"><span>Read Release Notes</span></a>
       </div>
     </div>
@@ -176,7 +177,7 @@
             <span class="seg-thumb" aria-hidden="true"></span>
             <button class="seg-btn mono-caps" type="button" role="tab" aria-selected="true" data-tab="changelog">Changelog</button>
             <button class="seg-btn mono-caps" type="button" role="tab" aria-selected="false" data-tab="styles">Player Styles</button>
-            <button class="seg-btn mono-caps" type="button" role="tab" aria-selected="false" data-tab="releases">Releases Hub</button>
+            <button class="seg-btn mono-caps" type="button" role="tab" aria-selected="false" data-tab="windows">Windows v0.4.0</button>
           </div>
           <button class="copy-booklet-btn mono-caps" type="button" id="copy-booklet-btn">Copy notes</button>
         </div>
@@ -202,7 +203,8 @@
         <div class="spec-tables-col">
           <table class="spec-table mono-caps" aria-label="Release metadata"><tbody>
             <tr><td>Release Portal</td><td><span class="spec-value-inline"><span id="edition-id-value">https://abdultafeem.github.io/Veyraq-Releases/</span><button class="copy-id-btn mono-caps" type="button" id="copy-id-btn">Copy</button></span></td></tr>
-            <tr><td>Version</td><td id="spec-version-cell">5.7.3</td></tr>
+            <tr><td>Android Version</td><td id="spec-version-cell">5.7.3</td></tr>
+            <tr><td>Windows Version</td><td>0.4.0 (WinUI 3 &middot; .NET 10 x64)</td></tr>
             <tr><td>Captures Included</td><td>5 PNG Screenshots (085034 - 085118)</td></tr>
               <tr><td>Copyright</td><td>© 2026 Veyraq · All rights reserved.</td></tr>
           </tbody></table>
@@ -216,7 +218,8 @@
           <span class="bullet-label mono-caps">Direct App Download</span>
           <h2 class="portal-title">Download Veyraq &amp; check updates.</h2>
           <p style="margin:0;">Tap below to trigger the app download directly or open the Veyraq Releases page for builds and changelog updates.</p>
-          <a id="spec-download-btn" class="portal-link-btn mono-caps" href="https://abdultafeem.github.io/Veyraq-Releases/" download><span>Download Veyraq App</span><span aria-hidden="true">&#8595;</span></a>
+          <a id="spec-download-btn" class="portal-link-btn mono-caps" href="https://abdultafeem.github.io/Veyraq-Releases/" download><span>Download Android APK</span><span aria-hidden="true">&#8595;</span></a>
+          <a class="portal-link-btn mono-caps" style="margin-top:0.5rem;" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v0.4.0-win/Veyraq-0.4.0.0-win-x64-portable.zip" download="Veyraq-0.4.0.0-win-x64-portable.zip"><span>Download Windows (x64 ZIP)</span><span aria-hidden="true">&#8595;</span></a>
         </div>
       </div>
     </section>
@@ -229,7 +232,7 @@
     const BOOKLET_TABS = {
       changelog: "- Unified Veyraq 3-pill flagship app icon across all Android launchers, Material You themed icons, and 9 icon themes. - Smoother 120fps Mini Player expansion and Player Style Wheel transitions. - Faster playback stream reliability and expanded LRCLIB synced lyrics matching.",
       styles: "Player Style Wheel modes: Canvas, Hero, Gesture, Dial, Editorial, Morph, Sticker, and Bento - paired with Your Spatial Mix, Kitty Spatial Mix, and Your Mix views.",
-      releases: "Official release portal: https://abdultafeem.github.io/Veyraq-Releases/ - check version.json and release assets for current build availability and changelog notes."
+      windows: "Veyraq for Windows v0.4.0 (WinUI 3 / .NET 10): Apple + Spotify hybrid Home Screen, Kitty Mode by Avnisha with 3D Kitty overlays, zero-allocation 60fps word-by-word lyrics, and 4K YouTube thumbnails."
     };
     const isPhoneViewport = () => window.innerWidth < 760;
     const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -3,5 +3,8 @@
     "versionName":  "5.7.3",
     "apkUrl":  "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.7.3/app-arm64-v8a-release.apk",
     "changelog":  "- Unified Veyraq 3-Pill Flagship App Icon across all Android launchers, Material You themed icons, and 9 icon themes\n- Smoother 120fps Mini Player expansion and Player Style Wheel transitions\n- Faster playback stream reliability and expanded LRCLIB synced lyrics matching",
-    "forceUpdate":  false
+    "forceUpdate":  false,
+    "windowsVersion":  "0.4.0",
+    "windowsUrl":  "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v0.4.0-win/Veyraq-0.4.0.0-win-x64-portable.zip",
+    "windowsChangelog":  "- Apple + Spotify hybrid Home Screen with full-pill category filters and curated Your Mix card\n- Kitty Mode by Avnisha with 3D sculpted Kitty overlays and live chromatic backdrop tint sync\n- Zero-allocation 60fps word-by-word stage lyrics, 4K YouTube thumbnails, and precision lyric sync"
 }
