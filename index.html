@@ -103,6 +103,16 @@
     @media (max-width: 1024px) { .ss-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .feature-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 759px) { body { font-size: 16px; } .field-layer { padding-left: var(--side-pad); padding-right: var(--side-pad); } .hero-actions { flex-direction: column; } .btn-neon-primary, .btn-ghost-chalk { width: 100%; } .ss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ss-grid .ss-card:last-child .ss-img-wrap { aspect-ratio: 9 / 16; } .feature-matrix, .stats-grid, .spec-layout { grid-template-columns: 1fr; } .feature-cell { border-right: none; } .booklet-controls { justify-content: stretch; } .seg-control { max-width: none; width: 100%; } .copy-booklet-btn { width: 100%; } .booklet-line--ears { margin-left: 10%; } }
     @media (prefers-reduced-motion: reduce) { .hero-wordmark { opacity: 1; transform: none; animation: none; } .reveal-item, .lede-word { opacity: 1; transform: none; transition: none; } }
+    .platform-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--light-rule); border: 1px solid var(--light-rule); }
+    .platform-card { background: var(--light-card-bg); color: var(--light-card-fg); padding: clamp(1.25rem, 2.5vw, 2rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; }
+    .platform-card--win { background: #141714; color: var(--chalk); }
+    .platform-tag { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.25rem 0.6rem; border: 1px solid currentColor; width: fit-content; }
+    .platform-tag--neon { border-color: var(--neon); color: var(--neon); }
+    .platform-title { margin: 0; font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.02; letter-spacing: -0.03em; }
+    .platform-steps { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.94rem; color: var(--stone); }
+    .win-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--light-rule); border-top: 1px solid var(--light-rule); border-bottom: 1px solid var(--light-rule); }
+    .win-img-wrap { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink); }
+    @media (max-width: 900px) { .platform-grid, .win-grid { grid-template-columns: 1fr; } }
   </style>
   
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230d0d0d%27/%3E%3Crect x=%2712%27 y=%2714%27 width=%2710%27 height=%2736%27 rx=%275%27 fill=%27%23f1f1ee%27/%3E%3Crect x=%2727%27 y=%2710%27 width=%2710%27 height=%2744%27 rx=%275%27 fill=%27%2300ff1f%27/%3E%3Crect x=%2742%27 y=%2718%27 width=%2710%27 height=%2728%27 rx=%275%27 fill=%27%23f1f1ee%27/%3E%3C/svg%3E" />
@@ -133,12 +143,12 @@
         <a id="download-app-btn" class="btn-neon-primary mono-caps" href="https://abdultafeem.github.io/Veyraq-Releases/" download><span>Download for Android</span><span aria-hidden="true">&#8595;</span></a>
         <a id="download-win-btn" class="btn-ghost-chalk mono-caps" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v0.4.0-win/Veyraq-0.4.0.0-win-x64-portable.zip" download="Veyraq-0.4.0.0-win-x64-portable.zip"><span>Download for Windows &#8595;</span></a>
         <a class="btn-ghost-chalk mono-caps" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/tag/v0.4.0-win" target="_blank" rel="noopener"><span>View Windows Release &#8599;</span></a>
-        <a class="btn-ghost-chalk mono-caps" href="#booklet"><span>Read Release Notes</span></a>
+        <a class="btn-ghost-chalk mono-caps" href="#platforms"><span>Compare Platforms &#8595;</span></a>
       </div>
     </div>
     <a id="bar-download-btn" class="section-content hero-cta-bar" href="https://abdultafeem.github.io/Veyraq-Releases/" download>
       <span class="hero-cta-arrow" aria-hidden="true">&#8599;</span>
-      <span class="hero-cta-text">Download Veyraq App &mdash; abdultafeem.github.io/Veyraq-Releases</span>
+      <span class="hero-cta-text">Available Now for Android (v5.7.3) &amp; Windows PC (v0.4.0)</span>
       <span class="hero-cta-arrow" aria-hidden="true">&#8599;</span>
     </a>
   </header>
@@ -161,6 +171,42 @@
         <div class="feature-cell"><span class="bullet-label mono-caps">02 &bull; Player Style Wheel</span><p class="feature-desc">Switch live between Canvas, Hero, Gesture, Dial, Editorial, Morph, Sticker, and Bento player layouts with smooth transitions.</p></div>
         <div class="feature-cell"><span class="bullet-label mono-caps">03 &bull; Iconography &amp; Themes</span><p class="feature-desc">Unified Veyraq 3-pill flagship app icon across Android launchers, Material You themed icons, and 9 icon themes.</p></div>
         <div class="feature-cell"><span class="bullet-label mono-caps">04 &bull; Lyrics &amp; Stream Flow</span><p class="feature-desc">Faster stream reliability, expanded LRCLIB synced lyrics matching, and 120fps Mini Player expansion.</p></div>
+      </div>
+            <div class="platform-grid reveal-item" id="platforms" data-stagger="0.14">
+        <article class="platform-card">
+          <div style="display:flex;flex-direction:column;gap:0.85rem;">
+            <span class="platform-tag mono-caps">Android &bull; v5.7.3</span>
+            <h2 class="platform-title">Veyraq for Android</h2>
+            <p class="feature-desc" style="color:var(--stone);">Designed for phones with 120fps smooth transitions, Material You icons, Spatial Mixes, and instant offline-friendly listening.</p>
+            <ol class="platform-steps">
+              <li>Tap <strong>Download for Android</strong> below to get the APK file.</li>
+              <li>Open the downloaded file on your phone and allow install.</li>
+              <li>Launch Veyraq and start playing — no account required.</li>
+            </ol>
+          </div>
+          <a class="btn-neon-primary mono-caps" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.7.3/app-arm64-v8a-release.apk" download="Veyraq-v5.7.3-Android.apk"><span>Download for Android (APK)</span><span aria-hidden="true">&#8595;</span></a>
+        </article>
+        <article class="platform-card platform-card--win">
+          <div style="display:flex;flex-direction:column;gap:0.85rem;">
+            <span class="platform-tag platform-tag--neon mono-caps">Windows 10 / 11 &bull; v0.4.0</span>
+            <h2 class="platform-title">Veyraq for Windows PC</h2>
+            <p class="feature-desc" style="color:var(--stone);">Native desktop music &amp; video experience with quick category filters, <strong>Kitty Mode by Avnisha</strong>, and live word-by-word lyrics.</p>
+            <ol class="platform-steps">
+              <li>Click <strong>Download for Windows</strong> below to get the portable ZIP.</li>
+              <li>Right-click the downloaded ZIP file and choose <strong>Extract All</strong>.</li>
+              <li>Open the folder and double-click <strong>Veyraq.exe</strong> to run.</li>
+            </ol>
+          </div>
+          <a class="btn-neon-primary mono-caps" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v0.4.0-win/Veyraq-0.4.0.0-win-x64-portable.zip" download="Veyraq-0.4.0.0-win-x64-portable.zip"><span>Download for Windows (PC ZIP)</span><span aria-hidden="true">&#8595;</span></a>
+        </article>
+      </div>
+      <div class="ss-gallery-block reveal-item" data-stagger="0.16">
+        <div class="strip-row mono-caps"><span class="bullet-label">Windows Desktop Preview &bull; v0.4.0</span><span>Home &amp; Quick Picks &middot; Word-by-Word Lyrics &middot; Explore</span></div>
+        <div class="win-grid" role="list" aria-label="Veyraq for Windows desktop screenshots">
+          <figure class="ss-card" role="listitem"><div class="win-img-wrap"><img class="ss-img" src="veyraq-windows-home.png" alt="Veyraq for Windows Home Screen" loading="lazy" /></div><figcaption class="ss-meta mono-caps"><span>01 &bull; Windows Home</span><span class="ss-sub">Quick Picks &bull; Your Mix &bull; Top Artists</span></figcaption></figure>
+          <figure class="ss-card" role="listitem"><div class="win-img-wrap"><img class="ss-img" src="veyraq-windows-lyrics.png" alt="Veyraq for Windows Live Synced Lyrics" loading="lazy" /></div><figcaption class="ss-meta mono-caps"><span>02 &bull; Live Lyrics</span><span class="ss-sub">Word-by-Word Synced Stage</span></figcaption></figure>
+          <figure class="ss-card" role="listitem"><div class="win-img-wrap"><img class="ss-img" src="veyraq-windows-browse.png" alt="Veyraq for Windows Browse and Moods" loading="lazy" /></div><figcaption class="ss-meta mono-caps"><span>03 &bull; Browse &amp; Moods</span><span class="ss-sub">Charts &bull; Playlists &bull; Videos</span></figcaption></figure>
+        </div>
       </div>
       <div class="stats-grid">
         <article class="stat-card reveal-item" data-stagger="0.16"><div class="stat-number" data-count-target="9" data-pad="0">9</div><div class="stat-caption mono-caps">Icon themes plus Material You<br />and unified flagship icon</div></article>
@@ -188,7 +234,7 @@
           <span class="bullet-label">Unified Veyraq 3-pill flagship icon, Material You icons &amp; 9 icon themes</span>
           <span class="bullet-label">120fps Mini Player expansion &amp; smooth Player Style Wheel transitions</span>
           <span class="bullet-label">Improved stream reliability &amp; expanded LRCLIB synced lyrics matching</span>
-          <span class="bullet-label">Direct app downloads powered via version.json &amp; Veyraq-Releases</span>
+          <span class="bullet-label">Windows PC v0.4.0: New Home screen, Kitty Mode by Avnisha &amp; live word-by-word lyrics</span>
         </div>
         <div class="liner-notes-box-wrap">
           <label class="bullet-label mono-caps" for="liner-notes-textarea">Release Notes Inspector</label>
