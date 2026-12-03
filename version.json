@@ -5,6 +5,7 @@
     "changelog":  "- Unified Veyraq 3-Pill Flagship App Icon across all Android launchers, Material You themed icons, and 9 icon themes\n- Smoother 120fps Mini Player expansion and Player Style Wheel transitions\n- Faster playback stream reliability and expanded LRCLIB synced lyrics matching",
     "forceUpdate":  false,
     "windowsVersion":  "0.4.0",
-    "windowsUrl":  "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v0.4.0-win/Veyraq-0.4.0.0-win-x64-portable.zip",
-    "windowsChangelog":  "Veyraq for Windows v0.4.0 — Ad-free music \u0026 video player for Windows 10/11.\n- Clean new Home screen with quick filters \u0026 Your Mix card\n- Kitty Mode by Avnisha with pink theme \u0026 live ambient colors\n- Smooth live lyrics synced word-by-word with your song\n- Portable build: Download, Extract, and double-click Veyraq.exe"
+    "windowsChangelog":  "Veyraq for Windows v0.4.0 â€” Ad-free music \u0026 video player for Windows 10/11.\n- Clean new Home screen with quick filters \u0026 Your Mix card\n- Kitty Mode by Avnisha with pink theme \u0026 live ambient colors\n- Smooth live lyrics synced word-by-word with your song\n- Portable build: Download, Extract, and double-click Veyraq.exe",
+    "windowsUrl":  "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v0.4.0-win/Veyraq-0.4.0.0-win-x64-Setup.exe",
+    "windowsInstallerName":  "Veyraq-0.4.0.0-win-x64-Setup.exe"
 }
