@@ -3,7 +3,5 @@
   "versionName": "5.8.0",
   "apkUrl": "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.0/app-arm64-v8a-release.apk",
   "changelog": "- Refined iOS 26-inspired Liquid Glass navigation bar and floating mini player optics with AGSL shader on API 33+ and Material 3 fallback on API 30-32\n- Tapping the Search button now opens search reliably without unexpected closes\n- Dark and pure-black AMOLED themes have sharper text and icon contrast across every color palette\n- Hello Kitty Mode theme and accent changes now sync immediately across the full player, mini player, and sheets\n- Added Koda (GPL-3.0) and samasante/liquid-glass (MIT) attributions and updated default Downloads/Veyraq path",
-  "forceUpdate": false,
-  "windowsVersion": "0.4.0",
-  "windowsChangelog": "Veyraq for Windows v0.4.0"
+  "forceUpdate": false
 }
