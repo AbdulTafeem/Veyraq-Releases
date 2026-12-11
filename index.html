@@ -2,363 +2,2154 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Veyraq &mdash; Releases &amp; Overview (v5.8.1)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veyraq Vinyl Wall — Interactive Living Room Audio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400;12..96,75..100,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet" />
   <style>
-    @font-face { font-family: "Bricolage Grotesque"; src: url("https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl6AYRj_x9PpZBM1GIInHWVyNJ.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-stretch: 75% 100%; font-display: swap; }
-    @font-face { font-family: "IBM Plex Mono"; src: url("https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-    :root { --ink: #0d0d0d; --chalk: #f1f1ee; --stone: #d8d5cd; --neon: #00ff1f; --card-dark: #161614; --light-bg: var(--chalk); --light-fg: var(--ink); --light-card-bg: var(--ink); --light-card-fg: var(--chalk); --light-rule: var(--ink); --ease: cubic-bezier(.2, .7, .1, 1); --side-pad: clamp(0.9rem, 2.2vw, 2rem); --scroll-progress: 0; }
-    @media (prefers-color-scheme: dark) { :root { --light-bg: var(--ink); --light-fg: var(--chalk); --light-card-bg: var(--card-dark); --light-card-fg: var(--chalk); --light-rule: rgba(241, 241, 238, 0.28); } }
-    *, *::before, *::after { box-sizing: border-box; border-radius: 0; font-weight: 400; }
-    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
-    body { margin: 0; background: var(--ink); color: var(--chalk); font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-variation-settings: "wdth" 92, "opsz" 32; font-size: 17px; line-height: 1.5; letter-spacing: -0.01em; overflow-x: clip; }
-    a, button, [tabindex], input, textarea { font-family: inherit; color: inherit; touch-action: manipulation; }
-    a:focus-visible, button:focus-visible, [tabindex]:focus-visible, textarea:focus-visible { outline: 3px solid var(--neon); outline-offset: 4px; }
-    .section-green a:focus-visible, .section-green button:focus-visible, .section-green [tabindex]:focus-visible, .section-green textarea:focus-visible { outline-color: var(--ink); }
-    .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 50; pointer-events: none; background: transparent; }
-    .progress-fill { width: 100%; height: 100%; background: var(--neon); transform-origin: left center; transform: scaleX(var(--scroll-progress)); will-change: transform; }
-    .mono-caps { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: clamp(0.76rem, 1vw, 0.85rem); line-height: 1.35; letter-spacing: -0.02em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
-    .bullet-label { display: inline-flex; align-items: center; gap: 0.5em; }
-    .bullet-label::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; background: currentColor; flex: 0 0 auto; }
-    .brand-lockup { display: inline-flex; align-items: center; gap: 0.65rem; }
-    .brand-mark { width: 22px; height: 22px; display: block; flex: 0 0 auto; }
-    .status-pill { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.28rem 0.65rem; border: 1px solid rgba(0, 255, 31, 0.55); background: rgba(0, 255, 31, 0.08); color: var(--neon); }
-    .status-dot { width: 6px; height: 6px; background: var(--neon); border-radius: 999px; box-shadow: 0 0 8px var(--neon); }
-    .strip-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; flex-wrap: wrap; }
-    .nav-links { display: inline-flex; align-items: center; gap: clamp(0.9rem, 2.2vw, 1.75rem); flex-wrap: wrap; }
-    .nav-link { position: relative; text-decoration: none; padding: 0.25rem 0; min-height: 36px; display: inline-flex; align-items: center; }
-    .nav-link::after { content: ""; position: absolute; left: 0; bottom: 4px; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left center; transition: transform 0.4s var(--ease); }
-    .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
-    .field-layer { position: absolute; inset: 0; padding: var(--side-pad); pointer-events: none; z-index: 1; overflow: hidden; }
-    .field-canvas { width: 100%; height: 100%; display: block; }
-    .section-content { position: relative; z-index: 2; }
-    .reveal-item { opacity: 0; transform: translateY(28px); transition: opacity 0.85s var(--ease), transform 0.85s var(--ease); transition-delay: var(--reveal-delay, 0s); }
-    .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
-    .hero { position: relative; min-height: 100dvh; background: var(--ink); color: var(--chalk); padding: max(var(--side-pad), env(safe-area-inset-top)) max(var(--side-pad), env(safe-area-inset-right)) var(--side-pad) max(var(--side-pad), env(safe-area-inset-left)); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
-    .hero-top { position: relative; z-index: 5; }
-    .hero-main { display: flex; flex-direction: column; gap: clamp(1.1rem, 2.8vw, 2.4rem); padding-top: 1.5rem; padding-bottom: 1.25rem; }
-    .hero-wordmark { margin: 0; font-size: clamp(4rem, 18vw, 18rem); line-height: 0.82; letter-spacing: -0.055em; color: var(--chalk); margin-left: -0.03em; opacity: 0; transform: translateY(24px); animation: heroRise 1s var(--ease) forwards; }
-    @keyframes heroRise { to { opacity: 1; transform: translateY(0); } }
-    .hero-sub { max-width: 58ch; font-size: clamp(1rem, 1.75vw, 1.4rem); line-height: 1.45; color: var(--stone); margin: 0; }
-    .hero-actions { display: flex; align-items: stretch; gap: 0.85rem; flex-wrap: wrap; }
-    .btn-neon-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 48px; background: var(--neon); color: var(--ink); text-decoration: none; padding: 0.9rem 1.35rem; border: 1px solid var(--neon); cursor: pointer; transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease); }
-    .btn-neon-primary:hover, .btn-neon-primary:focus-visible { background: var(--ink); color: var(--neon); transform: translateY(-2px); }
-    .btn-ghost-chalk { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 48px; background: rgba(13, 13, 13, 0.72); color: var(--chalk); text-decoration: none; padding: 0.9rem 1.2rem; border: 1px solid rgba(241, 241, 238, 0.35); transition: border-color 0.3s var(--ease), color 0.3s var(--ease), background-color 0.3s var(--ease); }
-    .btn-ghost-chalk:hover, .btn-ghost-chalk:focus-visible { border-color: var(--neon); color: var(--neon); background: rgba(0, 255, 31, 0.06); }
-    .hero-cta-bar { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 54px; width: calc(100% + 2 * var(--side-pad)); margin-left: calc(-1 * var(--side-pad)); margin-bottom: calc(-1 * var(--side-pad)); padding: clamp(1.05rem, 2.2vw, 1.85rem) var(--side-pad); background: var(--neon); color: var(--ink); text-decoration: none; font-size: clamp(1rem, 2.2vw, 1.9rem); line-height: 1.15; letter-spacing: -0.02em; transition: background-color 0.35s var(--ease), color 0.35s var(--ease); }
-    .hero-cta-text { flex: 1; text-align: center; }
-    .hero-cta-arrow { display: inline-block; flex: 0 0 auto; transition: transform 0.35s var(--ease); }
-    .hero-cta-bar:hover, .hero-cta-bar:focus-visible { background: var(--ink); color: var(--neon); }
-    .hero-cta-bar:hover .hero-cta-arrow, .hero-cta-bar:focus-visible .hero-cta-arrow { transform: translate(4px, -4px); }
+    :root {
+      --ink: #17181c;
+      --ink-soft: rgba(23, 24, 28, 0.46);
+      --accent: #e11d48;
+      --bg-fallback: #e9e9ec;
+      --ease-main: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-unfold: cubic-bezier(0.3, 0.7, 0.2, 1);
+    }
 
-    /* Dedicated What's New in 5.8.1 Showcase */
-    .whats-new-band { background: #121210; color: var(--chalk); padding: clamp(2rem, 4vw, 3.5rem) var(--side-pad); border-bottom: 1px solid rgba(241, 241, 238, 0.18); display: flex; flex-direction: column; gap: clamp(1.4rem, 2.8vw, 2.2rem); }
-    .whats-new-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
-    .whats-new-title { margin: 0.45rem 0 0; font-size: clamp(2.1rem, 4.6vw, 4rem); line-height: 0.96; letter-spacing: -0.038em; }
-    .whats-new-lead { margin: 0; max-width: 46ch; color: var(--stone); font-size: 1rem; line-height: 1.5; }
-    .whats-new-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: rgba(241, 241, 238, 0.2); border: 1px solid rgba(241, 241, 238, 0.2); }
-    .wn-card { background: var(--card-dark); padding: clamp(1.1rem, 2vw, 1.5rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; transition: background-color 0.3s var(--ease); }
-    .wn-card:hover { background: #1d1d1a; }
-    .wn-num { color: var(--neon); }
-    .wn-title { margin: 0.45rem 0 0.4rem; font-size: 1.18rem; line-height: 1.22; letter-spacing: -0.02em; color: var(--chalk); }
-    .wn-body { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--stone); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
 
-    .section-about { position: relative; background: var(--light-bg); color: var(--light-fg); padding: var(--side-pad); display: flex; flex-direction: column; gap: clamp(2.2rem, 5.5vw, 5rem); }
-    .about-lede { margin: 0; font-size: clamp(1.65rem, 5vw, 5rem); line-height: 1.02; letter-spacing: -0.03em; color: var(--light-fg); }
-    .lede-word { display: inline-block; opacity: 0.14; transition: opacity 0.4s var(--ease); }
-    .lede-word.is-revealed { opacity: 1; }
-    .ss-gallery-block { display: flex; flex-direction: column; gap: 0.9rem; }
-    .ss-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--light-rule); border-top: 1px solid var(--light-rule); border-bottom: 1px solid var(--light-rule); }
-    .ss-card { background: var(--light-card-bg); color: var(--light-card-fg); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; margin: 0; }
-    .ss-img-wrap { width: 100%; aspect-ratio: 9 / 16; overflow: hidden; background: var(--ink); }
-    .ss-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.6s var(--ease); }
-    .ss-card:hover .ss-img { transform: scale(1.025); }
-    .ss-meta { padding: 0.75rem 0.85rem; display: flex; flex-direction: column; gap: 0.25rem; border-top: 1px solid rgba(241, 241, 238, 0.16); }
-    .ss-sub { color: var(--stone); font-size: 0.72rem; }
-    .feature-matrix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--light-rule); }
-    .feature-cell { padding: 1rem 0.85rem 1.45rem; border-right: 1px solid var(--light-rule); border-bottom: 1px solid var(--light-rule); display: flex; flex-direction: column; gap: 0.55rem; }
-    .feature-cell:nth-child(4n) { border-right: none; }
-    .feature-desc { margin: 0; font-size: 0.95rem; line-height: 1.48; opacity: 0.88; }
-    .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--light-rule); border: 1px solid var(--light-rule); }
-    .stat-card { background: var(--light-card-bg); color: var(--light-card-fg); min-height: clamp(11rem, 22vw, 21rem); padding: clamp(1rem, 2vw, 1.75rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-    .stat-number { font-size: clamp(3.8rem, 11vw, 11.5rem); line-height: 0.88; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-    .stat-caption { max-width: 28ch; font-size: clamp(0.78rem, 1.2vw, 1.1rem); }
-    .booklet-section { position: relative; min-height: 100dvh; background: var(--ink); color: var(--chalk); padding: var(--side-pad); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; overflow: hidden; }
-    .booklet-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.85rem 1rem; flex-wrap: wrap; }
-    .booklet-controls { display: flex; align-items: stretch; gap: 0.75rem; flex-wrap: wrap; width: 100%; justify-content: flex-end; }
-    .seg-control { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid rgba(241, 241, 238, 0.4); padding: 0.25rem; background: rgba(13, 13, 13, 0.65); flex: 1 1 280px; max-width: 420px; }
-    .seg-thumb { position: absolute; top: 0.25rem; bottom: 0.25rem; left: 0.25rem; width: calc((100% - 0.5rem) / 3); background: var(--chalk); transform: translateX(calc(var(--seg-idx, 0) * 100%)); transition: transform 0.3s var(--ease); pointer-events: none; }
-    .seg-btn { position: relative; z-index: 1; min-height: 40px; background: transparent; border: 0; padding: 0.35rem 0.6rem; color: var(--chalk); cursor: pointer; transition: color 0.3s var(--ease); white-space: nowrap; }
-    .seg-btn[aria-selected="true"] { color: var(--ink); }
-    .copy-booklet-btn { min-height: 45px; background: var(--neon); color: var(--ink); border: 0; padding: 0.55rem 1rem; cursor: pointer; transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }
-    .copy-booklet-btn:hover, .copy-booklet-btn:focus-visible { background: var(--chalk); color: var(--ink); }
-    .booklet-headline-wrap { padding: clamp(0.75rem, 2.5vh, 2rem) 0; }
-    .booklet-line { display: block; font-size: clamp(3rem, 10.5vw, 10rem); line-height: 0.88; letter-spacing: -0.045em; }
-    .booklet-line--ears { margin-left: clamp(1rem, 16vw, 18%); }
-    .booklet-bottom-grid { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 2rem; flex-wrap: wrap; }
-    .release-notes-list { max-width: 44rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.94rem; color: var(--stone); }
-    .liner-notes-box-wrap { width: 100%; max-width: 40rem; display: flex; flex-direction: column; gap: 0.5rem; }
-    .liner-notes-box { width: 100%; max-width: 40rem; min-height: 8.5rem; resize: vertical; overflow-y: auto; background: rgba(13, 13, 13, 0.85); color: var(--chalk); border: 1px solid rgba(241, 241, 238, 0.4); padding: 0.75rem 0.85rem; font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-size: 0.98rem; line-height: 1.55; letter-spacing: -0.01em; }
-    .section-green { background: #f7f5ef; color: var(--ink); padding: var(--side-pad); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
-    .spec-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(1.25rem, 3vw, 3rem); align-items: start; }
-    .spec-tables-col { display: flex; flex-direction: column; gap: 1.75rem; }
-    .spec-table { width: 100%; border-collapse: collapse; }
-    .spec-table tr { border-top: 1px solid var(--ink); }
-    .spec-table tr:last-child { border-bottom: 1px solid var(--ink); }
-    .spec-table td { padding: 0.75rem 0.5rem 0.75rem 0; vertical-align: middle; overflow-wrap: anywhere; }
-    .spec-table td:first-child { width: 38%; }
-    .spec-table td:last-child { width: 62%; }
-    .spec-value-inline { display: inline-flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-    .copy-id-btn { min-height: 36px; background: var(--ink); color: var(--neon); border: 0; padding: 0.3rem 0.7rem; cursor: pointer; }
-    .portal-box { border: 1px solid var(--ink); padding: clamp(1rem, 2.2vw, 1.5rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.15rem; background: #f1f1ee; }
-    .portal-title { margin: 0; font-size: clamp(1.85rem, 4vw, 3.4rem); line-height: 0.95; letter-spacing: -0.035em; }
-    .portal-link-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 48px; background: var(--ink); color: var(--neon); text-decoration: none; padding: 0.9rem 1.15rem; transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }
-    .portal-link-btn:hover, .portal-link-btn:focus-visible { background: var(--chalk); color: var(--ink); border: 1px solid var(--ink); }
-    .footer { background: var(--ink); color: var(--chalk); padding: var(--side-pad) var(--side-pad) max(var(--side-pad), env(safe-area-inset-bottom)); }
-    @media (max-width: 1120px) { .whats-new-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 1024px) { .ss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .feature-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 759px) { body { font-size: 16px; } .field-layer { padding-left: var(--side-pad); padding-right: var(--side-pad); } .hero-actions { flex-direction: column; } .btn-neon-primary, .btn-ghost-chalk { width: 100%; } .whats-new-grid, .ss-grid, .feature-matrix, .stats-grid, .spec-layout { grid-template-columns: 1fr; } .feature-cell { border-right: none; } .booklet-controls { justify-content: stretch; } .seg-control { max-width: none; width: 100%; } .copy-booklet-btn { width: 100%; } .booklet-line--ears { margin-left: 10%; } }
-    @media (prefers-reduced-motion: reduce) { .hero-wordmark { opacity: 1; transform: none; animation: none; } .reveal-item, .lede-word { opacity: 1; transform: none; transition: none; } }
-    .platform-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--light-rule); border: 1px solid var(--light-rule); }
-    .platform-card { background: var(--light-card-bg); color: var(--light-card-fg); padding: clamp(1.25rem, 2.5vw, 2rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; }
-    .platform-card--win { background: #141714; color: var(--chalk); }
-    .platform-tag { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.25rem 0.6rem; border: 1px solid currentColor; width: fit-content; }
-    .platform-tag--neon { border-color: var(--neon); color: var(--neon); }
-    .platform-title { margin: 0; font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.02; letter-spacing: -0.03em; }
-    .platform-steps { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.94rem; color: var(--stone); }
-    .win-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--light-rule); border-top: 1px solid var(--light-rule); border-bottom: 1px solid var(--light-rule); }
-    .win-img-wrap { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink); }
-    @media (max-width: 900px) { .platform-grid, .win-grid { grid-template-columns: 1fr; } }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-fallback);
+      font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg-fallback);
+    }
+
+    /* 1600 x 893 locked design canvas */
+    #canvas {
+      position: absolute;
+      width: 1600px;
+      height: 893px;
+      left: 50%;
+      top: 50%;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    #room-bg {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 893px;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* Wall Interface Box (x: 240..1265, y: 62..640) */
+    #wall {
+      position: absolute;
+      left: 240px;
+      top: 62px;
+      width: 1025px;
+      height: 578px;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .wall-header {
+      position: absolute;
+      top: 22px;
+      left: 28px;
+      right: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .profile-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(23, 24, 28, 0.12);
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .profile-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .profile-sub {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* Center View Toggle (Liquid Glass Pill) */
+    .view-toggle {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(23, 24, 28, 0.14);
+      box-shadow: 0 4px 16px rgba(23, 24, 28, 0.06);
+      z-index: 25;
+    }
+
+    .toggle-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.32s var(--ease-main);
+    }
+
+    .toggle-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(23, 24, 28, 0.22);
+    }
+
+    /* Right HUD: Weather + Live Clock + Bell */
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .weather-block {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .weather-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .weather-temp {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .weather-desc {
+      font-size: 9.5px;
+      color: var(--ink-soft);
+    }
+
+    .clock-block {
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .clock-time {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .clock-date {
+      font-size: 9.5px;
+      color: var(--ink-soft);
+      margin-top: 1px;
+    }
+
+    .hud-divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(23, 24, 28, 0.14);
+    }
+
+    .bell-btn {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.5);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      cursor: pointer;
+      border: 1px solid rgba(23, 24, 28, 0.08);
+      transition: transform 0.25s var(--ease-main);
+    }
+
+    .bell-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* Wall View: Cover Row */
+    #cover-row-stage {
+      position: absolute;
+      top: 158px;
+      left: 0;
+      right: 0;
+      height: 260px;
+      cursor: grab;
+      transition: opacity 0.45s var(--ease-main), transform 0.45s var(--ease-main);
+      z-index: 10;
+    }
+
+    #cover-row-stage:active {
+      cursor: grabbing;
+    }
+
+    #cover-row-stage.hidden-out {
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+    }
+
+    #cover-track {
+      position: absolute;
+      top: 22px;
+      left: 0;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      will-change: transform;
+      transition: transform 0.7s var(--ease-main);
+    }
+
+    #cover-track.dragging {
+      transition: none;
+    }
+
+    .cover-item {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      flex-shrink: 0;
+      border-radius: 5px;
+      transition: transform 0.6s var(--ease-main), margin 0.6s var(--ease-main), box-shadow 0.6s var(--ease-main);
+      cursor: pointer;
+      box-shadow: 0 14px 26px -14px rgba(48, 34, 78, 0.45);
+    }
+
+    .cover-item img,
+    .cover-item canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 5px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 5px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+    }
+
+    .cover-item.focused {
+      transform: scale(1.3);
+      margin: 0 22px;
+      box-shadow: 0 22px 38px -14px rgba(34, 24, 62, 0.52);
+      z-index: 5;
+    }
+
+    #focus-caption {
+      position: absolute;
+      top: 194px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      font-size: 10.5px;
+      line-height: 1.35;
+      white-space: nowrap;
+      transition: opacity 0.35s var(--ease-main);
+    }
+
+    .cap-artist {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cap-album {
+      color: var(--ink);
+      opacity: 0.78;
+    }
+
+    .cap-year {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Hint above ledge */
+    #shelf-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      transition: opacity 0.3s var(--ease-main);
+      pointer-events: none;
+    }
+
+    #shelf-hint.hidden {
+      opacity: 0;
+    }
+
+    /* Pulled Record Stage (Sleeve + Vinyl + Tonearm + Metadata + Frosted Player) */
+    #active-stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* Vinyl Disc */
+    #vinyl-disc {
+      position: absolute;
+      top: 155px;
+      left: 50%;
+      margin-left: -148px;
+      width: 236px;
+      height: 236px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, transparent 0 38px, rgba(255,255,255,0.04) 39px, transparent 40px),
+        repeating-radial-gradient(circle at center, #111215 0px, #111215 2px, #1b1d22 3px, #111215 4px);
+      box-shadow: 0 18px 34px -10px rgba(0, 0, 0, 0.45);
+      transform: translateX(0px);
+      opacity: 0;
+      transition: transform 0.8s var(--ease-main), opacity 0.35s var(--ease-main);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    #vinyl-disc.out {
+      opacity: 1;
+      transform: translateX(128px);
+    }
+
+    #vinyl-spin-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      animation: spinDisc 1.8s linear infinite;
+      animation-play-state: paused;
+    }
+
+    #vinyl-disc.playing #vinyl-spin-layer {
+      animation-play-state: running;
+    }
+
+    .vinyl-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 25deg,
+        transparent 0deg,
+        rgba(255, 255, 255, 0.14) 32deg,
+        transparent 68deg,
+        transparent 180deg,
+        rgba(255, 255, 255, 0.12) 212deg,
+        transparent 248deg
+      );
+    }
+
+    #vinyl-label {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #e11d48;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.25);
+    }
+
+    #vinyl-label-text {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 5.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 1.2;
+      max-width: 56px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-bottom: 14px;
+    }
+
+    .spindle-hole {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f3f3f5;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Unfolding Sleeve (260x260, top 143px, left centered -30px) */
+    #active-sleeve {
+      position: absolute;
+      top: 143px;
+      left: 50%;
+      margin-left: -160px; /* -130 - 30 */
+      width: 260px;
+      height: 260px;
+      border-radius: 6px;
+      box-shadow: 0 26px 46px -14px rgba(23, 24, 28, 0.42);
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      cursor: pointer;
+      transform-origin: center bottom;
+      will-change: transform, opacity, filter;
+    }
+
+    #active-sleeve.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #active-sleeve img,
+    #active-sleeve canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #active-sleeve::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    /* Tonearm */
+    #tonearm {
+      position: absolute;
+      top: 158px;
+      left: 50%;
+      margin-left: 236px;
+      width: 44px;
+      height: 150px;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-main);
+      pointer-events: none;
+    }
+
+    #tonearm.visible {
+      opacity: 1;
+    }
+
+    .arm-pivot {
+      position: absolute;
+      top: 0;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25), inset 0 0 0 4px #353842;
+    }
+
+    #arm-rod-wrap {
+      position: absolute;
+      top: 12px;
+      right: 17px;
+      width: 2px;
+      height: 112px;
+      transform-origin: top center;
+      transform: rotate(-8deg);
+      transition: transform 0.9s var(--ease-main);
+    }
+
+    #tonearm.engaged #arm-rod-wrap {
+      transform: rotate(27deg);
+    }
+
+    .arm-rod {
+      width: 2.5px;
+      height: 112px;
+      background: var(--ink);
+      border-radius: 2px;
+    }
+
+    .arm-headshell {
+      position: absolute;
+      bottom: -8px;
+      left: -3px;
+      width: 8px;
+      height: 15px;
+      background: var(--ink);
+      border-radius: 2px;
+      transform: rotate(18deg);
+    }
+
+    /* Bottom-Left Editorial Title Block */
+    #title-block {
+      position: absolute;
+      bottom: 24px;
+      left: 28px;
+      max-width: 56%;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.48s var(--ease-main), transform 0.48s var(--ease-main);
+    }
+
+    #title-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tb-artist {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .tb-title {
+      font-size: 42px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .tb-meta {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 9px;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+    }
+
+    /* Bottom-Right Frosted Liquid Glass Player Card (244px wide) */
+    #player-card {
+      position: absolute;
+      bottom: 24px;
+      right: 28px;
+      width: 248px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 12px 30px -8px rgba(23, 24, 28, 0.16), 0 0 0 1px rgba(23, 24, 28, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.48s var(--ease-main), transform 0.48s var(--ease-main);
+      pointer-events: auto;
+    }
+
+    #player-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #pc-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .pc-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pc-album {
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pc-track {
+      font-size: 9.5px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    /* 4-Bar Equalizer */
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .eq-bar {
+      width: 2px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    #player-card.playing .eq-bar:nth-child(1) { animation: eqBounce 0.55s ease-in-out infinite alternate; }
+    #player-card.playing .eq-bar:nth-child(2) { animation: eqBounce 0.42s ease-in-out 0.12s infinite alternate; }
+    #player-card.playing .eq-bar:nth-child(3) { animation: eqBounce 0.64s ease-in-out 0.24s infinite alternate; }
+    #player-card.playing .eq-bar:nth-child(4) { animation: eqBounce 0.48s ease-in-out 0.08s infinite alternate; }
+
+    @keyframes eqBounce {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+
+    .pc-controls {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s var(--ease-main);
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(23, 24, 28, 0.08);
+    }
+
+    .ctrl-btn.play-main {
+      background: var(--accent);
+      color: #fff;
+      width: 26px;
+      height: 26px;
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.35);
+    }
+
+    .ctrl-btn.play-main:hover {
+      transform: scale(1.07);
+      background: #be123c;
+    }
+
+    /* Ledge Shelf (y ≈ 669, x: 420..1226) */
+    #shelf-ledge {
+      position: absolute;
+      left: 420px;
+      top: 556px;
+      width: 806px;
+      height: 113px;
+      display: flex;
+      align-items: flex-end;
+      gap: 0.9px;
+      z-index: 30;
+    }
+
+    #shelf-shadow {
+      position: absolute;
+      left: 416px;
+      top: 665px;
+      width: 814px;
+      height: 9px;
+      background: radial-gradient(ellipse at center, rgba(23, 24, 28, 0.36) 0%, transparent 74%);
+      filter: blur(3px);
+      pointer-events: none;
+      z-index: 28;
+    }
+
+    .spine {
+      position: relative;
+      width: 17.4px;
+      flex-shrink: 0;
+      border: none;
+      border-radius: 2.5px 2.5px 1px 1px;
+      cursor: pointer;
+      transform-origin: bottom center;
+      transition: transform 0.36s var(--ease-main), filter 0.36s var(--ease-main);
+      box-shadow:
+        inset 1.5px 0 0 rgba(255, 255, 255, 0.32),
+        inset -1.5px 0 0 rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 5px;
+      outline: none;
+    }
+
+    .spine:hover,
+    .spine:focus-visible {
+      transform: translateY(-12px) rotate(0deg) !important;
+      z-index: 40;
+    }
+
+    .spine.pulled {
+      transform: translateY(-34px) rotate(0deg) !important;
+      filter: brightness(0.76);
+      z-index: 35;
+    }
+
+    .spine-text-wrap {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      max-height: 82px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .spine-title {
+      font-family: "Manrope", sans-serif;
+      font-size: 6.6px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spine-artist {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 5.2px;
+      opacity: 0.75;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spine-glyph {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      opacity: 0.7;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .spine-glyph::after {
+      content: "";
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Dark Floating Tooltip on Spine Hover */
+    .spine-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 5px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s var(--ease-main), transform 0.2s var(--ease-main);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      z-index: 60;
+      text-align: center;
+    }
+
+    .spine:hover .spine-tooltip,
+    .spine:focus-visible .spine-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .tt-title {
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .tt-artist {
+      font-size: 9px;
+      opacity: 0.65;
+    }
+
+    /* Responsive narrow viewport adjustments */
+    #wall.compact .weather-block,
+    #wall.compact .bell-btn,
+    #wall.compact .hud-divider {
+      display: none;
+    }
+
+    #wall.compact .tb-title {
+      font-size: 27px;
+    }
+
+    #wall.compact #title-block {
+      max-width: 58%;
+    }
+
+    #wall.compact #player-card {
+      width: auto;
+      padding: 7px 9px;
+    }
+
+    #wall.compact #pc-thumb,
+    #wall.compact .pc-info,
+    #wall.compact .eq-bars {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+      /* Liquid Glass Modal Overlay for Downloads & Live Web Music (Windows) */
+    .glass-modal {
+      position: absolute;
+      inset: 68px 28px 24px 28px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 24px 60px -12px rgba(23, 24, 28, 0.22), 0 0 0 1px rgba(23, 24, 28, 0.06);
+      z-index: 45;
+      display: none;
+      flex-direction: column;
+      padding: 20px 24px;
+      overflow: hidden;
+      animation: modalPop 0.36s var(--ease-main);
+    }
+    .glass-modal.open { display: flex; }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .gm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .gm-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .gm-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      color: var(--ink-soft);
+    }
+    .gm-close {
+      border: 1px solid rgba(23,24,28,0.12);
+      background: rgba(255,255,255,0.7);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      cursor: pointer;
+    }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+    .dl-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(23, 24, 28, 0.08);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dl-badge {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.12);
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .dl-btn.primary { background: var(--accent); }
+    .dl-btn:hover { transform: translateY(-1px); }
+    .apk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
+    .apk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(23, 24, 28, 0.04);
+      font-size: 11px;
+    }
+
+    /* Live Web Music (Windows) Layout */
+    .wm-search-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .wm-input {
+      flex: 1;
+      border: 1px solid rgba(23, 24, 28, 0.14);
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: "Manrope", sans-serif;
+      font-size: 12px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .wm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      overflow-y: auto;
+      padding-right: 4px;
+      flex: 1;
+    }
+    .wm-track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(23, 24, 28, 0.07);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .wm-track:hover, .wm-track.active {
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.14);
+    }
+    .wm-track img {
+      width: 42px;
+      height: 42px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .wm-tmeta { min-width: 0; flex: 1; }
+    .wm-ttitle { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wm-tartist { font-size: 9.5px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wm-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(23, 24, 28, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
   </style>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230d0d0d%27/%3E%3Crect x=%2712%27 y=%2714%27 width=%2710%27 height=%2736%27 rx=%275%27 fill=%27%23f1f1ee%27/%3E%3Crect x=%2727%27 y=%2710%27 width=%2710%27 height=%2744%27 rx=%275%27 fill=%27%2300ff1f%27/%3E%3Crect x=%2742%27 y=%2718%27 width=%2710%27 height=%2728%27 rx=%275%27 fill=%27%23f1f1ee%27/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230d0d0d%27/%3E%3Crect x=%2712%27 y=%2714%27 width=%2710%27 height=%2736%27 rx=%275%27 fill=%27%23f1f1ee%27/%3E%3Crect x=%2727%27 y=%2710%27 width=%2710%27 height=%2744%27 rx=%275%27 fill=%27%2300ff1f%27/%3E%3Crect x=%2742%27 y=%2718%27 width=%2710%27 height=%2728%27 rx=%275%27 fill=%27%23f1f1ee%27/%3E%3C/svg%3E" />
-  <meta name="theme-color" content="#0d0d0d" />
 </head>
 <body>
-  <div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
-  <header class="hero" id="top">
-    <div class="field-layer" data-seed="3" data-mode="hero"><canvas class="field-canvas"></canvas></div>
-    <div class="section-content hero-top">
-      <nav class="strip-row mono-caps" aria-label="Primary">
-        <span class="brand-lockup">
-          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" fill="#161614"/>
-            <rect x="12" y="14" width="10" height="36" rx="5" fill="#f1f1ee"/>
-            <rect x="27" y="10" width="10" height="44" rx="5" fill="#00ff1f"/>
-            <rect x="42" y="18" width="10" height="28" rx="5" fill="#f1f1ee"/>
-          </svg>
-          <span>Veyraq / Official Releases</span>
-        </span>
-        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span><span id="hero-version-badge">Android v5.8.1</span></span>
-        <div class="nav-links">
-          <a class="nav-link" href="#whats-new">What's New</a>
-          <a class="nav-link" href="#about">Overview</a>
-          <a class="nav-link" href="#booklet">Release Notes</a>
-          <a class="nav-link" href="#spec">Spec</a>
+  <div id="viewport">
+    <div id="canvas">
+      <!-- Bright Minimalist Living Room Photograph -->
+      <img
+        id="room-bg"
+        src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090202_4d0fafbd-23da-4c57-9c79-70ab572912b6.png&w=2400&q=88"
+        alt="Minimalist white living room with projected music wall and vinyl ledge"
+      />
+
+      <!-- Projected Smart-Home Music Wall -->
+      <main id="wall" aria-label="Veyraq Interactive Record Wall">
+        <header class="wall-header">
+          <div class="profile-box">
+            <img
+              class="avatar"
+              src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091142_4df1dac5-3f19-4814-8d95-b9e4deee83cf.png&w=160&q=88"
+              alt="Aarav avatar"
+            />
+            <div class="profile-meta">
+              <div class="profile-name">Aarav · Veyraq</div>
+              <div class="profile-sub"><span class="live-dot"></span> Hi-Fi Analog Room</div>
+            </div>
+          </div>
+
+          <div class="hud-right">
+            <div class="weather-block">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M17.66 6.34l1.41-1.41M16 12a4 4 0 0 0-7.46-2"/>
+                <path d="M17.5 19H9a5 5 0 1 1 .9-9.92 4.5 4.5 0 0 1 8.52 1.42A3.5 3.5 0 0 1 17.5 19Z"/>
+              </svg>
+              <div class="weather-text">
+                <span class="weather-temp">26°C</span>
+                <span class="weather-desc">Hyderabad · Breezy</span>
+              </div>
+            </div>
+
+            <div class="clock-block">
+              <div class="clock-time" id="hud-time">03:38</div>
+              <div class="clock-date" id="hud-date">Saturday 12 December</div>
+            </div>
+
+            <div class="hud-divider"></div>
+
+            <button class="bell-btn" id="shuffle-bell" title="Pull a random vinyl" aria-label="Pull random record">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Wall / Shelf Toggle -->
+        <div class="view-toggle" role="tablist" aria-label="View switch">
+          <button class="toggle-btn active" id="btn-wall" role="tab" aria-selected="true">Wall</button>
+          <button class="toggle-btn" id="btn-shelf" role="tab" aria-selected="false">Shelf</button>
+          <button class="toggle-btn" id="btn-downloads" role="tab">Downloads</button>
+          <button class="toggle-btn" id="btn-webmusic" role="tab">Web Music</button>
         </div>
-      </nav>
+
+        <!-- Horizontal Cover Carousel -->
+        <section id="cover-row-stage" aria-label="Featured vinyl covers">
+          <div id="cover-track"></div>
+          <div id="focus-caption"></div>
+        </section>
+
+        <!-- Active Pulled Record Stage -->
+        <section id="active-stage" aria-live="polite">
+          <div id="vinyl-disc" role="button" tabindex="0" aria-label="Play record">
+            <div id="vinyl-spin-layer">
+              <div class="vinyl-sheen"></div>
+              <div id="vinyl-label">
+                <span id="vinyl-label-text">VEYRAQ</span>
+                <span class="spindle-hole"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="active-sleeve" role="button" tabindex="0" aria-label="Put the record back"></div>
+
+          <div id="tonearm" aria-hidden="true">
+            <div class="arm-pivot"></div>
+            <div id="arm-rod-wrap">
+              <div class="arm-rod"></div>
+              <div class="arm-headshell"></div>
+            </div>
+          </div>
+
+          <div id="title-block">
+            <div class="tb-artist" id="tb-artist"></div>
+            <div class="tb-title" id="tb-title"></div>
+            <div class="tb-meta" id="tb-meta"></div>
+          </div>
+
+          <div id="player-card">
+            <img id="pc-thumb" src="" alt="" />
+            <div class="pc-info">
+              <div class="pc-album" id="pc-album"></div>
+              <div class="pc-track" id="pc-track"></div>
+            </div>
+            <div class="eq-bars" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+            <div class="pc-controls">
+              <button class="ctrl-btn" id="btn-prev" aria-label="Previous record">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+              </button>
+              <button class="ctrl-btn play-main" id="btn-play" aria-label="Play or pause">
+                <svg id="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <button class="ctrl-btn" id="btn-next" aria-label="Next record">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+                <!-- 1. Downloads Hub (Linked to E:\Koda-beta) -->
+        <section class="glass-modal" id="modal-downloads" aria-label="Downloads">
+          <div class="gm-head">
+            <div>
+              <div class="gm-title">Veyraq Music · Downloads</div>
+              <div class="gm-sub" id="koda-repo-status">Syncing with E:\Koda-beta...</div>
+            </div>
+            <button class="gm-close" id="close-downloads">ESC · Back to Wall</button>
+          </div>
+          <div class="dl-grid">
+            <div class="dl-card">
+              <div>
+                <span class="dl-badge">Android · iOS 27 Liquid Glass UI</span>
+                <h3 style="font-size:17px;font-weight:800;margin-bottom:6px;">Veyraq Music APK (Koda Beta Core)</h3>
+                <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45;">
+                  Direct local build feed from <strong>E:\Koda-beta</strong>. Includes split Liquid Glass dock, spring mini-bar physics, and lossless YouTube Music streaming engine.
+                </p>
+                <div class="apk-list" id="apk-list"></div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:12px;">
+                <a class="dl-btn primary" href="/download/latest.apk" id="btn-dl-latest">Download Latest APK</a>
+                <button class="dl-btn" id="btn-open-web-from-dl">Open Windows Web Player</button>
+              </div>
+            </div>
+            <div class="dl-card">
+              <div>
+                <span class="dl-badge" style="background:rgba(23,24,28,0.08);color:var(--ink);">Windows 10 / 11</span>
+                <h3 style="font-size:17px;font-weight:800;margin-bottom:6px;">Live Web Music for Windows</h3>
+                <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45;">
+                  Zero-install desktop streaming mode powered by the local Node backend. Search any track, play instant audio on Windows, or install as a borderless PWA app.
+                </p>
+              </div>
+              <button class="dl-btn primary" id="btn-launch-win-player">Launch Live Web Music →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Live Web Music (Windows Desktop Streaming Player) -->
+        <section class="glass-modal" id="modal-webmusic" aria-label="Live Web Music for Windows">
+          <div class="gm-head">
+            <div>
+              <div class="gm-title">Live Web Music · Windows Edition</div>
+              <div class="gm-sub">Connected to Veyraq Local Audio Bridge (localhost:8080)</div>
+            </div>
+            <button class="gm-close" id="close-webmusic">ESC · Back to Wall</button>
+          </div>
+          <div class="wm-search-bar">
+            <input class="wm-input" id="wm-search-input" type="text" placeholder="Search songs, artists, albums (e.g. Diljit Dosanjh, Arijit Singh, Karan Aujla)..." value="Diljit Dosanjh" />
+            <button class="dl-btn primary" id="wm-search-btn">Search</button>
+          </div>
+          <div class="wm-grid" id="wm-results"></div>
+          <div class="wm-bar">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+              <img id="wm-now-art" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091343_6b4e429d-c76b-47ba-b24a-32e075a56f13.png&w=160&q=85" style="width:38px;height:38px;border-radius:8px;object-fit:cover;" alt="" />
+              <div style="min-width:0;">
+                <div id="wm-now-title" style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Select a track to stream</div>
+                <div id="wm-now-artist" style="font-size:10px;color:var(--ink-soft);">Windows Web Audio Ready</div>
+              </div>
+            </div>
+            <audio id="wm-audio" controls style="height:32px;width:320px;"></audio>
+          </div>
+        </section>
+        <div id="shelf-hint">Pull a record from the shelf</div>
+      </main>
+
+      <!-- Ledge Contact Shadow & 44 Spines -->
+      <div id="shelf-shadow"></div>
+      <nav id="shelf-ledge" aria-label="Vinyl shelf with 44 records"></nav>
     </div>
-    <div class="section-content hero-main">
-      <h1 class="hero-wordmark">Veyraq</h1>
-      <p class="hero-sub">Ad-free music and video streaming for Android. Built with Liquid Glass optics, live word-by-word lyrics, and instant playback with zero setup.</p>
-      <div class="hero-actions">
-        <a id="download-app-btn" class="btn-neon-primary mono-caps" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.1/app-arm64-v8a-release.apk" download="app-arm64-v8a-release.apk"><span>Download for Android (v5.8.1)</span><span aria-hidden="true">&#8595;</span></a>
-        <a class="btn-ghost-chalk mono-caps" href="#whats-new"><span>What's New in 5.8.1 &#8595;</span></a>
-        <a class="btn-ghost-chalk mono-caps" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/tag/v5.8.1" target="_blank" rel="noopener"><span>GitHub Release &#8599;</span></a>
-      </div>
-    </div>
-    <a id="bar-download-btn" class="section-content hero-cta-bar" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.1/app-arm64-v8a-release.apk" download="app-arm64-v8a-release.apk">
-      <span class="hero-cta-arrow" aria-hidden="true">&#8599;</span>
-      <span class="hero-cta-text">What's New in Veyraq v5.8.1 &mdash; Download Latest Android Release</span>
-      <span class="hero-cta-arrow" aria-hidden="true">&#8599;</span>
-    </a>
-  </header>
+  </div>
 
-  <main>
-    <section class="whats-new-band" id="whats-new" aria-labelledby="whats-new-heading">
-      <div class="strip-row mono-caps reveal-item" data-stagger="0">
-        <span class="bullet-label" style="color:var(--neon);">Release Highlights &bull; v5.8.1</span>
-        <span>Android 11+ &middot; Released Dec 2026</span>
-      </div>
-      <div class="whats-new-header reveal-item" data-stagger="0.06">
-        <h2 class="whats-new-title" id="whats-new-heading">What's New in v5.8.1</h2>
-        <p class="whats-new-lead">A cleaner, faster, and more dependable release focused on Liquid Glass visual polish, instant search stability, and crisp readability across every theme.</p>
-      </div>
-      <div class="whats-new-grid reveal-item" data-stagger="0.12">
-        <article class="wn-card">
-          <div>
-            <span class="mono-caps wn-num">01 &bull; Visuals</span>
-            <h3 class="wn-title">Refined Liquid Glass Optics</h3>
-            <p class="wn-body">Glass bars, floating cards, and player overlays look cleaner and respond smoothly across screens, with automatic fallback support on every device.</p>
-          </div>
-        </article>
-        <article class="wn-card">
-          <div>
-            <span class="mono-caps wn-num">02 &bull; Reliability</span>
-            <h3 class="wn-title">Instant Search Stability</h3>
-            <p class="wn-body">Tapping the Search button now opens music and video discovery reliably without unexpected app closes.</p>
-          </div>
-        </article>
-        <article class="wn-card">
-          <div>
-            <span class="mono-caps wn-num">03 &bull; Readability</span>
-            <h3 class="wn-title">Sharper Dark &amp; AMOLED Contrast</h3>
-            <p class="wn-body">Text, icons, and playback controls stay crisp and easy to read across dark and pure-black AMOLED themes in every color palette.</p>
-          </div>
-        </article>
-        <article class="wn-card">
-          <div>
-            <span class="mono-caps wn-num">04 &bull; Personalization</span>
-            <h3 class="wn-title">Live Hello Kitty Mode Sync</h3>
-            <p class="wn-body">Theme and accent switches now update immediately across the full player, mini player, and modal sheets the moment you toggle them.</p>
-          </div>
-        </article>
-        <article class="wn-card">
-          <div>
-            <span class="mono-caps wn-num">05 &bull; Controls</span>
-            <h3 class="wn-title">Streamlined Glass Settings</h3>
-            <p class="wn-body">Simplified Liquid Glass preferences so you can choose quality tiers or reduced-glass mode effortlessly without extra clutter.</p>
-          </div>
-        </article>
-      </div>
-    </section>
+  <script>
+    /* 1. Our Custom 12 Collector Illustrated Albums (Veyraq Curated Pressing) */
+    const HERO_ALBUMS = [
+      {
+        title: "Zaffran Nights",
+        artist: "Aarav & The Deccan Collective",
+        year: 2024,
+        color: "#f2d312",
+        grade: "NM",
+        price: "₹2,899",
+        track: "Saffron Rain (Analog Mix)",
+        cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090400_76b6c330-8f70-4c36-835d-34f2bb31b76c.png&w=800&q=85"
+      },
+      {
+        title: "Monsoon Harbour",
+        artist: "Noor & Kabir",
+        year: 2021,
+        color: "#d8ccb0",
+        grade: "M",
+        price: "₹2,499",
+        track: "Colaba Jetty at 4 AM",
+        cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091108_3bedfa0b-da92-44d1-88ea-c2f3a8693981.png&w=800&q=85"
+      },
+      {
+        title: "Rann Mirage",
+        artist: "Zoya Qureshi",
+        year: 2023,
+        color: "#2c8c84",
+        grade: "NM",
+        price: "₹2,699",
+        track: "Salt Flats & Santoor",
+        cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090438_64a26b3b-b0ef-47e6-90e6-d972bca28c84.png&w=800&q=85"
+      },
+      {
+        title: "Chandni Orbit",
+        artist: "Tara & Kavya",
+        year: 2025,
+        color: "#e7c2c3",
+        grade: "M",
+        price: "₹3,199",
+        track: "Apogee in Rose",
+        cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090504_0e399c06-9148-4e0c-bbd5-5535103f5ca0.png&w=800&q=85"
+      },
+      {
+        title: "Amaltas Summer",
+        artist: "Rohan Verma",
+        year: 2020,
+        color: "#ee4f4d",
+        grade: "VG+",
+        price: "₹2,299",
+        track: "Gulmohar Avenue",
+        cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090544_acb269ad-4031-4c64-8d4b-ab755b86cec1.png&w=800&q=85"
+      },
+      {
+        title: "Nocturne in Grey",
+        artist: "Meera Krishnan",
+        year: 2022,
+        color: "#18181a",
+        grade: "NM",
+        price: "₹2,999",
+        track: "Midnight Raga Tape",
+        cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091343_6b4e429d-c76b-47ba-b24a-32e075a56f13.png&w=800&q=85"
+      },
+      {
+        title: "Rangrez",
+        artist: "Sufi Tape Society",
+        year: 2019,
+        color: "#d65f2a",
+        grade: "VG+",
+        price: "₹2,199",
+        track: "Kaleidoscope Qawwali",
+        cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090724_281119a3-bfb3-43e1-b1d9-115c6464875b.png&w=800&q=85"
+      },
+      {
+        title: "Neel Samundar",
+        artist: "Vayu & The Synth Club",
+        year: 2026,
+        color: "#222a6c",
+        grade: "M",
+        price: "₹3,499",
+        track: "Indigo Portal",
+        cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090751_d9ffd9d8-0b0c-4024-b6a5-b6eb642138a0.png&w=800&q=85"
+      },
+      {
+        title: "Gulaabi Static",
+        artist: "Ananya Sen",
+        year: 2023,
+        color: "#d61f5b",
+        grade: "NM",
+        price: "₹2,599",
+        track: "Velvet Bloomfilter",
+        cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090846_980d0c2a-fb8e-4042-b673-c450a322bbbd.png&w=800&q=85"
+      },
+      {
+        title: "Khet & Tape",
+        artist: "Harpreet Gill",
+        year: 2018,
+        color: "#b6995c",
+        grade: "VG+",
+        price: "₹2,099",
+        track: "October Mustard Fields",
+        cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091235_e3b77c94-f495-40b5-b2bb-949a99ba064a.png&w=800&q=85"
+      },
+      {
+        title: "Laal Kamra",
+        artist: "Ishaani Roy",
+        year: 2024,
+        color: "#c5141d",
+        grade: "NM",
+        price: "₹2,799",
+        track: "Eyes Closed in Crimson",
+        cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091006_ee5809cd-2a07-4a43-b98a-09c8250bb061.png&w=800&q=85"
+      },
+      {
+        title: "Doordarshan Wave",
+        artist: "Karan & Analog Ghost",
+        year: 2021,
+        color: "#0d0d0f",
+        grade: "NM",
+        price: "₹2,499",
+        track: "Carrier Sine 1994",
+        cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091037_9f5d0ca4-8c4a-4348-85da-85a2153b2c61.png&w=800&q=85"
+      }
+    ];
 
-    <section class="section-about" id="about">
-      <div class="strip-row mono-caps reveal-item" data-stagger="0"><span class="bullet-label">Release Overview &amp; UI Captures</span><span id="live-version-line">Release v5.8.1</span></div>
-      <p class="about-lede" id="about-lede" data-lede-text="Veyraq brings together Spatial Mixes, 120fps Player Styles, synced lyrics, and dual Music &amp; Video modes -- built for responsive everyday listening."></p>
-      <div class="ss-gallery-block reveal-item" data-stagger="0.08">
-        <div class="strip-row mono-caps"><span class="bullet-label">App Captures &bull; Veyraq v5.8.1 UI</span><span>Music Home &middot; Editorial Player &middot; Video Home &middot; Watch Page</span></div>
-        <div class="ss-grid" role="list" aria-label="Veyraq app screenshots">
-          <figure class="ss-card" role="listitem"><div class="ss-img-wrap"><img class="ss-img" src="veyraq-music-home.jpg" alt="Veyraq Music Home Your Mix screen" loading="lazy" /></div><figcaption class="ss-meta mono-caps"><span>01 &bull; Music Home</span><span class="ss-sub">Your Mix &bull; Liquid Glass</span></figcaption></figure>
-          <figure class="ss-card" role="listitem"><div class="ss-img-wrap"><img class="ss-img" src="veyraq-music-player.jpg" alt="Veyraq Editorial Full Player screen" loading="lazy" /></div><figcaption class="ss-meta mono-caps"><span>02 &bull; Full Player</span><span class="ss-sub">Editorial &bull; Live Lyrics</span></figcaption></figure>
-          <figure class="ss-card" role="listitem"><div class="ss-img-wrap"><img class="ss-img" src="veyraq-video-home.jpg" alt="Veyraq Video Home feed screen" loading="lazy" /></div><figcaption class="ss-meta mono-caps"><span>03 &bull; Video Home</span><span class="ss-sub">For You &bull; Gaming &bull; Music</span></figcaption></figure>
-          <figure class="ss-card" role="listitem"><div class="ss-img-wrap"><img class="ss-img" src="veyraq-watch-page.jpg" alt="Veyraq Video Watch Page screen" loading="lazy" /></div><figcaption class="ss-meta mono-caps"><span>04 &bull; Watch Page</span><span class="ss-sub">HD Stream &bull; Comments &amp; Queue</span></figcaption></figure>
-        </div>
-      </div>
-      <div class="feature-matrix reveal-item" data-stagger="0.12">
-        <div class="feature-cell"><span class="bullet-label mono-caps">01 &bull; Spatial &amp; Kitty Mix</span><p class="feature-desc">Curated Spatial Mix and Hello Kitty Mode cards with instant palette sync across the mini player, full player, and sheets.</p></div>
-        <div class="feature-cell"><span class="bullet-label mono-caps">02 &bull; Player Style Wheel</span><p class="feature-desc">Switch live between Canvas, Hero, Gesture, Dial, Editorial, Morph, Sticker, and Bento player layouts with 120fps transitions.</p></div>
-        <div class="feature-cell"><span class="bullet-label mono-caps">03 &bull; Iconography &amp; Themes</span><p class="feature-desc">Unified Veyraq 3-pill flagship app icon across Android launchers, Material You themed icons, and 9 icon themes.</p></div>
-        <div class="feature-cell"><span class="bullet-label mono-caps">04 &bull; Lyrics &amp; Stream Flow</span><p class="feature-desc">Reliable instant search, smooth playback streaming, offline downloads, and live synced lyrics with shareable lyric cards.</p></div>
-      </div>
-      <div class="platform-grid reveal-item" id="platforms" data-stagger="0.14">
-        <article class="platform-card">
-          <div style="display:flex;flex-direction:column;gap:0.85rem;">
-            <span class="platform-tag mono-caps">Android &bull; v5.8.1</span>
-            <h2 class="platform-title">Veyraq for Android</h2>
-            <p class="feature-desc" style="color:var(--stone);">Designed for phones with Liquid Glass surfaces, 120fps transitions, Material You icons, and instant offline-friendly listening.</p>
-            <ol class="platform-steps">
-              <li>Tap <strong>Download for Android</strong> below to get the v5.8.1 APK file.</li>
-              <li>Open the downloaded file on your phone and allow install.</li>
-              <li>Launch Veyraq and start playing &mdash; no account required.</li>
-            </ol>
-          </div>
-          <a class="btn-neon-primary mono-caps" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.1/app-arm64-v8a-release.apk" download="Veyraq-v5.8.1-Android.apk"><span>Download for Android (APK)</span><span aria-hidden="true">&#8595;</span></a>
-        </article>
-      </div>
+    /* 2. Thirty-two Custom Minimalist Studio Pressings */
+    const PLAIN_ALBUMS_RAW = [
+      ["Malabar Mist", "Rohan & Co", "#3d6b8e"],
+      ["Olive Courtyard", "Tara Nair", "#8a9a5b"],
+      ["Marigold Tape", "Devika Rao", "#e08a2e"],
+      ["Deccan Basalt", "The Charminar Club", "#5c4a3d"],
+      ["Backwater Dub", "Arjun Menon", "#1f4e5f"],
+      ["Turmeric Noon", "Kabir Bedi", "#d9a441"],
+      ["Pomegranate", "Nadia Sheikh", "#b23a48"],
+      ["Studio 404", "Veyraq Lab", "#6c757d"],
+      ["Jamun Dusk", "Sana Mirza", "#6a3d9a"],
+      ["Nilgiri Pines", "Sidharth Bose", "#3a5a40"],
+      ["Konkan Tide", "Coastal Choir", "#7fb7be"],
+      ["Khadi Paper", "Aditi Sharma", "#e9e2d0"],
+      ["Terracotta", "Kestrel Hours", "#c1440e"],
+      ["Lotus Static", "Rhea Kapoor", "#f0a6ca"],
+      ["Midnight Metro", "Nikhil Das", "#14213d"],
+      ["Cardamom Leaf", "Sunday Raga", "#2a9d8f"],
+      ["Chai & Vinyl", "Parth Joshi", "#9c6644"],
+      ["Hussain Sagar", "The Quiet Wave", "#577590"],
+      ["Nagpur Orange", "Lola Deshmukh", "#f3722c"],
+      ["Banyan Shade", "Aravind K", "#a7c957"],
+      ["Twilight Raga", "Odd Talas", "#4a4e69"],
+      ["Sindoor", "Ines Roy", "#e63946"],
+      ["Lavender Mist", "Hana Varma", "#cdb4db"],
+      ["Haldi Morning", "Sunburst Trio", "#ffb703"],
+      ["Deep Teak", "Elias Khan", "#264653"],
+      ["Rose Sharbat", "Mono Lake", "#ff8fab"],
+      ["Aravalli Ridge", "Cass Arden", "#606c38"],
+      ["Obsidian Tabla", "Vera Luthra", "#22223b"],
+      ["Copper Lota", "Delta Fold", "#bc6c25"],
+      ["Goa Breeze", "Oslo Fern", "#48cae4"],
+      ["Sandalwood", "Neelam Tiwari", "#7f5539"],
+      ["Alabaster", "Veyraq Masters", "#e5e5e5"]
+    ];
 
-      <div class="stats-grid">
-        <article class="stat-card reveal-item" data-stagger="0.16"><div class="stat-number" data-count-target="9" data-pad="0">9</div><div class="stat-caption mono-caps">Icon themes plus Material You<br />and unified flagship icon</div></article>
-        <article class="stat-card reveal-item" data-stagger="0.22"><div class="stat-number" data-count-target="8" data-pad="0">8</div><div class="stat-caption mono-caps">Player style modes on the wheel<br />including Canvas &amp; Dial</div></article>
-        <article class="stat-card reveal-item" data-stagger="0.28"><div class="stat-number" data-count-target="120" data-pad="0">120</div><div class="stat-caption mono-caps">Target FPS for Mini Player<br />and Player Style Wheel motion</div></article>
-      </div>
-    </section>
-    <section class="booklet-section" id="booklet">
-      <div class="field-layer" data-seed="7" data-mode="booklet"><canvas class="field-canvas"></canvas></div>
-      <div class="section-content booklet-top-bar">
-        <span class="bullet-label mono-caps">WHAT'S NEW IN v5.8.1 &amp; RELEASE NOTES</span>
-        <div class="booklet-controls">
-          <div class="seg-control mono-caps" role="tablist" aria-label="Release context tabs" style="--seg-idx: 0;">
-            <span class="seg-thumb" aria-hidden="true"></span>
-            <button class="seg-btn mono-caps" type="button" role="tab" aria-selected="true" data-tab="changelog">v5.8.1 Notes</button>
-            <button class="seg-btn mono-caps" type="button" role="tab" aria-selected="false" data-tab="styles">Player Styles</button>
+    const GRADES = ["VG+", "NM", "VG", "M"];
+    const MOTIFS = ["rings", "stripes", "horizon", "dots", "wave"];
+
+    function isLightColor(hex) {
+      const c = hex.replace("#", "");
+      const r = parseInt(c.substring(0, 2), 16);
+      const g = parseInt(c.substring(2, 4), 16);
+      const b = parseInt(c.substring(4, 6), 16);
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 152;
+    }
+
+    function generatePlainCoverDataUrl(album) {
+      const c = document.createElement("canvas");
+      c.width = 520;
+      c.height = 520;
+      const ctx = c.getContext("2d");
+      const light = isLightColor(album.color);
+      const fg = light ? "#17181c" : "#f6f3ec";
+      const motifColor = light ? "rgba(23,24,28,0.12)" : "rgba(255,255,255,0.13)";
+
+      ctx.fillStyle = album.color;
+      ctx.fillRect(0, 0, 520, 520);
+
+      // Subtle paper grain
+      ctx.fillStyle = light ? "rgba(0,0,0,0.03)" : "rgba(255,255,255,0.03)";
+      for (let i = 0; i < 420; i++) {
+        ctx.fillRect((i * 73) % 520, (i * 137) % 520, 2, 2);
+      }
+
+      // Draw one of 5 geometric motifs
+      ctx.strokeStyle = motifColor;
+      ctx.fillStyle = motifColor;
+      ctx.lineWidth = 4;
+
+      if (album.motif === "rings") {
+        for (let r = 36; r <= 170; r += 26) {
+          ctx.beginPath();
+          ctx.arc(260, 265, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (album.motif === "stripes") {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(56, 110, 408, 300);
+        ctx.clip();
+        for (let x = -300; x < 700; x += 28) {
+          ctx.beginPath();
+          ctx.moveTo(x, 110);
+          ctx.lineTo(x + 220, 410);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (album.motif === "horizon") {
+        ctx.beginPath();
+        ctx.arc(260, 255, 76, Math.PI, 0);
+        ctx.fill();
+        ctx.fillRect(56, 265, 408, 95);
+      } else if (album.motif === "dots") {
+        for (let row = 0; row < 5; row++) {
+          for (let col = 0; col < 7; col++) {
+            const rad = 4 + ((row + col) % 4) * 3.5;
+            ctx.beginPath();
+            ctx.arc(105 + col * 52, 165 + row * 48, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      } else {
+        const heights = [38, 76, 112, 64, 134, 92, 148, 84, 118, 56, 94, 42];
+        heights.forEach((h, idx) => {
+          const x = 94 + idx * 28;
+          const y = 260 - h / 2;
+          ctx.beginPath();
+          ctx.roundRect(x, y, 14, h, 7);
+          ctx.fill();
+        });
+      }
+
+      // Typography on sleeve
+      ctx.fillStyle = fg;
+      ctx.font = "800 18px Manrope, sans-serif";
+      ctx.fillText(album.artist.toUpperCase(), 34, 52);
+
+      ctx.font = "500 16px 'JetBrains Mono', monospace";
+      ctx.textAlign = "right";
+      ctx.fillText(String(album.year), 486, 52);
+
+      ctx.textAlign = "left";
+      ctx.font = "800 32px Manrope, sans-serif";
+      ctx.fillText(album.title, 34, 476);
+
+      return c.toDataURL("image/png");
+    }
+
+    const PLAIN_ALBUMS = PLAIN_ALBUMS_RAW.map((item, idx) => {
+      const obj = {
+        title: item[0],
+        artist: item[1],
+        color: item[2],
+        year: 1998 + (idx % 28),
+        grade: GRADES[idx % GRADES.length],
+        price: "₹" + (1499 + ((idx * 150) % 2100)),
+        track: `${item[0]} (Side A · Dub)`,
+        motif: MOTIFS[idx % MOTIFS.length],
+        isHero: false
+      };
+      obj.cover = generatePlainCoverDataUrl(obj);
+      return obj;
+    });
+
+    /* Build 44-record shelf order: each hero album followed by 3 (every 3rd by 2) plain albums */
+    const SHELF_RECORDS = [];
+    let plainCursor = 0;
+    HERO_ALBUMS.forEach((hero, i) => {
+      const heroCopy = { ...hero, isHero: true, heroIndex: i };
+      SHELF_RECORDS.push(heroCopy);
+      const count = ((i + 1) % 3 === 0) ? 2 : 3;
+      for (let k = 0; k < count && plainCursor < PLAIN_ALBUMS.length; k++) {
+        SHELF_RECORDS.push(PLAIN_ALBUMS[plainCursor++]);
+      }
+    });
+    while (plainCursor < PLAIN_ALBUMS.length) {
+      SHELF_RECORDS.push(PLAIN_ALBUMS[plainCursor++]);
+    }
+
+    SHELF_RECORDS.forEach((rec, idx) => {
+      rec.shelfIndex = idx;
+      rec.height = 101 + ((idx * 7 + 3) % 11);
+      rec.tilt = (((idx * 19) % 17) - 8) * 0.1; // within ±0.85°
+    });
+
+    /* 3. Responsive Viewport Scaling */
+    const canvasEl = document.getElementById("canvas");
+    const wallEl = document.getElementById("wall");
+    const shelfLedgeEl = document.getElementById("shelf-ledge");
+
+    function updateScale() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scale = Math.max(vw / 1600, vh / 893);
+      canvasEl.style.transform = `translate(-50%, -50%) scale(${scale})`;
+
+      // Compute visible wall width in canvas pixels
+      const wallLeftOnScreen = (vw / 2) + (240 - 800) * scale;
+      const wallRightOnScreen = (vw / 2) + (1265 - 800) * scale;
+      const visLeft = Math.max(0, wallLeftOnScreen);
+      const visRight = Math.min(vw, wallRightOnScreen);
+      const visibleWallCanvasPx = Math.max(320, (visRight - visLeft) / scale);
+
+      wallEl.classList.toggle("compact", visibleWallCanvasPx < 700);
+    }
+
+    window.addEventListener("resize", updateScale);
+    updateScale();
+
+    /* 4. Live Clock (24h + Weekday Day Month) */
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("hud-time").textContent = `${hh}:${mm}`;
+
+      const weekday = now.toLocaleDateString("en-GB", { weekday: "long" });
+      const day = now.getDate();
+      const month = now.toLocaleDateString("en-GB", { month: "long" });
+      document.getElementById("hud-date").textContent = `${weekday} ${day} ${month}`;
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    /* 5. Build Cover Carousel (12 Hero Covers, starts focused on 6th cover index 5) */
+    const coverTrackEl = document.getElementById("cover-track");
+    const focusCaptionEl = document.getElementById("focus-caption");
+    let focusedHeroIdx = 5;
+    let pulledRecord = null;
+    let isPlaying = false;
+
+    HERO_ALBUMS.forEach((album, idx) => {
+      const item = document.createElement("div");
+      item.className = "cover-item" + (idx === focusedHeroIdx ? " focused" : "");
+      item.innerHTML = `<img src="${album.cover}" alt="${album.title} by ${album.artist}" draggable="false" />`;
+      item.addEventListener("click", () => {
+        if (pulledRecord) return;
+        if (focusedHeroIdx === idx) {
+          const targetRec = SHELF_RECORDS.find(r => r.isHero && r.heroIndex === idx);
+          if (targetRec) pullRecord(targetRec);
+        } else {
+          setFocusHero(idx);
+        }
+      });
+      coverTrackEl.appendChild(item);
+    });
+
+    function setFocusHero(idx) {
+      focusedHeroIdx = Math.max(0, Math.min(HERO_ALBUMS.length - 1, idx));
+      const items = coverTrackEl.querySelectorAll(".cover-item");
+      items.forEach((el, i) => el.classList.toggle("focused", i === focusedHeroIdx));
+
+      // Center focused cover inside 1025px wall
+      const wallCenter = 1025 / 2;
+      const itemStep = 129; // 120 + 9 gap
+      const focusedCenter = focusedHeroIdx * itemStep + 22 + 60;
+      const offsetX = wallCenter - focusedCenter;
+      coverTrackEl.style.transform = `translateX(${offsetX}px)`;
+
+      const cur = HERO_ALBUMS[focusedHeroIdx];
+      focusCaptionEl.innerHTML = `
+        <div class="cap-artist">${cur.artist}</div>
+        <div class="cap-album">${cur.title} <span class="cap-year">· ${cur.year}</span></div>
+      `;
+    }
+    setFocusHero(5);
+
+    /* Drag & Wheel Interaction on Cover Row */
+    const coverStageEl = document.getElementById("cover-row-stage");
+    let dragStartX = 0;
+    let isDragging = false;
+    let wheelCooldown = false;
+
+    coverStageEl.addEventListener("pointerdown", (e) => {
+      if (pulledRecord) return;
+      isDragging = true;
+      dragStartX = e.clientX;
+      coverTrackEl.classList.add("dragging");
+    });
+
+    window.addEventListener("pointerup", (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      coverTrackEl.classList.remove("dragging");
+      const delta = e.clientX - dragStartX;
+      if (Math.abs(delta) > 36) {
+        const steps = Math.round(-delta / 129) || (delta < 0 ? 1 : -1);
+        setFocusHero(focusedHeroIdx + steps);
+      }
+    });
+
+    coverStageEl.addEventListener("wheel", (e) => {
+      if (pulledRecord) return;
+      e.preventDefault();
+      if (wheelCooldown) return;
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(d) > 8) {
+        wheelCooldown = true;
+        setFocusHero(focusedHeroIdx + (d > 0 ? 1 : -1));
+        setTimeout(() => { wheelCooldown = false; }, 260);
+      }
+    }, { passive: false });
+
+    /* 6. Build 44 Spines on the Ledge */
+    const spineElements = [];
+    SHELF_RECORDS.forEach((rec) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "spine";
+      btn.style.height = `${rec.height}px`;
+      btn.style.backgroundColor = rec.color;
+      btn.style.color = isLightColor(rec.color) ? "#17181c" : "#f6f3ec";
+      btn.style.transform = `rotate(${rec.tilt}deg)`;
+      btn.setAttribute("aria-label", `${rec.title} by ${rec.artist}`);
+
+      btn.innerHTML = `
+        <div class="spine-tooltip">
+          <div class="tt-title">${rec.title}</div>
+          <div class="tt-artist">${rec.artist}</div>
+        </div>
+        <div class="spine-text-wrap">
+          <span class="spine-title">${rec.title}</span>
+          <span class="spine-artist">${rec.artist}</span>
+        </div>
+        <span class="spine-glyph" aria-hidden="true"></span>
+      `;
+
+      btn.addEventListener("click", () => {
+        if (pulledRecord && pulledRecord.shelfIndex === rec.shelfIndex) {
+          putRecordBack();
+        } else {
+          pullRecord(rec);
+        }
+      });
+
+      shelfLedgeEl.appendChild(btn);
+      spineElements.push(btn);
+    });
+
+    /* 7. Web Audio API Analog Vinyl + Ambient Synth Engine */
+    let audioCtx = null;
+    let masterGain = null;
+    let crackleNode = null;
+    let arpTimer = null;
+
+    function startAudioForRecord(shelfIdx) {
+      stopAudioImmediate();
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      const now = audioCtx.currentTime;
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, now);
+      masterGain.gain.exponentialRampToValueAtTime(0.18, now + 1.2);
+      masterGain.connect(audioCtx.destination);
+
+      // Warm Vinyl Crackle Buffer
+      const bufferSize = audioCtx.sampleRate * 3;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        const r = Math.random();
+        output[i] = r > 0.9965 ? (Math.random() * 2 - 1) * 0.45 : (Math.random() * 2 - 1) * 0.012;
+      }
+
+      crackleNode = audioCtx.createBufferSource();
+      crackleNode.buffer = noiseBuffer;
+      crackleNode.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 1800;
+      filter.Q.value = 0.9;
+
+      const crackleGain = audioCtx.createGain();
+      crackleGain.gain.value = 0.35;
+
+      crackleNode.connect(filter);
+      filter.connect(crackleGain);
+      crackleGain.connect(masterGain);
+      crackleNode.start();
+
+      // Scale & root derived deterministically from shelf position
+      const roots = [130.81, 146.83, 164.81, 174.61, 196.00, 220.00]; // C3..A3
+      const root = roots[shelfIdx % roots.length];
+      const ratios = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2]; // Major pentatonic / Yaman-esque intervals
+
+      // Soft 3-note triangle pad
+      [0, 2, 3].forEach((deg) => {
+        const osc = audioCtx.createOscillator();
+        const padGain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = root * ratios[deg];
+        padGain.gain.value = 0.08;
+        osc.connect(padGain);
+        padGain.connect(masterGain);
+        osc.start();
+        osc._padStop = true;
+      });
+
+      // Plucked sine arpeggio
+      let step = 0;
+      const tempoMs = 340 + (shelfIdx % 5) * 45;
+      arpTimer = setInterval(() => {
+        if (!audioCtx || !masterGain || !isPlaying) return;
+        const t = audioCtx.currentTime;
+        const noteIdx = (step * (1 + (shelfIdx % 3))) % ratios.length;
+        const freq = root * 2 * ratios[noteIdx];
+
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, t);
+
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.exponentialRampToValueAtTime(0.14, t + 0.03);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+
+        osc.connect(env);
+        env.connect(masterGain);
+        osc.start(t);
+        osc.stop(t + 0.7);
+        step++;
+      }, tempoMs);
+    }
+
+    function stopAudio() {
+      if (arpTimer) {
+        clearInterval(arpTimer);
+        arpTimer = null;
+      }
+      if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        try {
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+        } catch (e) {}
+        const oldGain = masterGain;
+        const oldCrackle = crackleNode;
+        setTimeout(() => {
+          try { if (oldCrackle) oldCrackle.stop(); } catch (e) {}
+          try { oldGain.disconnect(); } catch (e) {}
+        }, 280);
+      }
+      masterGain = null;
+      crackleNode = null;
+    }
+
+    function stopAudioImmediate() {
+      if (arpTimer) clearInterval(arpTimer);
+      arpTimer = null;
+      if (crackleNode) {
+        try { crackleNode.stop(); } catch (e) {}
+        crackleNode = null;
+      }
+      if (masterGain) {
+        try { masterGain.disconnect(); } catch (e) {}
+        masterGain = null;
+      }
+    }
+
+    /* 8. Pulling & Returning Records (3D Sleeve Unfold -> Vinyl Slide -> Tonearm) */
+    const btnWall = document.getElementById("btn-wall");
+    const btnShelf = document.getElementById("btn-shelf");
+    const shelfHintEl = document.getElementById("shelf-hint");
+    const activeSleeveEl = document.getElementById("active-sleeve");
+    const vinylDiscEl = document.getElementById("vinyl-disc");
+    const vinylLabelEl = document.getElementById("vinyl-label");
+    const vinylLabelTextEl = document.getElementById("vinyl-label-text");
+    const tonearmEl = document.getElementById("tonearm");
+    const titleBlockEl = document.getElementById("title-block");
+    const playerCardEl = document.getElementById("player-card");
+
+    let unfoldTimers = [];
+    function clearUnfoldTimers() {
+      unfoldTimers.forEach(clearTimeout);
+      unfoldTimers = [];
+    }
+
+    function pullRecord(rec) {
+      clearUnfoldTimers();
+      setPlayback(false);
+
+      // Reset previous pulled spine
+      spineElements.forEach((el, idx) => {
+        el.classList.toggle("pulled", idx === rec.shelfIndex);
+      });
+
+      pulledRecord = rec;
+      if (rec.isHero) setFocusHero(rec.heroIndex);
+
+      // Update toggle & hint
+      btnWall.classList.remove("active");
+      btnWall.setAttribute("aria-selected", "false");
+      btnShelf.classList.add("active");
+      btnShelf.setAttribute("aria-selected", "true");
+      coverStageEl.classList.add("hidden-out");
+      shelfHintEl.classList.add("hidden");
+
+      // Reset vinyl & tonearm before sleeve lands
+      vinylDiscEl.classList.remove("out", "playing");
+      tonearmEl.classList.remove("visible", "engaged");
+
+      // Populate sleeve, label, metadata & player card
+      activeSleeveEl.innerHTML = `<img src="${rec.cover}" alt="${rec.title}" />`;
+      vinylLabelEl.style.backgroundColor = rec.color;
+      vinylLabelTextEl.style.color = isLightColor(rec.color) ? "#17181c" : "#ffffff";
+      vinylLabelTextEl.textContent = rec.title;
+
+      document.getElementById("tb-artist").textContent = rec.artist;
+      document.getElementById("tb-title").textContent = rec.title;
+      document.getElementById("tb-meta").textContent = `${rec.grade} · 180G LP · ${rec.price} · ${rec.year}`;
+
+      document.getElementById("pc-thumb").src = rec.cover;
+      document.getElementById("pc-album").textContent = `${rec.title} · ${rec.artist}`;
+      document.getElementById("pc-track").textContent = rec.track;
+
+      // Compute start offset from the clicked spine relative to sleeve target (wall-centered -30px, top 143px)
+      const spineCenterX = (420 - 240) + rec.shelfIndex * 18.3 + 8.7;
+      const targetCenterX = (1025 / 2) - 30;
+      const dx = spineCenterX - targetCenterX;
+      const dy = (669 - 62) - (143 + 260);
+      const sx = 17.4 / 260;
+      const sy = rec.height / 260;
+
+      activeSleeveEl.classList.add("visible");
+      activeSleeveEl.animate([
+        {
+          transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`,
+          filter: "brightness(0.7)"
+        },
+        {
+          offset: 0.48,
+          transform: `translate(${dx * 0.22}px, ${dy * 0.14}px) scale(0.28, 0.88)`,
+          filter: "brightness(0.9)"
+        },
+        {
+          transform: "translate(0px, 0px) scale(1, 1)",
+          filter: "brightness(1)"
+        }
+      ], {
+        duration: 820,
+        easing: "cubic-bezier(0.3, 0.7, 0.2, 1)",
+        fill: "forwards"
+      });
+
+      // After sleeve lands, slide vinyl out + reveal tonearm, title & player
+      unfoldTimers.push(setTimeout(() => {
+        vinylDiscEl.classList.add("out");
+        tonearmEl.classList.add("visible");
+        titleBlockEl.classList.add("visible");
+        playerCardEl.classList.add("visible");
+      }, 640));
+    }
+
+    function putRecordBack() {
+      if (!pulledRecord) return;
+      clearUnfoldTimers();
+      setPlayback(false);
+
+      const rec = pulledRecord;
+      vinylDiscEl.classList.remove("out", "playing");
+      tonearmEl.classList.remove("visible", "engaged");
+      titleBlockEl.classList.remove("visible");
+      playerCardEl.classList.remove("visible");
+
+      const spineCenterX = (420 - 240) + rec.shelfIndex * 18.3 + 8.7;
+      const targetCenterX = (1025 / 2) - 30;
+      const dx = spineCenterX - targetCenterX;
+      const dy = (669 - 62) - (143 + 260);
+      const sx = 17.4 / 260;
+      const sy = rec.height / 260;
+
+      unfoldTimers.push(setTimeout(() => {
+        const anim = activeSleeveEl.animate([
+          { transform: "translate(0px, 0px) scale(1, 1)", filter: "brightness(1)" },
+          { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, filter: "brightness(0.7)" }
+        ], {
+          duration: 520,
+          easing: "cubic-bezier(0.3, 0.7, 0.2, 1)",
+          fill: "forwards"
+        });
+
+        anim.onfinish = () => {
+          activeSleeveEl.classList.remove("visible");
+          spineElements.forEach(el => el.classList.remove("pulled"));
+          pulledRecord = null;
+          btnShelf.classList.remove("active");
+          btnShelf.setAttribute("aria-selected", "false");
+          btnWall.classList.add("active");
+          btnWall.setAttribute("aria-selected", "true");
+          coverStageEl.classList.remove("hidden-out");
+          shelfHintEl.classList.remove("hidden");
+        };
+      }, 220));
+    }
+
+    function setPlayback(play) {
+      if (play && !pulledRecord) return;
+      isPlaying = play;
+      vinylDiscEl.classList.toggle("playing", isPlaying);
+      tonearmEl.classList.toggle("engaged", isPlaying);
+      playerCardEl.classList.toggle("playing", isPlaying);
+
+      document.getElementById("icon-play").style.display = isPlaying ? "none" : "block";
+      document.getElementById("icon-pause").style.display = isPlaying ? "block" : "none";
+
+      if (isPlaying) {
+        startAudioForRecord(pulledRecord.shelfIndex);
+      } else {
+        stopAudio();
+      }
+    }
+
+    /* 9. Controls & Keyboard Shortcuts */
+    btnWall.addEventListener("click", () => putRecordBack());
+    btnShelf.addEventListener("click", () => {
+      if (!pulledRecord) {
+        const targetRec = SHELF_RECORDS.find(r => r.isHero && r.heroIndex === focusedHeroIdx);
+        if (targetRec) pullRecord(targetRec);
+      }
+    });
+
+    activeSleeveEl.addEventListener("click", () => putRecordBack());
+    vinylDiscEl.addEventListener("click", () => setPlayback(!isPlaying));
+    document.getElementById("btn-play").addEventListener("click", () => setPlayback(!isPlaying));
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (!pulledRecord) return;
+      const prevIdx = (pulledRecord.shelfIndex - 1 + SHELF_RECORDS.length) % SHELF_RECORDS.length;
+      pullRecord(SHELF_RECORDS[prevIdx]);
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (!pulledRecord) return;
+      const nextIdx = (pulledRecord.shelfIndex + 1) % SHELF_RECORDS.length;
+      pullRecord(SHELF_RECORDS[nextIdx]);
+    });
+
+    document.getElementById("shuffle-bell").addEventListener("click", () => {
+      const randIdx = Math.floor(Math.random() * SHELF_RECORDS.length);
+      pullRecord(SHELF_RECORDS[randIdx]);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        putRecordBack();
+      } else if (e.key === " " && pulledRecord) {
+        e.preventDefault();
+        setPlayback(!isPlaying);
+      } else if (e.key === "ArrowLeft") {
+        if (pulledRecord) {
+          const prevIdx = (pulledRecord.shelfIndex - 1 + SHELF_RECORDS.length) % SHELF_RECORDS.length;
+          pullRecord(SHELF_RECORDS[prevIdx]);
+        } else {
+          setFocusHero(focusedHeroIdx - 1);
+        }
+      } else if (e.key === "ArrowRight") {
+        if (pulledRecord) {
+          const nextIdx = (pulledRecord.shelfIndex + 1) % SHELF_RECORDS.length;
+          pullRecord(SHELF_RECORDS[nextIdx]);
+        } else {
+          setFocusHero(focusedHeroIdx + 1);
+        }
+      }
+    });
+      /* 10. Downloads & Live Web Music (Windows) Backend Integration */
+    const btnDownloads = document.getElementById("btn-downloads");
+    const btnWebMusic = document.getElementById("btn-webmusic");
+    const modalDownloads = document.getElementById("modal-downloads");
+    const modalWebMusic = document.getElementById("modal-webmusic");
+
+    function setActiveNavTab(tab) {
+      [btnWall, btnShelf, btnDownloads, btnWebMusic].forEach(b => {
+        if (!b) return;
+        b.classList.toggle("active", b === tab);
+      });
+      modalDownloads.classList.toggle("open", tab === btnDownloads);
+      modalWebMusic.classList.toggle("open", tab === btnWebMusic);
+    }
+
+    async function loadKodaBuilds() {
+      try {
+        const res = await fetch("/api/koda-builds");
+        const data = await res.json();
+        document.getElementById("koda-repo-status").textContent =
+          data.connected ? `Linked: ${data.repoPath} · ${data.apks.length} APK(s) found` : "Offline mode";
+        const list = document.getElementById("apk-list");
+        if (!data.apks.length) {
+          list.innerHTML = `<div class="apk-row"><span>No compiled APK found yet — run assembleDebug in E:\\Koda-beta</span></div>`;
+          return;
+        }
+        list.innerHTML = data.apks.map(a => `
+          <div class="apk-row">
+            <div>
+              <strong>${a.name}</strong>
+              <div style="font-size:9.5px;color:var(--ink-soft);">${a.sizeMB} MB · ${a.updated}</div>
+            </div>
+            <a class="dl-btn" style="padding:5px 10px;font-size:10px;" href="${a.downloadUrl}">Download</a>
           </div>
-          <button class="copy-booklet-btn mono-caps" type="button" id="copy-booklet-btn">Copy notes</button>
-        </div>
-      </div>
-      <div class="section-content booklet-headline-wrap"><span class="booklet-line">Built for</span><span class="booklet-line booklet-line--ears">every session.</span></div>
-      <div class="section-content booklet-bottom-grid">
-        <div class="release-notes-list mono-caps">
-          <span class="bullet-label">Cleaner, smoother Liquid Glass surfaces with automatic fallback support</span>
-          <span class="bullet-label">Instant Search stability &mdash; open search reliably without unexpected closes</span>
-          <span class="bullet-label">Sharper text &amp; icon contrast across dark and pure-black AMOLED themes</span>
-          <span class="bullet-label">Live Hello Kitty Mode palette sync &amp; streamlined Glass quality settings</span>
-        </div>
-        <div class="liner-notes-box-wrap">
-          <label class="bullet-label mono-caps" for="liner-notes-textarea">Release Notes Inspector (v5.8.1)</label>
-          <textarea class="liner-notes-box" id="liner-notes-textarea" readonly aria-label="Release Notes Inspector"></textarea>
-        </div>
-      </div>
-      <div class="section-content strip-row mono-caps"><span class="bullet-label">VEYRAQ / OFFICIAL RELEASE</span><a id="strip-download-btn" class="nav-link" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.1/app-arm64-v8a-release.apk" download="app-arm64-v8a-release.apk">Download v5.8.1 &#8595;</a></div>
-    </section>
-    <section class="section-green" id="spec">
-      <div class="strip-row mono-caps"><span class="bullet-label">Veyraq Release Specification</span><span>abdultafeem.github.io/Veyraq-Releases/</span></div>
-      <div class="spec-layout">
-        <div class="spec-tables-col">
-          <table class="spec-table mono-caps" aria-label="Release metadata"><tbody>
-            <tr><td>Release Portal</td><td><span class="spec-value-inline"><span id="edition-id-value">https://abdultafeem.github.io/Veyraq-Releases/</span><button class="copy-id-btn mono-caps" type="button" id="copy-id-btn">Copy</button></span></td></tr>
-            <tr><td>Android Version</td><td id="spec-version-cell">5.8.1</td></tr>
-            <tr><td>Captures Included</td><td>4 Portrait UI Captures (v5.8.1)</td></tr>
-            <tr><td>Copyright</td><td>&copy; 2026 Veyraq &middot; All rights reserved.</td></tr>
-          </tbody></table>
-          <table class="spec-table mono-caps" aria-label="Highlights"><tbody>
-            <tr><td>What's New (5.8.1)</td><td>Liquid Glass Optics, Reliable Search &amp; Sharper AMOLED Contrast</td></tr>
-            <tr><td>Player Modes</td><td>Canvas, Hero, Gesture, Dial, Editorial, Morph, Sticker, Bento</td></tr>
-            <tr><td>Themes &amp; Icons</td><td>Hello Kitty Mode Live Sync, Material You &amp; 9 Icon Themes</td></tr>
-          </tbody></table>
-        </div>
-        <div class="portal-box">
-          <span class="bullet-label mono-caps">Direct App Download</span>
-          <h2 class="portal-title">Download Veyraq v5.8.1.</h2>
-          <p style="margin:0;">Tap below to download the latest signed Android APK directly for Android 11+.</p>
-          <a id="spec-download-btn" class="portal-link-btn mono-caps" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.1/app-arm64-v8a-release.apk" download="app-arm64-v8a-release.apk"><span>Download for Android (APK)</span><span aria-hidden="true">&#8595;</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="footer"><div class="strip-row mono-caps"><span class="bullet-label">&copy; 2026 Veyraq &middot; All rights reserved.</span><span class="bullet-label">Veyraq App Showcase</span><a class="nav-link bullet-label" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/tag/v5.8.1" target="_blank" rel="noopener">GitHub Releases (v5.8.1)</a></div></footer>
-  <script type="importmap">{"imports":{"lenis":"https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.mjs"}}</script>
-  <script type="module">
-    import Lenis from "lenis";
-    const HERO_FIELD_TEXT = "Veyraq v5.8.1 releases portal. Refined Liquid Glass optics, instant search stability, sharper dark and AMOLED contrast, live Hello Kitty Mode sync, 120fps Mini Player, and Player Style Wheel.";
-    const BOOKLET_TABS = {
-      changelog: "- Liquid Glass surfaces look cleaner and respond more smoothly across screens, with automatic fallback support on every device\n- Tapping the Search button now opens search reliably without unexpected closes\n- Dark and pure-black AMOLED themes have sharper text and icon contrast across every color palette\n- Hello Kitty Mode theme and accent changes now sync immediately across the full player, mini player, and sheets\n- Liquid Glass settings are simpler and easier to adjust without extra clutter",
-      styles: "Player Style Wheel modes: Canvas, Hero, Gesture, Dial, Editorial, Morph, Sticker, and Bento \u2014 paired with Your Spatial Mix, Hello Kitty Mode, and Your Mix views."
-    };
-    const isPhoneViewport = () => window.innerWidth < 760;
-    const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const clamp01 = (v) => Math.max(0, Math.min(1, v));
-    const quarticEaseOut = (t) => 1 - Math.pow(1 - clamp01(t), 4);
-    function createRng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-    function generateRaggedLines(sourceText, seed) { const rng = createRng(seed); const sentences = sourceText.match(/[^.!?\n]+[.!?\n]+(?:\s|$)/g) || [sourceText]; const stream = sentences.join(" ").replace(/\s+/g, " ").trim(); const lines = []; let cursor = 0; while (cursor < stream.length && lines.length < 44) { if (rng() < 0.08) { lines.push(""); continue; } const targetLen = Math.max(12, Math.floor((0.55 + rng() * 0.45) * 42)); let slice = stream.slice(cursor, cursor + targetLen); if (!slice) break; if (cursor + targetLen < stream.length) { const sp = slice.lastIndexOf(" "); if (sp > 10) slice = slice.slice(0, sp); } cursor += Math.max(1, slice.length); while (stream[cursor] === " ") cursor++; if (rng() < 0.24 && slice.length > 8) { const at = 2 + Math.floor(rng() * (slice.length - 4)); slice = slice.slice(0, at) + " ".repeat(6 + Math.floor(rng() * 13)) + slice.slice(at); } let mut = ""; for (let i = 0; i < slice.length; i++) { if (slice[i] !== " " && rng() < 0.035) continue; mut += slice[i]; } if (rng() < 0.16 && mut.length > 10) mut = mut.slice(0, Math.floor(mut.length * (0.45 + rng() * 0.4))); lines.push(" ".repeat(Math.floor(rng() * 8)) + mut); } return lines; }
-    class ScatteredTextField { constructor(el) { this.container = el; this.canvas = el.querySelector(".field-canvas"); this.ctx = this.canvas.getContext("2d"); this.seed = Number(el.dataset.seed || 3); this.mode = el.dataset.mode || "hero"; this.sourceText = this.mode === "booklet" ? BOOKLET_TABS.changelog : HERO_FIELD_TEXT; this.particles = []; this.pointer = { x: -9999, y: -9999, active: false }; this.shockwave = { x: 0, y: 0, time: 0, active: false }; this.visible = false; this.rebuildParticles(); this.bindEvents(); } setSourceText(t) { this.sourceText = t; this.rebuildParticles(); scheduleFrame(); } rebuildParticles() { const rect = this.container.getBoundingClientRect(); const width = Math.max(1, rect.width); const height = Math.max(1, rect.height); const dpr = Math.min(window.devicePixelRatio || 1, isPhoneViewport() ? 1.25 : 1.5); this.canvas.width = Math.round(width * dpr); this.canvas.height = Math.round(height * dpr); this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const fontSizePx = (isPhoneViewport() ? 0.72 : 0.78) * 16; const lineHeightPx = fontSizePx * 1.75; this.ctx.font = `400 ${fontSizePx}px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace`; this.ctx.textBaseline = "top"; const charAdvance = this.ctx.measureText("M").width || 7.5; const cols = isPhoneViewport() ? 2 : 4; const colGap = isPhoneViewport() ? 18 : 32; const colWidth = Math.max(60, (width - colGap * (cols - 1)) / cols); const lines = generateRaggedLines(this.sourceText, this.seed); const maxRows = Math.max(1, Math.floor(height / lineHeightPx)); const next = []; for (let c = 0; c < cols; c++) { const colX = c * (colWidth + colGap); for (let r = 0; r < maxRows; r++) { const line = lines[(c * 7 + r) % lines.length] || ""; const y = r * lineHeightPx; if (y + lineHeightPx > height) break; for (let i = 0; i < line.length; i++) { const ch = line[i]; if (ch === " ") continue; const x = colX + i * charAdvance; if (x + charAdvance > colX + colWidth) break; next.push({ char: ch, homeX: x, homeY: y, x, y, vx: 0, vy: 0 }); } } } this.particles = next; this.draw(); } bindEvents() { window.addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; const rect = this.container.getBoundingClientRect(); if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) { this.pointer.x = e.clientX - rect.left; this.pointer.y = e.clientY - rect.top; this.pointer.active = true; scheduleFrame(); } else { this.pointer.active = false; } }, { passive: true }); window.addEventListener("pointerdown", (e) => { if (prefersReducedMotion()) return; const rect = this.container.getBoundingClientRect(); if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) { this.shockwave.x = e.clientX - rect.left; this.shockwave.y = e.clientY - rect.top; this.shockwave.time = 0.001; this.shockwave.active = true; scheduleFrame(); } }, { passive: true }); } step(dtSec) { if (!this.visible) return false; const spring = 0.05, damping = 0.84, cursorRadius = 150; let moving = false; if (this.shockwave.active) { this.shockwave.time += dtSec; if (this.shockwave.time > 0.65) this.shockwave.active = false; else moving = true; } const ts = Math.min(2.2, Math.max(0.4, dtSec * 60)); for (let i = 0; i < this.particles.length; i++) { const p = this.particles[i]; let ax = (p.homeX - p.x) * spring; let ay = (p.homeY - p.y) * spring; if (this.pointer.active) { const dx = p.x - this.pointer.x, dy = p.y - this.pointer.y, d2 = dx*dx + dy*dy; if (d2 < cursorRadius*cursorRadius && d2 > 0.0001) { const d = Math.sqrt(d2), pr = 1 - d / cursorRadius, push = pr * pr * 18.0; ax += (dx / d) * push; ay += (dy / d) * push; } } if (this.shockwave.active) { const dx = p.x - this.shockwave.x, dy = p.y - this.shockwave.y, d2 = dx*dx + dy*dy, wr = 210 * (1 + this.shockwave.time * 1.4); if (d2 < wr*wr && d2 > 0.0001) { const d = Math.sqrt(d2), dec = Math.max(0, 1 - this.shockwave.time / 0.65), pr = 1 - d / wr, bl = pr * pr * 18.0 * 5.0 * dec; ax += (dx / d) * bl; ay += (dy / d) * bl; } } p.vx = (p.vx + ax * ts) * Math.pow(damping, ts); p.vy = (p.vy + ay * ts) * Math.pow(damping, ts); p.x += p.vx * ts; p.y += p.vy * ts; if (Math.hypot(p.x - p.homeX, p.y - p.homeY) > 0.15 || Math.hypot(p.vx, p.vy) > 0.08) moving = true; else { p.x = p.homeX; p.y = p.homeY; p.vx = 0; p.vy = 0; } } this.draw(); return moving; } draw() { const dpr = Math.min(window.devicePixelRatio || 1, isPhoneViewport() ? 1.25 : 1.5); const w = this.canvas.width / dpr, h = this.canvas.height / dpr; this.ctx.clearRect(0, 0, w, h); const fontSizePx = (isPhoneViewport() ? 0.72 : 0.78) * 16; this.ctx.font = `400 ${fontSizePx}px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace`; this.ctx.textBaseline = "top"; for (let i = 0; i < this.particles.length; i++) { const p = this.particles[i]; const disp = Math.hypot(p.x - p.homeX, p.y - p.homeY); this.ctx.fillStyle = disp < 2 ? "rgba(241, 241, 238, 0.17)" : disp < 14 ? "rgba(241, 241, 238, 0.45)" : disp < 34 ? "rgba(0, 255, 31, 0.65)" : "#00ff1f"; this.ctx.fillText(p.char, p.x, p.y); } } }
-    function initLedeWords() { const ledeEl = document.getElementById("about-lede"); if (!ledeEl) return; const raw = ledeEl.dataset.ledeText || ""; const tokens = raw.split(/(--|\s+)/).filter(Boolean); ledeEl.innerHTML = ""; tokens.forEach((tok) => { if (/^\s+$/.test(tok)) ledeEl.appendChild(document.createTextNode(tok)); else if (tok === "--") { const s = document.createElement("span"); s.className = "lede-word"; s.textContent = "\u2014"; ledeEl.appendChild(s); } else { const s = document.createElement("span"); s.className = "lede-word"; s.textContent = tok; ledeEl.appendChild(s); } }); }
-    function updateLedeReveal() { const ledeEl = document.getElementById("about-lede"); if (!ledeEl) return; const words = ledeEl.querySelectorAll(".lede-word"); if (prefersReducedMotion() || isPhoneViewport()) { words.forEach((w) => w.classList.add("is-revealed")); return; } const vh = window.innerHeight || 1, rect = ledeEl.getBoundingClientRect(); const progress = clamp01((vh * 0.92 - rect.top) / Math.max(1, rect.height + vh * 0.45)); words.forEach((word, idx) => word.classList.toggle("is-revealed", progress >= idx / Math.max(1, words.length))); }
-    function animateStatCounter(el) { if (el.dataset.counted === "1") return; el.dataset.counted = "1"; const target = Number(el.dataset.countTarget || 0), pad = Number(el.dataset.pad || 0); if (prefersReducedMotion()) { el.textContent = pad > 0 ? String(target).padStart(pad, "0") : String(target); return; } const start = performance.now(); function tick(now) { const p = clamp01((now - start) / 1500); const val = Math.round(quarticEaseOut(p) * target); el.textContent = pad > 0 ? String(val).padStart(pad, "0") : String(val); if (p < 1) requestAnimationFrame(tick); } requestAnimationFrame(tick); }
-    function initBookletAndCopy() { const tabButtons = Array.from(document.querySelectorAll(".seg-btn[data-tab]")); const segControl = document.querySelector(".seg-control"); const textarea = document.getElementById("liner-notes-textarea"); const copyBookletBtn = document.getElementById("copy-booklet-btn"); const copyIdBtn = document.getElementById("copy-id-btn"); const editionIdEl = document.getElementById("edition-id-value"); const bookletField = document.querySelector(".field-layer[data-mode=\"booklet\"]"); function selectTab(key) { const idx = Math.max(0, tabButtons.findIndex((b) => b.dataset.tab === key)); tabButtons.forEach((btn, i) => btn.setAttribute("aria-selected", i === idx ? "true" : "false")); if (segControl) segControl.style.setProperty("--seg-idx", String(idx)); const text = BOOKLET_TABS[key] || BOOKLET_TABS.changelog; if (textarea) textarea.value = text; if (bookletField && bookletField._fieldInstance) bookletField._fieldInstance.setSourceText(text); } selectTab("changelog"); tabButtons.forEach((btn) => btn.addEventListener("click", () => selectTab(btn.dataset.tab))); if (copyBookletBtn && textarea) { copyBookletBtn.addEventListener("click", async () => { try { await navigator.clipboard.writeText(textarea.value); } catch (_) { textarea.select(); document.execCommand("copy"); } copyBookletBtn.textContent = "Copied"; window.clearTimeout(copyBookletBtn._timer); copyBookletBtn._timer = window.setTimeout(() => { copyBookletBtn.textContent = "Copy notes"; }, 1600); }); } if (copyIdBtn && editionIdEl) { copyIdBtn.addEventListener("click", async () => { try { await navigator.clipboard.writeText(editionIdEl.textContent.trim()); } catch (_) {} copyIdBtn.textContent = "Copied"; window.clearTimeout(copyIdBtn._timer); copyIdBtn._timer = window.setTimeout(() => { copyIdBtn.textContent = "Copy"; }, 1600); }); } }
-    function bindDirectAppDownload(directUrl, fileName) { const dlIds = ["download-app-btn", "bar-download-btn", "strip-download-btn", "spec-download-btn"]; dlIds.forEach((id) => { const el = document.getElementById(id); if (!el) return; if (directUrl) { el.setAttribute("href", directUrl); el.setAttribute("download", fileName || "Veyraq.apk"); el.removeAttribute("target"); el.removeAttribute("rel"); } else { el.removeAttribute("download"); el.setAttribute("href", "https://github.com/AbdulTafeem/Veyraq-Releases/releases/latest"); el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener"); } }); }
-    async function hydrateVersionJson() { try { const res = await fetch("./version.json", { cache: "no-store" }); if (!res.ok) return; const data = await res.json(); const ver = data.versionName || "5.8.1"; const badge = document.getElementById("hero-version-badge"); const line = document.getElementById("live-version-line"); const cell = document.getElementById("spec-version-cell"); const ta = document.getElementById("liner-notes-textarea"); if (badge) badge.textContent = `Android v${ver}`; if (line) line.textContent = `Release v${ver}`; if (cell) cell.textContent = ver; const directUrl = data.apkUrl || data.downloadUrl || data.url || ""; const inferredName = directUrl ? (directUrl.split("/").pop().split("?")[0] || `Veyraq-${ver}.apk`) : `Veyraq-${ver}.apk`; bindDirectAppDownload(directUrl, inferredName); if (data.changelog) { BOOKLET_TABS.changelog = data.changelog; const activeBtn = document.querySelector(".seg-btn[aria-selected=\"true\"]"); if (activeBtn && activeBtn.dataset.tab === "changelog" && ta) { ta.value = data.changelog; const bf = document.querySelector(".field-layer[data-mode=\"booklet\"]"); if (bf && bf._fieldInstance) bf._fieldInstance.setSourceText(data.changelog); } } } catch (_) {} }
-    initLedeWords(); initBookletAndCopy(); hydrateVersionJson();
-    const useLenis = !prefersReducedMotion() && !("ontouchstart" in window || navigator.maxTouchPoints > 0);
-    const lenis = useLenis ? new Lenis({ lerp: 0.12, smoothWheel: true, syncTouch: false }) : null;
-    const fieldContainers = Array.from(document.querySelectorAll(".field-layer"));
-    const fields = fieldContainers.map((el) => { const f = new ScatteredTextField(el); el._fieldInstance = f; return f; });
-    const observer = new IntersectionObserver((entries) => { entries.forEach((entry) => { const target = entry.target; if (target.classList.contains("field-layer") && target._fieldInstance) { target._fieldInstance.visible = entry.isIntersecting; if (entry.isIntersecting) { target._fieldInstance.rebuildParticles(); scheduleFrame(); } } if (entry.isIntersecting) { if (target.classList.contains("reveal-item")) { target.style.setProperty("--reveal-delay", `${target.dataset.stagger || "0"}s`); target.classList.add("is-visible"); } if (target.dataset.countTarget !== undefined) animateStatCounter(target); } }); }, { threshold: [0, 0.1] });
-    fieldContainers.forEach((el) => observer.observe(el));
-    document.querySelectorAll(".reveal-item, [data-count-target]").forEach((el) => observer.observe(el));
-    let rafId = null, lastFrameTime = performance.now(), scrollDirty = true;
-    function updateProgressBar() { const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); document.documentElement.style.setProperty("--scroll-progress", clamp01(window.scrollY / docHeight).toFixed(4)); }
-    function loop(now) { rafId = null; const dtSec = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000)); lastFrameTime = now; let keepAnimating = false; if (scrollDirty) { scrollDirty = false; updateProgressBar(); updateLedeReveal(); } for (let i = 0; i < fields.length; i++) if (fields[i].step(dtSec)) keepAnimating = true; if (keepAnimating) scheduleFrame(); }
-    function scheduleFrame() { if (rafId === null) rafId = requestAnimationFrame(loop); }
-    function rafLenis(time) { if (!lenis) return; lenis.raf(time); requestAnimationFrame(rafLenis); }
-    if (lenis) { requestAnimationFrame(rafLenis); lenis.on("scroll", () => { scrollDirty = true; scheduleFrame(); }); }
-    window.addEventListener("scroll", () => { scrollDirty = true; scheduleFrame(); }, { passive: true });
-    window.addEventListener("resize", () => { scrollDirty = true; fields.forEach((f) => f.rebuildParticles()); updateLedeReveal(); scheduleFrame(); });
-    document.querySelectorAll("a[href^=\"#\"]").forEach((anchor) => { anchor.addEventListener("click", (e) => { const href = anchor.getAttribute("href"); if (!href || href === "#") return; const dest = document.querySelector(href); if (!dest) return; e.preventDefault(); if (!lenis) dest.scrollIntoView({ behavior: "smooth" }); else lenis.scrollTo(dest, { immediate: false }); }); });
-    scrollDirty = true; scheduleFrame();
+        `).join("");
+      } catch {
+        document.getElementById("koda-repo-status").textContent = "Run node server.mjs to enable live Koda-beta APK sync";
+      }
+    }
+
+    async function searchWebMusic(query) {
+      const grid = document.getElementById("wm-results");
+      grid.innerHTML = `<div style="font-size:11px;color:var(--ink-soft);">Searching "${query}"...</div>`;
+      try {
+        const res = await fetch(`/api/music/search?q=${encodeURIComponent(query)}`);
+        const data = await res.json();
+        grid.innerHTML = "";
+        (data.tracks || []).forEach(t => {
+          const card = document.createElement("div");
+          card.className = "wm-track";
+          card.innerHTML = `
+            <img src="${t.artwork}" alt="" />
+            <div class="wm-tmeta">
+              <div class="wm-ttitle">${t.title}</div>
+              <div class="wm-tartist">${t.artist}</div>
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            document.querySelectorAll(".wm-track").forEach(el => el.classList.remove("active"));
+            card.classList.add("active");
+            setPlayback(false);
+            document.getElementById("wm-now-art").src = t.artwork;
+            document.getElementById("wm-now-title").textContent = t.title;
+            document.getElementById("wm-now-artist").textContent = `${t.artist} · ${t.album}`;
+            const audio = document.getElementById("wm-audio");
+            audio.src = t.previewUrl;
+            audio.play().catch(() => {});
+          });
+          grid.appendChild(card);
+        });
+      } catch {
+        grid.innerHTML = `<div style="font-size:11px;color:var(--accent);">Start server.mjs to stream live music on Windows.</div>`;
+      }
+    }
+
+    btnDownloads.addEventListener("click", () => {
+      setActiveNavTab(btnDownloads);
+      loadKodaBuilds();
+    });
+
+    btnWebMusic.addEventListener("click", () => {
+      setActiveNavTab(btnWebMusic);
+      if (!document.getElementById("wm-results").children.length) {
+        searchWebMusic(document.getElementById("wm-search-input").value);
+      }
+    });
+
+    document.getElementById("close-downloads").addEventListener("click", () => setActiveNavTab(pulledRecord ? btnShelf : btnWall));
+    document.getElementById("close-webmusic").addEventListener("click", () => setActiveNavTab(pulledRecord ? btnShelf : btnWall));
+    document.getElementById("btn-launch-win-player").addEventListener("click", () => btnWebMusic.click());
+    document.getElementById("btn-open-web-from-dl").addEventListener("click", () => btnWebMusic.click());
+    document.getElementById("wm-search-btn").addEventListener("click", () => searchWebMusic(document.getElementById("wm-search-input").value));
+    document.getElementById("wm-search-input").addEventListener("keydown", (e) => {
+      e.stopPropagation();
+      if (e.key === "Enter") searchWebMusic(e.target.value);
+    });
   </script>
 </body>
 </html>
