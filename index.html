@@ -1952,6 +1952,31 @@
         letter-spacing: 0.02em;
       }
     }
+
+    @media (min-width: 901px) {
+      .nav-tabs {
+        position: fixed;
+        top: 12px;
+        right: 28px;
+        z-index: 110;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .top-nav {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #f6f5fa !important;
+      }
+      .nav-tabs {
+        position: fixed !important;
+        left: 14px !important;
+        right: 14px !important;
+        bottom: max(env(safe-area-inset-bottom, 0px), 24px) !important;
+        top: auto !important;
+        z-index: 9999 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1964,12 +1989,14 @@
       <span class="nav-brand-ver">v5.8.1</span>
     </a>
 
-    <div class="nav-tabs" role="tablist" aria-label="Site sections">
+    
+  </nav>
+
+  <div class="nav-tabs" role="tablist" aria-label="Site sections">
       <button class="nav-tab active" id="nav-home" type="button" role="tab" aria-selected="true" data-route="home">Home</button>
       <button class="nav-tab" id="nav-download" type="button" role="tab" aria-selected="false" data-route="download">Download</button>
       <button class="nav-tab" id="nav-web-music" type="button" role="tab" aria-selected="false" data-route="web-music">Web Music</button>
     </div>
-  </nav>
 
   <!-- =================================================================== -->
   <!-- TAB 1: HOME (Default Scrollable Landing Page)                       -->
@@ -2104,6 +2131,7 @@
       <!-- Footer -->
       <footer class="site-footer">
         <p><strong>Made by Tafeem</strong></p>
+        <p><strong>Made by Tafeem</strong></p>
         <p>Veyraq is based on Koda by ivorisnoob (GPL-3.0) — <a href="https://github.com/Ivorisnoob/Koda" target="_blank" rel="noopener noreferrer">https://github.com/Ivorisnoob/Koda</a></p>
         <p>Glass effect inspired by samasante/liquid-glass (MIT).</p>
       </footer>
@@ -2172,6 +2200,7 @@
       </section>
 
       <footer class="site-footer">
+        <p><strong>Made by Tafeem</strong></p>
         <p><strong>Made by Tafeem</strong></p>
         <p>Veyraq is based on Koda by ivorisnoob (GPL-3.0) — <a href="https://github.com/Ivorisnoob/Koda" target="_blank" rel="noopener noreferrer">https://github.com/Ivorisnoob/Koda</a></p>
         <p>Glass effect inspired by samasante/liquid-glass (MIT).</p>
@@ -2334,6 +2363,12 @@
 
         <div id="shelf-shadow"></div>
         <nav id="shelf-ledge" aria-label="Vinyl shelf"></nav>
+
+  <div class="nav-tabs" role="tablist" aria-label="Site sections">
+      <button class="nav-tab active" id="nav-home" type="button" role="tab" aria-selected="true" data-route="home">Home</button>
+      <button class="nav-tab" id="nav-download" type="button" role="tab" aria-selected="false" data-route="download">Download</button>
+      <button class="nav-tab" id="nav-web-music" type="button" role="tab" aria-selected="false" data-route="web-music">Web Music</button>
+    </div>
       </div>
     </div>
   </section>
