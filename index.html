@@ -3,27 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Veyraq Music — Ad-Free Streaming &amp; Hi-Fi Analog Room (v5.8.1)</title>
+  <title>Veyraq 5.8.1 — Music &amp; Video for Android</title>
+  <meta name="description" content="Ad-free music and video streaming for Android 11+, crafted with Liquid Glass UI, Material 3 Expressive, and live word-by-word lyrics." />
+  <meta property="og:title" content="Veyraq 5.8.1 — Music & Video for Android" />
+  <meta property="og:description" content="Ad-free music and video streaming for Android. Liquid Glass UI, Material 3 Expressive, live word-by-word lyrics." />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="apple-touch-icon" href="assets/icon.png" />
-  <meta name="description" content="Veyraq Music is an ad-free music and video streaming app for Android with live word-by-word lyrics, Liquid Glass optics, and no account needed." />
-  <meta property="og:title" content="Veyraq Music — v5.8.1" />
-  <meta property="og:description" content="Ad-free music and video streaming for Android, with live word-by-word lyrics. No account needed." />
-  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #17181c;
-      --ink-soft: rgba(23, 24, 28, 0.46);
-      --ink-border: rgba(23, 24, 28, 0.12);
-      --page-bg: #f6f5fa;
-      --lilac-tint: #efedf6;
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --ease-main: cubic-bezier(0.2, 0.8, 0.2, 1);
-      --ease-unfold: cubic-bezier(0.3, 0.7, 0.2, 1);
-      --nav-height: 56px;
+      --bg: #000000;
+      --bg-subtle: #08080a;
+      --surface: #111113;
+      --light-bg: #f5f5f7;
+      --light-surface: #ffffff;
+      --ink-light: #f5f5f7;
+      --ink-muted: #86868b;
+      --ink-dark: #1d1d1f;
+      --ink-dark-muted: #6e6e73;
+      --accent: #2997ff;
+      --accent-hover: #47a6ff;
+      --rule-dark: rgba(255, 255, 255, 0.09);
+      --rule-light: rgba(0, 0, 0, 0.08);
+      --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+      --max-w: 1140px;
+      --nav-h: 52px;
     }
 
     *, *::before, *::after {
@@ -32,3066 +39,2311 @@
       padding: 0;
     }
 
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      background: var(--page-bg);
-      font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
-      color: var(--ink);
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink-light);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
-    body.mode-web-music {
-      overflow: hidden;
-      height: 100%;
-      user-select: none;
-      -webkit-user-select: none;
+    body {
+      background: var(--bg);
+      color: var(--ink-light);
+      overflow-x: hidden;
+      line-height: 1.5;
     }
 
-    /* Top Navigation Bar (HOME | DOWNLOAD | WEB MUSIC) */
-    .top-nav {
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* 1. Ultra-Slim Frosted Navigation */
+    .nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: var(--nav-height);
-      background: rgba(246, 245, 250, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--ink-border);
       z-index: 100;
+      padding-top: env(safe-area-inset-top, 0px);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .nav-bar {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+      height: var(--nav-h);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 28px;
+      gap: 20px;
     }
 
-    .nav-brand {
-      display: flex;
+    .brand {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
-    .nav-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--ink);
-      display: inline-block;
-    }
-
-    .nav-brand-title {
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 600;
       letter-spacing: -0.02em;
+      min-height: 44px;
+      flex-shrink: 0;
     }
 
-    .nav-brand-ver {
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      font-size: 10px;
-      color: var(--ink-soft);
-      text-transform: uppercase;
+    .brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
     }
 
-    .nav-tabs {
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      transition: color 200ms var(--ease);
+      min-height: 44px;
       display: inline-flex;
-      border: 1px solid var(--ink);
+      align-items: center;
+    }
+
+    .nav-menu a:hover {
+      color: var(--ink-light);
+    }
+
+    /* Tactile Pill Buttons */
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 28px;
       border-radius: 999px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.65);
-    }
-
-    .nav-tab {
-      appearance: none;
-      border: none;
-      background: transparent;
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      font-size: 10px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink);
-      padding: 7px 16px;
-      cursor: pointer;
-      transition: background 0.25s var(--ease-main), color 0.25s var(--ease-main);
-    }
-
-    .nav-tab:hover {
-      background: rgba(23, 24, 28, 0.06);
-    }
-
-    .nav-tab.active {
-      background: var(--ink);
+      background: var(--accent);
       color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: background-color 200ms var(--ease), transform 200ms var(--ease);
+      cursor: pointer;
+      border: none;
     }
 
-    .nav-tab:focus-visible {
-      outline: 2px solid var(--ink);
-      outline-offset: -2px;
+    .cta-pill:hover {
+      background: var(--accent-hover);
+      transform: scale(1.02);
     }
 
-    /* Tab Views */
-    .tab-panel {
-      display: none;
-      padding-top: var(--nav-height);
+    .cta-pill:active {
+      transform: scale(0.97);
     }
 
-    .tab-panel.active {
+    /* Typography Hierarchy */
+    .kicker {
       display: block;
-    }
-
-    /* Shared Editorial Layout for HOME & DOWNLOAD */
-    .page-container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 48px 24px 80px;
-    }
-
-    .mono-label {
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      font-size: 10px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ink-soft);
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .display-h2 {
+      font-size: clamp(34px, 4.6vw, 56px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      max-width: 720px;
+    }
+
+    .lead-copy {
+      margin-top: 18px;
+      font-size: clamp(17px, 2vw, 21px);
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      color: var(--ink-muted);
+      max-width: 540px;
+    }
+
+    /* 2. Hero: Pure Editorial Focus */
+    .hero {
+      padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 84px);
+      padding-bottom: 120px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .hero-ver {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+
+    .hero-h1 {
+      font-size: clamp(44px, 6.4vw, 76px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-bottom: 22px;
+    }
+
+    .hero-sub {
+      font-size: clamp(19px, 2.2vw, 23px);
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+      color: var(--ink-muted);
+      max-width: 440px;
+      margin-bottom: 38px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: -0.005em;
+    }
+
+    /* Precision Hardware Phone Chassis */
+    .device-stage {
+      display: flex;
+      justify-content: center;
+    }
+
+    .device-chassis {
+      width: 292px;
+      aspect-ratio: 540 / 1230;
+      border-radius: 44px;
+      padding: 9px;
+      background: linear-gradient(145deg, #262629 0%, #121214 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .device-chassis img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 35px;
+      background: #000;
+    }
+
+    /* 3. Screens: Scroll-Driven Sticky Showcase */
+    .screens-sec {
+      padding: 132px 0;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--rule-dark);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .screens-grid {
+      margin-top: 72px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .story-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-item {
+      padding: 36px 0;
+      border-top: 1px solid var(--rule-dark);
+      cursor: pointer;
+      opacity: 0.36;
+      transition: opacity 350ms var(--ease);
+    }
+
+    .story-item:last-child {
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .story-item.active,
+    .story-item:hover {
+      opacity: 1;
+    }
+
+    .story-idx {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
       margin-bottom: 10px;
       display: block;
     }
 
-    .hero-card {
-      background: linear-gradient(145deg, #ffffff 0%, var(--lilac-tint) 100%);
-      border: 1px solid var(--ink-border);
-      border-radius: 20px;
-      padding: 48px 40px;
-      margin-bottom: 40px;
-      box-shadow: 0 20px 50px -24px rgba(42, 32, 74, 0.18);
+    .story-item h3 {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
     }
 
-    .hero-title {
-      font-size: clamp(34px, 5vw, 54px);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
-      margin-bottom: 16px;
+    .story-item p {
+      font-size: 16px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      max-width: 440px;
     }
 
-    .hero-subtitle {
-      font-size: clamp(16px, 2vw, 19px);
+    .sticky-col {
+      position: sticky;
+      top: calc(var(--nav-h) + 56px);
+      display: flex;
+      justify-content: center;
+    }
+
+    .sticky-chassis {
+      width: 298px;
+      aspect-ratio: 540 / 1230;
+      border-radius: 44px;
+      padding: 9px;
+      background: linear-gradient(145deg, #262629 0%, #121214 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .sticky-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 35px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .sticky-screen img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.015);
+      transition: opacity 550ms var(--ease), transform 550ms var(--ease);
+    }
+
+    .sticky-screen img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .mobile-screens-carousel {
+      display: none;
+    }
+
+    /* 4. Features: Editorial #f5f5f7 Rhythm Section (Zero AI-Card Fluff) */
+    .features-sec {
+      padding: 132px 0;
+      background: var(--light-bg);
+      color: var(--ink-dark);
+    }
+
+    .features-sec .kicker {
+      color: var(--ink-dark-muted);
+    }
+
+    .features-sec .lead-copy {
+      color: var(--ink-dark-muted);
+    }
+
+    .editorial-grid {
+      margin-top: 68px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .ed-cell {
+      padding: 36px 36px 36px 0;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .ed-cell:nth-child(even) {
+      padding-left: 36px;
+      padding-right: 0;
+      border-left: 1px solid var(--rule-light);
+    }
+
+    .ed-cell h3 {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+    }
+
+    .ed-cell p {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink-dark-muted);
+      max-width: 420px;
+    }
+
+    /* 5. Player Styles & Themes: Interactive Visual Stage */
+    .styles-sec {
+      padding: 132px 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .style-tabs {
+      margin-top: 44px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .style-tabs::-webkit-scrollbar { display: none; }
+
+    .style-tab {
+      appearance: none;
+      border: 1px solid var(--rule-dark);
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 10px 20px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 13.5px;
       font-weight: 500;
-      color: rgba(23, 24, 28, 0.78);
-      max-width: 640px;
-      line-height: 1.5;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease), transform 200ms var(--ease);
+    }
+
+    .style-tab:hover {
+      color: var(--ink-light);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .style-tab:active {
+      transform: scale(0.97);
+    }
+
+    .style-tab.active {
+      background: var(--ink-light);
+      color: #000000;
+      border-color: var(--ink-light);
+      font-weight: 600;
+    }
+
+    .style-showcase {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+    }
+
+    .style-panel,
+    .theme-panel {
+      background: var(--surface);
+      border: 1px solid var(--rule-dark);
+      border-radius: 24px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .style-panel-inner {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      align-items: center;
+      gap: 32px;
+      transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+    }
+
+    .style-panel-inner.switching {
+      opacity: 0.35;
+      transform: translateY(4px);
+    }
+
+    /* Live Mini-Layout Schematic Wireframe inside Style Preview */
+    .mini-phone-schematic {
+      width: 136px;
+      height: 236px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #070708;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sch-art {
+      width: 100%;
+      flex: 1;
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(41, 151, 255, 0.28), rgba(255, 255, 255, 0.06));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 260ms var(--ease);
+    }
+
+    .mini-phone-schematic[data-mode="Hero"] .sch-art { flex: 1.5; border-radius: 14px; }
+    .mini-phone-schematic[data-mode="Dial"] .sch-art { border-radius: 50%; aspect-ratio: 1; flex: none; height: 108px; margin: auto; }
+    .mini-phone-schematic[data-mode="Morph"] .sch-art { border-radius: 36% 64% 58% 42% / 44% 38% 62% 56%; }
+    .mini-phone-schematic[data-mode="Sticker"] .sch-art { transform: rotate(-4deg) scale(0.92); border-radius: 18px; }
+    .mini-phone-schematic[data-mode="Editorial"] .sch-art { flex: 0.75; border-radius: 4px; }
+    .mini-phone-schematic[data-mode="Bento"] .sch-art { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: transparent; border: none; }
+    .mini-phone-schematic[data-mode="Gesture"] .sch-art { transform: scaleX(0.9); border-radius: 16px; }
+
+    .sch-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sch-line {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
+      width: 72%;
+    }
+
+    .sch-line.short {
+      width: 44%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .sch-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .sch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .sch-dot.play {
+      width: 22px;
+      height: 22px;
+      background: var(--accent);
+    }
+
+    .style-info h3 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .style-info p {
+      font-size: 16px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .theme-panel h3 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .theme-panel p {
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .theme-list {
+      list-style: none;
+      border-top: 1px solid var(--rule-dark);
+    }
+
+    .theme-list li {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--rule-dark);
+      font-size: 14px;
+      color: var(--ink-light);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .theme-list li span {
+      color: var(--ink-muted);
+    }
+
+    /* 6 & 7. What's New & Install Guide */
+    .release-sec {
+      padding: 132px 0;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .release-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+
+    .release-col h2 {
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
       margin-bottom: 28px;
     }
 
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
+    .notes-list {
+      list-style: none;
+      border-top: 1px solid var(--rule-dark);
+      margin-bottom: 24px;
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--ink);
-      color: #ffffff;
-      text-decoration: none;
-      border: 1px solid var(--ink);
-      border-radius: 999px;
-      padding: 13px 24px;
-      font-family: "Manrope", sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.25s var(--ease-main), opacity 0.25s var(--ease-main);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      opacity: 0.92;
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.8);
-      color: var(--ink);
-      text-decoration: none;
-      border: 1px solid var(--ink);
-      border-radius: 999px;
-      padding: 13px 24px;
-      font-family: "Manrope", sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.25s var(--ease-main), background 0.25s var(--ease-main);
-    }
-
-    .btn-secondary:hover {
-      transform: translateY(-1px);
-      background: #ffffff;
-    }
-
-    .section-block {
-      margin-bottom: 44px;
-    }
-
-    .section-heading {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
-    }
-
-    .about-box {
-      background: var(--card-bg);
-      border: 1px solid var(--ink-border);
-      border-radius: 16px;
-      padding: 26px 28px;
-      font-size: 15px;
-      line-height: 1.65;
-      color: rgba(23, 24, 28, 0.84);
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .feature-card {
-      background: var(--card-bg);
-      border: 1px solid var(--ink-border);
-      border-radius: 14px;
-      padding: 20px 22px;
-      transition: transform 0.25s var(--ease-main), background 0.25s var(--ease-main);
-    }
-
-    .feature-card:hover {
-      transform: translateY(-2px);
-      background: #ffffff;
-    }
-
-    .feature-card h3 {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
-    }
-
-    .feature-card p {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: rgba(23, 24, 28, 0.72);
+    .notes-list li {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule-dark);
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
     }
 
     .steps-list {
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      border-top: 1px solid var(--rule-dark);
     }
 
-    .step-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      background: var(--card-bg);
-      border: 1px solid var(--ink-border);
-      border-radius: 14px;
-      padding: 18px 20px;
+    .steps-list li {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule-dark);
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      align-items: baseline;
     }
 
     .step-num {
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      font-size: 11px;
-      font-weight: 500;
-      background: var(--ink);
-      color: #ffffff;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 1px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
     }
 
-    .step-body h3 {
-      font-size: 14.5px;
-      font-weight: 700;
+    .steps-list strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-light);
       margin-bottom: 3px;
     }
 
-    .step-body p {
-      font-size: 13.5px;
-      color: rgba(23, 24, 28, 0.72);
-      line-height: 1.5;
+    .steps-list p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
     }
 
-    .changelog-list {
-      list-style: none;
-      background: var(--card-bg);
-      border: 1px solid var(--ink-border);
-      border-radius: 16px;
-      padding: 22px 26px;
+    .release-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      min-height: 44px;
+    }
+
+    .release-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 8. Final Download & Minimal Footer */
+    .final-sec {
+      padding: 140px 0 64px;
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .final-inner {
+      max-width: 580px;
+      margin: 0 auto 108px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      align-items: center;
+      gap: 22px;
     }
 
-    .changelog-list li {
-      font-size: 14px;
-      line-height: 1.5;
-      padding-left: 16px;
-      position: relative;
-      color: rgba(23, 24, 28, 0.84);
+    .final-inner h2 {
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
     }
 
-    .changelog-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 8px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--ink);
+    .final-inner p {
+      font-size: 18px;
+      color: var(--ink-muted);
     }
 
-    /* Facts Row in DOWNLOAD tab */
-    .facts-row {
+    .footer {
+      border-top: 1px solid var(--rule-dark);
+      padding-top: 28px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin: 24px 0 32px;
-    }
-
-    .fact-pill {
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid var(--ink-border);
-      color: var(--ink);
-    }
-
-    .site-footer {
-      border-top: 1px solid var(--ink-border);
-      padding-top: 24px;
-      margin-top: 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       font-size: 12.5px;
-      color: var(--ink-soft);
+      color: var(--ink-muted);
     }
 
-    .site-footer a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* ===================================================================== */
-    /* TAB 3: WEB MUSIC (RECORD WALL — UNCHANGED SCENE & PHYSICS)            */
-    /* ===================================================================== */
-    #tab-web-music {
-      position: fixed;
-      top: var(--nav-height);
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding-top: 0;
-      overflow: hidden;
-      background: #e9e9ec;
-    }
-
-    #viewport {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #e9e9ec;
-    }
-
-    /* 1600 x 893 fixed design canvas scaled uniformly to cover viewport */
-    #canvas {
-      position: absolute;
-      width: 1600px;
-      height: 893px;
-      left: 50%;
-      top: 50%;
-      transform-origin: center center;
-      will-change: transform;
-    }
-
-    #room-bg {
-      position: absolute;
-      inset: 0;
-      width: 1600px;
-      height: 893px;
-      object-fit: cover;
-      background: #f5f4f8;
-      pointer-events: none;
-    }
-
-    /* Wall area: x 240..1265, y 62..640 */
-    #wall {
-      position: absolute;
-      left: 240px;
-      top: 62px;
-      width: 1025px;
-      height: 578px;
-      overflow: hidden;
-    }
-
-    /* Header: 28px inset from wall sides, 22px from top */
-    .wall-header {
-      position: absolute;
-      top: 22px;
-      left: 28px;
-      right: 28px;
+    .footer-nav {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 20;
+      flex-wrap: wrap;
+      gap: 24px;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #d8d8de;
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 1.15;
-      color: var(--ink);
-    }
-
-    .brand-sub {
-      font-size: 10px;
-      color: var(--ink-soft);
-      line-height: 1.2;
-    }
-
-    .hud-right {
-      display: flex;
-      align-items: center;
-      gap: 34px;
-    }
-
-    .studio-badge {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--ink);
-    }
-
-    .studio-label {
-      font-size: 10px;
-      color: var(--ink-soft);
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .clock-block {
-      text-align: center;
-      line-height: 1.2;
-    }
-
-    .clock-time {
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .clock-date {
-      font-size: 10px;
-      color: var(--ink-soft);
-    }
-
-    .hud-rule {
-      width: 1px;
-      height: 20px;
-      background: rgba(23, 24, 28, 0.16);
-    }
-
-    .bell-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      padding: 4px;
-    }
-
-    /* View toggle: centred at top of wall, 26px down (ONLY inside WEB MUSIC tab) */
-    .view-toggle {
-      position: absolute;
-      top: 26px;
-      left: 50%;
-      transform: translateX(-50%);
+    .footer-nav a {
+      min-height: 44px;
       display: inline-flex;
-      border: 1px solid var(--ink);
-      border-radius: 999px;
-      overflow: hidden;
-      z-index: 25;
-      background: rgba(255, 255, 255, 0.45);
-    }
-
-    .toggle-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      font-size: 9px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink);
-      padding: 5px 13px;
-      cursor: pointer;
-      transition: background 0.25s var(--ease-main), color 0.25s var(--ease-main);
-    }
-
-    .toggle-btn.active {
-      background: var(--ink);
-      color: #ffffff;
-    }
-
-    /* Wall view: cover row (158px below wall top, 250px tall) */
-    #cover-row-stage {
-      position: absolute;
-      top: 158px;
-      left: 0;
-      right: 0;
-      height: 250px;
-      overflow: hidden;
-      cursor: grab;
-      transition: opacity 0.45s var(--ease-main), transform 0.45s var(--ease-main);
-      z-index: 10;
-    }
-
-    #cover-row-stage:active {
-      cursor: grabbing;
-    }
-
-    #cover-row-stage.hidden-out {
-      opacity: 0;
-      transform: translateY(18px);
-      pointer-events: none;
-    }
-
-    #cover-track {
-      position: absolute;
-      top: 24px;
-      left: 0;
-      height: 156px;
-      display: flex;
       align-items: center;
-      gap: 9px;
-      will-change: transform;
-      transition: transform 0.7s var(--ease-main);
+      transition: color 200ms var(--ease);
     }
 
-    #cover-track.dragging {
-      transition: none;
+    .footer-nav a:hover {
+      color: var(--ink-light);
     }
 
-    .cover-item {
-      width: 120px;
-      height: 120px;
-      flex-shrink: 0;
-      border-radius: 4px;
-      overflow: hidden;
-      cursor: pointer;
-      box-shadow: 0 14px 26px -14px rgba(56, 38, 92, 0.48);
-      transition: transform 0.6s var(--ease-main), margin 0.6s var(--ease-main);
-    }
-
-    .cover-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cover-item.focused {
-      transform: scale(1.3);
-      margin: 0 22px;
-    }
-
-    #focus-caption {
-      position: absolute;
-      top: 194px;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      font-size: 10px;
-      line-height: 1.35;
-      white-space: nowrap;
-    }
-
-    .cap-artist { font-weight: 600; color: var(--ink); }
-    .cap-title { color: var(--ink); }
-    .cap-year { color: var(--ink-soft); }
-
-    /* Hint low on wall above spines */
-    #shelf-hint {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      font-size: 9px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
-      transition: opacity 0.3s var(--ease-main);
-      pointer-events: none;
-    }
-
-    #shelf-hint.hidden {
+    /* Motion Reveals */
+    .hero-anim {
       opacity: 0;
+      transform: translateY(16px);
+      animation: riseIn 700ms var(--ease) forwards;
     }
 
-    /* Pulled record elements */
-    #active-stage {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 15;
+    .d1 { animation-delay: 50ms; }
+    .d2 { animation-delay: 120ms; }
+    .d3 { animation-delay: 190ms; }
+    .d4 { animation-delay: 260ms; }
+
+    @keyframes riseIn {
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    #vinyl-disc {
-      position: absolute;
-      top: 155px;
-      left: 50%;
-      margin-left: -148px;
-      width: 236px;
-      height: 236px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at center, transparent 0 38px, rgba(255,255,255,0.05) 39px, transparent 40px),
-        repeating-radial-gradient(circle at center, #111215 0px, #111215 2px, #1c1e24 3px, #111215 4px);
-      box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.44);
+    .scroll-reveal {
       opacity: 0;
-      transform: translateX(0px);
-      transition: transform 0.8s var(--ease-main), opacity 0.35s var(--ease-main);
-      pointer-events: auto;
-      cursor: pointer;
+      transform: translateY(20px);
+      transition: opacity 650ms var(--ease), transform 650ms var(--ease);
     }
 
-    #vinyl-disc.out {
-      opacity: 1;
-      transform: translateX(128px);
-    }
-
-    #vinyl-spin-layer {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      animation: spinDisc 1.8s linear infinite;
-      animation-play-state: paused;
-    }
-
-    #vinyl-disc.playing #vinyl-spin-layer {
-      animation-play-state: running;
-    }
-
-    .vinyl-sheen {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: conic-gradient(
-        from 20deg,
-        transparent 0deg,
-        rgba(255, 255, 255, 0.14) 30deg,
-        transparent 65deg,
-        transparent 180deg,
-        rgba(255, 255, 255, 0.12) 210deg,
-        transparent 245deg
-      );
-    }
-
-    #vinyl-label {
-      position: absolute;
-      width: 76px;
-      height: 76px;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: #17181c;
-      display: grid;
-      place-items: center;
-      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25);
-    }
-
-    .spindle-hole {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #f4f4f6;
-    }
-
-    @keyframes spinDisc {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* 260x260 sleeve, 143px below wall top, centred 30px left of wall centre */
-    #active-sleeve {
-      position: absolute;
-      top: 143px;
-      left: 50%;
-      margin-left: -160px;
-      width: 260px;
-      height: 260px;
-      border-radius: 4px;
-      box-shadow: 0 26px 48px -14px rgba(23, 24, 28, 0.42);
-      overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-      cursor: pointer;
-      transform-origin: center bottom;
-      will-change: transform, opacity, filter;
-    }
-
-    #active-sleeve.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    #active-sleeve img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Tonearm */
-    #tonearm {
-      position: absolute;
-      top: 158px;
-      left: 50%;
-      margin-left: 236px;
-      width: 44px;
-      height: 150px;
-      opacity: 0;
-      transition: opacity 0.45s var(--ease-main);
-    }
-
-    #tonearm.visible {
-      opacity: 1;
-    }
-
-    .arm-pivot {
-      position: absolute;
-      top: 0;
-      right: 6px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--ink);
-    }
-
-    #arm-rod-wrap {
-      position: absolute;
-      top: 11px;
-      right: 16px;
-      width: 2px;
-      height: 112px;
-      transform-origin: top center;
-      transform: rotate(-8deg);
-      transition: transform 0.9s var(--ease-main);
-    }
-
-    #tonearm.engaged #arm-rod-wrap {
-      transform: rotate(27deg);
-    }
-
-    .arm-rod {
-      width: 2px;
-      height: 112px;
-      background: var(--ink);
-    }
-
-    .arm-headshell {
-      position: absolute;
-      bottom: -7px;
-      left: -3px;
-      width: 8px;
-      height: 14px;
-      background: var(--ink);
-      border-radius: 1.5px;
-      transform: rotate(18deg);
-    }
-
-    /* Bottom-left Title block */
-    #title-block {
-      position: absolute;
-      bottom: 24px;
-      left: 28px;
-      max-width: 56%;
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s var(--ease-main), transform 0.45s var(--ease-main);
-    }
-
-    #title-block.visible {
+    .scroll-reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .tb-artist {
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      font-size: 9px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .tb-title {
-      font-size: 44px;
-      font-weight: 800;
-      text-transform: uppercase;
-      line-height: 0.92;
-      letter-spacing: -0.04em;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-
-    .tb-meta {
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      font-size: 9px;
-      color: var(--ink-soft);
-    }
-
-    /* Bottom-right Player card (236px wide, 55% white, 10px blur, 9px radius) */
-    #player-card {
-      position: absolute;
-      bottom: 24px;
-      right: 28px;
-      width: 236px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(23, 24, 28, 0.1);
-      box-shadow: 0 12px 28px -10px rgba(23, 24, 28, 0.18);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s var(--ease-main), transform 0.45s var(--ease-main);
-      pointer-events: auto;
-    }
-
-    #player-card.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    #pc-thumb {
-      width: 40px;
-      height: 40px;
-      border-radius: 4px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .pc-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .pc-album, .pc-track {
-      font-size: 10px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pc-album { font-weight: 600; }
-    .pc-track { color: var(--ink-soft); }
-
-    .eq-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-      flex-shrink: 0;
-    }
-
-    .eq-bar {
-      width: 2px;
-      height: 4px;
-      background: var(--ink);
-      border-radius: 1px;
-    }
-
-    #player-card.playing .eq-bar:nth-child(1) { animation: eq 0.5s ease-in-out infinite alternate; }
-    #player-card.playing .eq-bar:nth-child(2) { animation: eq 0.38s ease-in-out 0.1s infinite alternate; }
-    #player-card.playing .eq-bar:nth-child(3) { animation: eq 0.6s ease-in-out 0.2s infinite alternate; }
-    #player-card.playing .eq-bar:nth-child(4) { animation: eq 0.44s ease-in-out 0.05s infinite alternate; }
-
-    @keyframes eq {
-      from { height: 3px; }
-      to { height: 12px; }
-    }
-
-    .pc-controls {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-
-    .ctrl-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    /* 44 spines on ledge: x 420..1226, feet at y ~ 669 */
-    #shelf-shadow {
-      position: absolute;
-      left: 416px;
-      top: 665px;
-      width: 814px;
-      height: 8px;
-      background: radial-gradient(ellipse at center, rgba(23, 24, 28, 0.34) 0%, transparent 74%);
-      filter: blur(3px);
-      pointer-events: none;
-      z-index: 28;
-    }
-
-    #shelf-ledge {
-      position: absolute;
-      left: 420px;
-      top: 556px;
-      width: 806px;
-      height: 113px;
-      display: flex;
-      align-items: flex-end;
-      gap: 0.9px;
-      z-index: 30;
-    }
-
-    .spine {
-      position: relative;
-      width: 17.4px;
-      flex-shrink: 0;
-      border: none;
-      border-radius: 2px 2px 0 0;
-      cursor: pointer;
-      transform-origin: bottom center;
-      transition: transform 0.35s var(--ease-main), filter 0.35s var(--ease-main);
-      box-shadow:
-        inset 1.5px 0 0 rgba(255, 255, 255, 0.32),
-        inset -1.5px 0 0 rgba(0, 0, 0, 0.22);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 0 5px;
-      outline: none;
-    }
-
-    .spine:hover,
-    .spine:focus-visible {
-      transform: translateY(-12px) rotate(0deg) !important;
-      z-index: 40;
-    }
-
-    .spine.pulled {
-      transform: translateY(-34px) rotate(0deg) !important;
-      filter: brightness(0.76);
-      z-index: 35;
-    }
-
-    .spine-text {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      max-height: 82px;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .spine-title {
-      font-size: 6.6px;
-      font-weight: 800;
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .spine-artist {
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      font-size: 5.2px;
-      opacity: 0.75;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .spine-glyph {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      border: 1px solid currentColor;
-      opacity: 0.7;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .spine-glyph::after {
-      content: "";
-      width: 2px;
-      height: 2px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .spine-tooltip {
-      position: absolute;
-      bottom: calc(100% + 10px);
-      left: 50%;
-      transform: translateX(-50%) translateY(4px);
-      background: var(--ink);
-      color: #ffffff;
-      padding: 5px 8px;
-      border-radius: 5px;
-      white-space: nowrap;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s var(--ease-main), transform 0.2s var(--ease-main);
-      z-index: 60;
-      text-align: center;
-    }
-
-    .spine:hover .spine-tooltip,
-    .spine:focus-visible .spine-tooltip {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .tt-title { font-size: 10px; font-weight: 600; }
-    .tt-artist { font-size: 9px; opacity: 0.6; }
-
-    /* Compact responsive rule (< 700 canvas px visible wall) */
-    #wall.compact .studio-badge,
-    #wall.compact .bell-btn,
-    #wall.compact .hud-rule {
+    /* Phone Sticky Bottom CTA */
+    .phone-bottom-cta {
       display: none;
     }
 
-    #wall.compact .tb-title {
-      font-size: 27px;
-    }
-
-    #wall.compact #title-block {
-      max-width: 58%;
-    }
-
-    #wall.compact #player-card {
-      width: auto;
-      padding: 6px 8px;
-    }
-
-    #wall.compact #pc-thumb,
-    #wall.compact .pc-info,
-    #wall.compact .eq-bars {
-      display: none;
-    }
-
-    /* Mobile Responsive Layout */
-    @media (max-width: 768px) {
-      .top-nav {
-        padding: 0 12px;
-      }
-
-      .nav-brand-ver {
-        display: none;
-      }
-
-      .nav-tab {
-        padding: 6px 10px;
-        font-size: 9px;
-      }
-
-      .page-container {
-        padding: 28px 16px 64px;
-      }
-
-      .hero-card {
-        padding: 28px 20px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-    }
     /* ===================================================================== */
-    /* UNIVERSAL ALL-PHONE RESPONSIVE SYSTEM (320px–900px: Apple, Samsung,   */
-    /* Xiaomi/MI, Oppo, Vivo, Nothing, CMF, Nokia, HMD)                      */
+    /* DEDICATED PHONE LAYOUT (<= 860px) — UNTOUCHED & NATIVE                */
     /* ===================================================================== */
-    #mobile-deck {
-      display: none;
-    }
-
-    @media (max-width: 900px) {
-      :root {
-        --safe-top: max(env(safe-area-inset-top, 0px), 54px);
-        --safe-bot: max(env(safe-area-inset-bottom, 0px), 28px);
-        --mobile-header-h: calc(var(--safe-top) + 98px);
-      }
-
-      html, body {
-        width: 100%;
-        max-width: 100vw;
-        overflow-x: hidden;
-      }
-
-      /* 2-Row Sticky Mobile Header: Sits cleanly below Notch / Dynamic Island / Punch-Hole */
-      .top-nav {
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        height: auto !important;
-        min-height: var(--mobile-header-h) !important;
-        padding: var(--safe-top) 14px 10px 14px !important;
-        background: rgba(246, 245, 250, 0.97) !important;
-        backdrop-filter: blur(18px) !important;
-        -webkit-backdrop-filter: blur(18px) !important;
-        border-bottom: 1px solid rgba(23, 24, 28, 0.1) !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
-        justify-content: flex-start !important;
-        gap: 10px !important;
-        z-index: 500 !important;
-      }
-
-      .nav-brand {
-        width: 100%;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 8px;
-      }
-
-      .nav-brand-left {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        min-width: 0;
-      }
-
-      .nav-brand-title {
-        font-size: 16px !important;
-        font-weight: 800 !important;
-        white-space: nowrap;
-      }
-
-      .nav-brand-ver {
-        display: inline-flex !important;
-        align-items: center;
-        font-size: 10px !important;
-        font-weight: 700 !important;
-        padding: 3px 9px !important;
-        border-radius: 999px;
-        background: rgba(23, 24, 28, 0.08);
-        color: var(--ink);
-        white-space: nowrap;
-      }
-
-      /* Row 2 inside header: Full-width 3-tab segmented control */
-      .nav-tabs {
-        position: static !important;
-        width: 100% !important;
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 4px !important;
-        padding: 4px !important;
-        border-radius: 999px !important;
-        background: rgba(255, 255, 255, 0.95) !important;
-        border: 1px solid rgba(23, 24, 28, 0.14) !important;
-        box-shadow: 0 4px 12px -4px rgba(23, 24, 28, 0.12) !important;
-      }
-
-      .nav-tab {
-        width: 100% !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        padding: 9px 4px !important;
-        font-size: clamp(10px, 2.8vw, 11.5px) !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.05em !important;
-        min-height: 36px !important;
-        border-radius: 999px !important;
-        white-space: nowrap !important;
-      }
-
-      .tab-panel {
-        padding-top: calc(var(--mobile-header-h) + 8px) !important;
-      }
-
-      .page-container {
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 14px clamp(12px, 4vw, 18px) calc(var(--safe-bot) + 28px) !important;
-      }
-
-      .hero-card {
-        padding: clamp(20px, 5vw, 26px) clamp(16px, 4.5vw, 22px) !important;
-        border-radius: 20px !important;
-      }
-
-      .hero-title {
-        font-size: clamp(26px, 8.2vw, 36px) !important;
-        line-height: 1.08 !important;
-      }
-
-      .hero-subtitle {
-        font-size: clamp(14px, 3.8vw, 15.5px) !important;
-        margin-bottom: 18px !important;
-      }
-
-      .cta-row {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 10px !important;
-      }
-
-      .btn-primary,
-      .btn-secondary {
-        width: 100% !important;
-        min-height: 48px !important;
-        font-size: 14px !important;
-      }
-
-      .pc-status-banner {
-        margin-top: 14px !important;
-        padding: 12px 14px !important;
-        font-size: 12.5px !important;
-        max-width: 100% !important;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr !important;
-        gap: 10px !important;
-      }
-
-      .site-footer {
-        font-size: 11.5px !important;
-        word-break: break-word !important;
-        padding-bottom: var(--safe-bot) !important;
-      }
-
-      /* Dedicated Native Mobile Vinyl Deck for Web Music Tab */
-      #tab-web-music {
-        position: fixed !important;
-        top: calc(var(--mobile-header-h) + 4px) !important;
-        left: 0 !important;
-        right: 0 !important;
-        bottom: 0 !important;
-        padding: 0 0 var(--safe-bot) 0 !important;
-        overflow-y: auto !important;
-        background: linear-gradient(180deg, #f6f5fa 0%, #eceaf4 100%) !important;
-      }
-
-      #viewport {
-        display: none !important;
-      }
-
-      #mobile-deck {
-        display: flex !important;
-        flex-direction: column;
-        justify-content: space-between;
-        min-height: 100%;
-        padding: 12px 16px 18px;
-        gap: 12px;
-      }
-
-      .md-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .md-badge {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--ink-soft);
-      }
-
-      .md-shuffle {
-        appearance: none;
-        border: 1px solid rgba(23, 24, 28, 0.16);
-        background: rgba(255, 255, 255, 0.9);
-        color: var(--ink);
-        border-radius: 999px;
-        padding: 6px 12px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
-        font-weight: 700;
-        text-transform: uppercase;
-        cursor: pointer;
-      }
-
-      .md-stage {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 4px 0;
-      }
-
-      .md-turntable {
-        position: relative;
-        width: min(230px, 60vw);
-        height: min(230px, 60vw);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 12px;
-      }
-
-      .md-sleeve {
-        position: relative;
-        width: 82%;
-        height: 82%;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 20px 38px -12px rgba(23, 24, 28, 0.35);
-        z-index: 2;
-        transform: translateX(-14%);
-      }
-
-      .md-sleeve img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-
-      .md-vinyl {
-        position: absolute;
-        width: 78%;
-        height: 78%;
-        border-radius: 50%;
-        background:
-          radial-gradient(circle at center, transparent 0 26px, rgba(255,255,255,0.06) 27px, transparent 28px),
-          repeating-radial-gradient(circle at center, #111215 0px, #111215 2px, #1f2128 3px, #111215 4px);
-        box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.45);
-        transform: translateX(22%);
-        z-index: 1;
-        display: grid;
-        place-items: center;
-        animation: spinDisc 2.2s linear infinite;
-        animation-play-state: paused;
-      }
-
-      #mobile-deck.playing .md-vinyl {
-        animation-play-state: running;
-      }
-
-      .md-vinyl-label {
-        width: 34%;
-        height: 34%;
-        border-radius: 50%;
-        background: #17181c;
-        display: grid;
-        place-items: center;
-        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25);
-      }
-
-      .md-meta {
-        text-align: center;
-      }
-
-      .md-artist {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--ink-soft);
-      }
-
-      .md-title {
-        font-size: 22px;
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        color: var(--ink);
-        margin: 2px 0;
-      }
-
-      .md-track {
-        font-size: 12.5px;
-        font-weight: 600;
-        color: rgba(23, 24, 28, 0.72);
-      }
-
-      .md-controls {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 16px;
-        margin-top: 10px;
-      }
-
-      .md-btn {
-        appearance: none;
-        border: 1px solid rgba(23, 24, 28, 0.14);
-        background: rgba(255, 255, 255, 0.92);
-        color: var(--ink);
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        cursor: pointer;
-      }
-
-      .md-btn.primary {
-        width: 54px;
-        height: 54px;
-        background: var(--ink);
-        color: #ffffff;
-        border-color: var(--ink);
-      }
-
-      .md-shelf-wrap {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-
-      .md-shelf-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--ink-soft);
-      }
-
-      .md-shelf-strip {
-        display: flex;
+    @media (max-width: 860px) {
+      .wrap { padding: 0 20px; }
+      .nav-bar { padding: 0 12px; gap: 10px; }
+      .brand { font-size: 15px; gap: 7px; }
+      .brand img { width: 22px; height: 22px; }
+      .nav-menu {
         gap: 10px;
+        padding-right: 8px;
         overflow-x: auto;
-        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .nav-menu::-webkit-scrollbar { display: none; }
+      .nav-menu a { font-size: 11px; white-space: nowrap; }
+
+      .hero {
+        padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 36px);
+        padding-bottom: 72px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 36px;
+      }
+
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-actions { align-items: center; }
+      .hero-actions .cta-pill { display: none; }
+
+      .device-chassis {
+        width: min(272px, 74vw);
+        border-radius: 38px;
+        padding: 9px;
+      }
+
+      .device-chassis img { border-radius: 30px; }
+
+      .screens-sec,
+      .features-sec,
+      .styles-sec,
+      .release-sec {
+        padding: 76px 0;
+      }
+
+      .screens-grid { display: none; }
+
+      .mobile-screens-carousel {
+        margin-top: 36px;
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+        scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
       }
 
-      .md-shelf-strip::-webkit-scrollbar {
-        display: none;
+      .mobile-screens-carousel::-webkit-scrollbar { display: none; }
+
+      .mobile-screen-card {
+        flex: 0 0 82%;
+        min-width: 0;
+        overflow: hidden;
+        scroll-snap-align: center;
+        background: var(--surface);
+        border: 1px solid var(--rule-dark);
+        border-radius: 24px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
       }
 
-      .md-card {
-        flex: 0 0 72px;
-        border-radius: 10px;
+      .mobile-screen-card img {
+        width: 210px;
+        height: 478px;
+        max-width: none;
+        flex-shrink: 0;
+        border-radius: 26px;
+        object-fit: contain;
+        background: #000000;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .mobile-screen-card h3 { font-size: 20px; font-weight: 600; }
+      .mobile-screen-card p { font-size: 14px; color: var(--ink-muted); }
+
+      .editorial-grid { grid-template-columns: 1fr; }
+      .ed-cell,
+      .ed-cell:nth-child(even) {
+        padding: 26px 0;
+        border-left: none;
+      }
+
+      .style-showcase,
+      .release-cols {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .style-panel,
+      .theme-panel {
+        padding: 24px;
+      }
+
+      .style-panel-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .mini-phone-schematic { margin: 0 auto; }
+
+      .final-sec {
+        padding: 76px 0 calc(96px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .phone-bottom-cta {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 95;
+        padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border-top: 1px solid var(--rule-dark);
+      }
+
+      .phone-bottom-cta .cta-pill {
+        width: 100%;
+        min-height: 48px;
+      }
+    }
+
+    /* ===================================================================== */
+    /* DESKTOP-ONLY PC BETA PREVIEW (RECORD WALL) — PHONE VIEW UNTOUCHED     */
+    /* ===================================================================== */
+    .desktop-only-nav,
+    .desktop-hero-beta,
+    #pc-beta-overlay {
+      display: none;
+    }
+
+    @media (min-width: 861px) {
+      .desktop-only-nav {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .nav-pc-pill {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--ink-light);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 6px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        min-height: 32px;
+        transition: background-color 200ms var(--ease), border-color 200ms var(--ease), transform 200ms var(--ease);
+      }
+
+      .nav-pc-pill:hover {
+        background: rgba(255, 255, 255, 0.13);
+        border-color: rgba(255, 255, 255, 0.32);
+        transform: scale(1.02);
+      }
+
+      .desktop-hero-beta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 4px;
+        font-size: 12.5px;
+        color: var(--ink-muted);
+      }
+
+      .btn-beta-link {
+        appearance: none;
+        border: 1px solid var(--rule-dark);
+        background: transparent;
+        color: var(--ink-light);
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 500;
+        padding: 7px 15px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+      }
+
+      .btn-beta-link:hover {
+        border-color: rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      body.pc-preview-open {
+        overflow: hidden !important;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      #pc-beta-overlay.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #e9e9ec;
+        color: #17181c;
+        font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
         overflow: hidden;
+      }
+
+      .pc-beta-banner {
+        position: fixed;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10020;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 9px 7px 14px;
+        border-radius: 999px;
+        background: rgba(17, 17, 19, 0.88);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        color: #f5f5f7;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .pc-beta-banner img {
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+      }
+
+      .pc-beta-tag {
+        background: var(--accent);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      .pc-beta-close {
+        appearance: none;
+        border: none;
         background: #ffffff;
-        border: 2px solid transparent;
-        box-shadow: 0 6px 14px -6px rgba(23, 24, 28, 0.22);
+        color: #17181c;
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 999px;
         cursor: pointer;
       }
 
-      .md-card.active {
-        border-color: var(--ink);
-        transform: translateY(-2px);
+      #rw-viewport {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        background: #e9e9ec;
       }
 
-      .md-card img {
-        width: 72px;
-        height: 72px;
+      #rw-canvas {
+        position: absolute;
+        width: 1600px;
+        height: 893px;
+        transform-origin: top left;
+      }
+
+      #rw-room-photo {
+        position: absolute;
+        inset: 0;
+        width: 1600px;
+        height: 893px;
         object-fit: cover;
-        display: block;
-      }
-    }
-
-    
-
-    
-
-    
-
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-
-    /* PC Version Under Testing Notice */
-    .pc-status-banner {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 18px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(23, 24, 28, 0.14);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.45;
-      max-width: 640px;
-    }
-
-    .pc-status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #d97706;
-      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.18);
-      flex-shrink: 0;
-      animation: pcPulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pcPulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.18); opacity: 0.72; }
-    }
-
-    /* Enhanced Mobile View Optimization */
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    @media (max-width: 768px) {
-      .top-nav {
-        padding: 0 12px;
-        gap: 8px;
+        pointer-events: none;
       }
 
-      .nav-brand {
-        gap: 7px;
-        min-width: 0;
+      #rw-wall {
+        position: absolute;
+        left: 240px;
+        top: 62px;
+        width: 1025px;
+        height: 578px;
+        overflow: hidden;
+        color: #17181c;
       }
 
-      .nav-brand-title {
-        font-size: 14px;
-        white-space: nowrap;
-      }
-
-      .nav-brand-ver {
-        display: none;
-      }
-
-      .nav-tabs {
-        gap: 4px;
-        flex-shrink: 0;
-      }
-
-      .nav-tab {
-        padding: 7px 10px;
-        font-size: 10px;
-        min-height: 34px;
-      }
-
-      .page-container {
-        padding: 20px 14px calc(56px + env(safe-area-inset-bottom, 0px));
-      }
-
-      .hero-card {
-        padding: 24px 18px;
-        border-radius: 18px;
-      }
-
-      .hero-title {
-        font-size: clamp(28px, 8.5vw, 38px);
-        line-height: 1.08;
-      }
-
-      .hero-subtitle {
-        font-size: 15px;
-        margin-bottom: 20px;
-      }
-
-      .cta-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-      }
-
-      .btn-primary,
-      .btn-secondary {
-        width: 100%;
-        min-height: 46px;
-        padding: 13px 18px;
-        font-size: 14px;
-      }
-
-      .pc-status-banner {
-        padding: 12px 14px;
-        font-size: 12.5px;
-        max-width: 100%;
-      }
-
-      .section-block {
-        margin-bottom: 32px;
-      }
-
-      .section-heading {
-        font-size: 20px;
-      }
-
-      .about-box {
-        padding: 18px 18px;
-        font-size: 14px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .feature-card {
-        padding: 16px 18px;
-      }
-
-      .step-item {
-        padding: 15px 16px;
-        gap: 12px;
-      }
-
-      .changelog-list {
-        padding: 18px 20px;
-      }
-
-      .facts-row {
-        gap: 8px;
-        margin: 18px 0 24px;
-      }
-
-      .fact-pill {
-        font-size: 10px;
-        padding: 7px 11px;
-      }
-
-      .site-footer {
-        font-size: 12px;
-        word-break: break-word;
-      }
-    }
-
-    .nav-logo-img {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .avatar.veyraq-logo-badge {
-      padding: 4px;
-      background: #17181c;
-      object-fit: contain;
-      border: 1px solid rgba(23, 24, 28, 0.14);
-    }
-
-    
-
-    /* Universal Every-Phone Responsive System (320px mini to 820px tablets + Notch/Dynamic Island) */
-    @media (max-width: 820px) {
-      :root {
-        --safe-top: max(env(safe-area-inset-top, 0px), 10px);
-        --safe-bottom: max(env(safe-area-inset-bottom, 0px), 10px);
-        --nav-height: calc(54px + var(--safe-top));
-        --bottom-bar-height: calc(64px + var(--safe-bottom));
-      }
-
-      .top-nav {
-        height: var(--nav-height);
-        padding-top: var(--safe-top);
-        padding-left: max(16px, env(safe-area-inset-left, 0px));
-        padding-right: max(16px, env(safe-area-inset-right, 0px));
-        justify-content: space-between;
-        background: rgba(244, 244, 246, 0.92);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid rgba(23, 24, 28, 0.08);
-      }
-
-      .nav-brand {
-        gap: 8px;
-        min-width: 0;
-      }
-
-      .nav-brand-title {
-        font-size: clamp(14px, 4vw, 16px);
-        font-weight: 800;
-        white-space: nowrap;
-      }
-
-      .nav-brand-ver {
-        display: inline-flex;
-        align-items: center;
-        font-size: 10px;
-        font-weight: 700;
-        padding: 3px 9px;
-        border-radius: 999px;
-        background: rgba(23, 24, 28, 0.08);
-        color: var(--ink);
-        flex-shrink: 0;
-      }
-
-      /* Universal Floating Bottom Pill Navigation for all phones */
-      .nav-tabs {
-        position: fixed !important;
-        left: max(12px, env(safe-area-inset-left, 0px)) !important;
-        right: max(12px, env(safe-area-inset-right, 0px)) !important;
-        bottom: var(--safe-bottom) !important;
-        top: auto !important;
-        z-index: 200 !important;
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 5px;
-        padding: 5px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.92);
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
-        border: 1px solid rgba(23, 24, 28, 0.14);
-        box-shadow: 0 16px 36px -10px rgba(23, 24, 28, 0.28);
-      }
-
-      .nav-tab {
-        width: 100%;
+      .rw-header {
+        position: absolute;
+        top: 22px;
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: space-between;
+        z-index: 15;
+      }
+
+      .rw-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .rw-user img {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+
+      .rw-user-name {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.15;
+        color: #17181c;
+      }
+
+      .rw-user-sub {
+        font-size: 10px;
+        color: rgba(23, 24, 28, 0.46);
+        margin-top: 2px;
+      }
+
+      .rw-env {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+      }
+
+      .rw-weather {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .rw-w-temp { font-size: 15px; font-weight: 600; line-height: 1.1; }
+      .rw-w-desc { font-size: 10px; color: rgba(23, 24, 28, 0.46); }
+      .rw-clock { text-align: center; }
+      .rw-time { font-size: 16px; font-weight: 600; line-height: 1.1; }
+      .rw-date { font-size: 10px; color: rgba(23, 24, 28, 0.46); }
+      .rw-bell-wrap { display: flex; align-items: center; gap: 18px; }
+      .rw-divider { width: 1px; height: 24px; background: rgba(23, 24, 28, 0.16); }
+
+      .rw-toggle {
+        position: absolute;
+        top: 26px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: inline-flex;
+        border: 1px solid #17181c;
+        border-radius: 999px;
+        overflow: hidden;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.45);
+      }
+
+      .rw-toggle button {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: #17181c;
+        font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 5px 14px;
+        cursor: pointer;
+        transition: background 0.25s cubic-bezier(.2, .8, .2, 1), color 0.25s cubic-bezier(.2, .8, .2, 1);
+      }
+
+      .rw-toggle button.active { background: #17181c; color: #ffffff; }
+
+      .rw-cover-strip {
+        position: absolute;
+        top: 158px;
+        left: 0;
+        right: 0;
+        height: 250px;
+        overflow: hidden;
+        cursor: grab;
+        transition: opacity 0.45s cubic-bezier(.2, .8, .2, 1), transform 0.45s cubic-bezier(.2, .8, .2, 1);
+        z-index: 10;
+      }
+
+      .rw-cover-strip:active { cursor: grabbing; }
+      .rw-cover-strip.hidden { opacity: 0; transform: translateY(18px); pointer-events: none; }
+
+      .rw-cover-track {
+        position: absolute;
+        top: 28px;
+        left: 0;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        transition: transform 0.7s cubic-bezier(.2, .8, .2, 1);
+      }
+
+      .rw-cover-item {
+        width: 120px;
+        height: 120px;
+        border-radius: 4px;
+        flex-shrink: 0;
+        position: relative;
+        box-shadow: 0 14px 26px -14px rgba(55, 45, 95, 0.45);
+        transition: transform 0.6s cubic-bezier(.2, .8, .2, 1), margin 0.6s cubic-bezier(.2, .8, .2, 1);
+        cursor: pointer;
+      }
+
+      .rw-cover-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; display: block; }
+      .rw-cover-item.focused { transform: scale(1.3); margin: 0 22px; z-index: 5; }
+
+      .rw-cover-caption {
+        position: absolute;
+        top: 184px;
+        left: 50%;
+        transform: translateX(-50%);
         text-align: center;
-        padding: 10px 4px;
-        font-size: clamp(10px, 2.9vw, 12px);
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        min-height: 42px;
-        border-radius: 999px;
+        font-size: 10px;
+        line-height: 1.35;
         white-space: nowrap;
+        pointer-events: none;
       }
 
-      .tab-panel {
-        padding-top: var(--nav-height);
+      .rw-cover-caption strong { display: block; font-weight: 600; color: #17181c; }
+      .rw-cover-caption span { color: rgba(23, 24, 28, 0.46); }
+
+      .rw-hint {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(23, 24, 28, 0.46);
+        transition: opacity 0.3s ease;
       }
 
-      .page-container {
-        width: 100%;
-        max-width: 100%;
-        padding: 16px clamp(12px, 4vw, 20px) calc(var(--bottom-bar-height) + 28px);
+      .rw-hint.hidden { opacity: 0; }
+      .rw-stage { position: absolute; inset: 0; pointer-events: none; z-index: 12; }
+
+      .rw-vinyl {
+        position: absolute;
+        top: 155px;
+        width: 236px;
+        height: 236px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at center, transparent 0 38px, rgba(255,255,255,0.06) 39px, transparent 40px),
+          repeating-radial-gradient(circle at center, #111215 0px, #111215 2px, #1d1f26 3px, #111215 4px);
+        box-shadow: 0 18px 34px -10px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transform: translateX(0);
+        transition: transform 0.8s cubic-bezier(.2, .8, .2, 1), opacity 0.35s ease;
+        pointer-events: auto;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
       }
 
-      .hero-card {
-        padding: clamp(20px, 5vw, 28px) clamp(16px, 4.5vw, 24px);
-        border-radius: 20px;
+      .rw-vinyl.out { opacity: 1; transform: translateX(128px); }
+      .rw-vinyl-disc { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; animation: rwSpin 1.8s linear infinite; animation-play-state: paused; }
+      .rw-vinyl.playing .rw-vinyl-disc { animation-play-state: running; }
+      @keyframes rwSpin { to { transform: rotate(360deg); } }
+
+      .rw-vinyl-label { width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25); }
+      .rw-spindle { width: 10px; height: 10px; border-radius: 50%; background: #f5f5f7; }
+
+      .rw-sleeve {
+        position: absolute;
+        top: 143px;
+        width: 260px;
+        height: 260px;
+        border-radius: 4px;
+        box-shadow: 0 28px 48px -14px rgba(23, 24, 28, 0.42);
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+        cursor: pointer;
+        transition: transform 0.82s cubic-bezier(.3, .7, .2, 1), opacity 0.35s ease, filter 0.6s ease;
       }
 
-      .mono-label {
-        font-size: 10px;
+      .rw-sleeve.out { opacity: 1; pointer-events: auto; }
+      .rw-sleeve img, .rw-sleeve canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      .rw-tonearm {
+        position: absolute;
+        top: 146px;
+        width: 36px;
+        height: 140px;
+        opacity: 0;
+        transform-origin: 18px 18px;
+        transform: rotate(-8deg);
+        transition: opacity 0.45s ease, transform 0.9s cubic-bezier(.2, .8, .2, 1);
       }
 
-      .hero-title {
-        font-size: clamp(26px, 8.2vw, 38px);
-        line-height: 1.08;
-        word-break: break-word;
+      .rw-tonearm.visible { opacity: 1; }
+      .rw-tonearm.playing { transform: rotate(27deg); }
+
+      .rw-title-block {
+        position: absolute;
+        bottom: 22px;
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.45s ease, transform 0.55s cubic-bezier(.2, .8, .2, 1);
       }
 
-      .hero-subtitle {
-        font-size: clamp(14px, 3.8vw, 16px);
-        line-height: 1.5;
-        margin-bottom: 18px;
+      .rw-title-block.visible { opacity: 1; transform: translateY(0); }
+      .rw-tb-artist { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: #17181c; margin-bottom: 4px; }
+      .rw-tb-album { font-size: 44px; font-weight: 800; text-transform: uppercase; line-height: 0.92; letter-spacing: -0.04em; color: #17181c; margin-bottom: 8px; }
+      .rw-tb-meta { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 9px; color: rgba(23, 24, 28, 0.46); }
+
+      .rw-player-card {
+        position: absolute;
+        bottom: 22px;
+        width: 236px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(23, 24, 28, 0.12);
+        box-shadow: 0 12px 28px -10px rgba(23, 24, 28, 0.22);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(10px);
+        transition: opacity 0.45s ease, transform 0.5s cubic-bezier(.2, .8, .2, 1);
       }
 
-      .cta-row {
+      .rw-player-card.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      .rw-pc-thumb { width: 40px; height: 40px; border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+      .rw-pc-thumb img, .rw-pc-thumb canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .rw-pc-info { min-width: 0; flex: 1; font-size: 10px; }
+      .rw-pc-line1 { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .rw-pc-line2 { color: rgba(23, 24, 28, 0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .rw-eq { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+      .rw-eq span { width: 2px; height: 4px; background: #17181c; border-radius: 1px; }
+      .rw-player-card.playing .rw-eq span { animation: rwEqBounce 0.65s ease-in-out infinite alternate; }
+      .rw-player-card.playing .rw-eq span:nth-child(2) { animation-delay: 0.15s; }
+      .rw-player-card.playing .rw-eq span:nth-child(3) { animation-delay: 0.3s; }
+      .rw-player-card.playing .rw-eq span:nth-child(4) { animation-delay: 0.1s; }
+      @keyframes rwEqBounce { to { height: 12px; } }
+      .rw-pc-btns { display: flex; align-items: center; gap: 4px; }
+      .rw-pc-btns button { appearance: none; border: none; background: transparent; color: #17181c; width: 22px; height: 22px; display: grid; place-items: center; cursor: pointer; border-radius: 4px; }
+      .rw-pc-btns button:hover { background: rgba(23, 24, 28, 0.08); }
+
+      #rw-shelf {
+        position: absolute;
+        left: 420px;
+        top: 558px;
+        height: 111px;
+        display: flex;
+        align-items: flex-end;
+        gap: 0.9px;
+        z-index: 18;
+      }
+
+      #rw-shelf::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 8px;
+        background: rgba(23, 24, 28, 0.22);
+        filter: blur(4px);
+        pointer-events: none;
+      }
+
+      .rw-spine {
+        appearance: none;
+        border: none;
+        width: 17.4px;
+        border-radius: 2px 2px 0 0;
+        position: relative;
+        cursor: pointer;
+        display: flex;
         flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 0 5px;
+        transform-origin: bottom center;
+        box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.35), inset -1.5px 0 0 rgba(0, 0, 0, 0.22);
+        transition: transform 0.3s cubic-bezier(.2, .8, .2, 1), filter 0.3s ease;
       }
 
-      .btn-primary,
-      .btn-secondary {
-        width: 100%;
-        min-height: 48px;
-        padding: 13px 16px;
-        font-size: clamp(13px, 3.6vw, 15px);
-        border-radius: 999px;
-      }
+      .rw-spine:hover, .rw-spine:focus-visible { transform: translateY(-12px) rotate(var(--lean)) !important; z-index: 4; }
+      .rw-spine.pulled { transform: translateY(-34px) rotate(var(--lean)) !important; filter: brightness(0.75); z-index: 5; }
+      .rw-spine-text { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; overflow: hidden; max-height: 84px; line-height: 1; display: flex; align-items: center; gap: 4px; }
+      .rw-spine-title { font-family: "Manrope", sans-serif; font-size: 6.6px; font-weight: 800; text-transform: uppercase; }
+      .rw-spine-artist { font-family: "JetBrains Mono", monospace; font-size: 5.2px; opacity: 0.75; }
+      .rw-spine-glyph { width: 6px; height: 6px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; opacity: 0.75; }
+      .rw-spine-glyph::after { content: ""; width: 1.5px; height: 1.5px; border-radius: 50%; background: currentColor; }
 
-      .pc-status-banner {
-        margin-top: 14px;
-        padding: 12px 14px;
-        border-radius: 14px;
-        font-size: clamp(12px, 3.3vw, 13.5px);
-        max-width: 100%;
-      }
-
-      .section-block {
-        margin-bottom: 28px;
-      }
-
-      .section-heading {
-        font-size: clamp(18px, 5.2vw, 22px);
-        margin-bottom: 12px;
-      }
-
-      .about-box {
-        padding: 16px;
-        border-radius: 14px;
-        font-size: clamp(13.5px, 3.7vw, 15px);
-        line-height: 1.6;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .feature-card {
-        padding: 15px 16px;
-        border-radius: 14px;
-      }
-
-      .feature-card h3 {
-        font-size: 14.5px;
-      }
-
-      .feature-card p {
-        font-size: 13px;
-      }
-
-      .step-item {
-        padding: 14px 15px;
-        gap: 12px;
-        border-radius: 14px;
-      }
-
-      .step-body h3 {
-        font-size: 14px;
-      }
-
-      .step-body p {
-        font-size: 13px;
-      }
-
-      .changelog-list {
-        padding: 16px 18px;
-        border-radius: 14px;
-        gap: 10px;
-      }
-
-      .changelog-list li {
-        font-size: 13.5px;
-      }
-
-      .facts-row {
-        gap: 7px;
-        margin: 16px 0 20px;
-      }
-
-      .fact-pill {
+      .rw-tooltip {
+        position: absolute;
+        bottom: calc(100% + 10px);
+        left: 50%;
+        transform: translateX(-50%);
+        background: #17181c;
+        color: #ffffff;
+        padding: 5px 8px;
+        border-radius: 4px;
         font-size: 10px;
-        padding: 6px 10px;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.18s ease;
+        z-index: 30;
       }
 
-      .site-footer {
-        margin-top: 32px;
-        padding-top: 18px;
-        font-size: 11.5px;
-        word-break: break-word;
-      }
-
-      #tab-web-music {
-        top: var(--nav-height);
-        bottom: calc(var(--bottom-bar-height) + 4px);
-      }
+      .rw-spine:hover .rw-tooltip, .rw-spine:focus-visible .rw-tooltip { opacity: 1; }
+      .rw-tooltip strong { font-weight: 600; display: block; }
+      .rw-tooltip span { opacity: 0.6; font-size: 9px; }
     }
 
-    /* Extra-compact phones (320px - 375px) */
-    @media (max-width: 375px) {
-      .nav-brand-title {
-        font-size: 13.5px;
-      }
-      .nav-tab {
-        font-size: 9.5px;
-        letter-spacing: 0.02em;
-      }
-    }
-
-    @media (min-width: 901px) {
-      .nav-tabs {
-        position: fixed;
-        top: 12px;
-        right: 28px;
-        z-index: 110;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .top-nav {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        background: #f6f5fa !important;
-      }
-      .nav-tabs {
-        position: fixed !important;
-        left: 14px !important;
-        right: 14px !important;
-        bottom: max(env(safe-area-inset-bottom, 0px), 24px) !important;
-        top: auto !important;
-        z-index: 9999 !important;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-anim, .scroll-reveal { opacity: 1; transform: none; animation: none; transition: none; }
+      .cta-pill, .style-tab, .sticky-screen img, .style-panel-inner, .sch-art { transition: none; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Top Navigation Bar: HOME | DOWNLOAD | WEB MUSIC -->
-  <nav class="top-nav" aria-label="Primary navigation">
-    <a href="#home" class="nav-brand" data-route="home">
-      <img class="nav-logo-img" src="assets/icon.png" alt="Veyraq logo" />
-      <span class="nav-brand-title">Veyraq Music</span>
-      <span class="nav-brand-ver">v5.8.1</span>
-    </a>
-
-    
-  </nav>
-
-  <div class="nav-tabs" role="tablist" aria-label="Site sections">
-      <button class="nav-tab active" id="nav-home" type="button" role="tab" aria-selected="true" data-route="home">Home</button>
-      <button class="nav-tab" id="nav-download" type="button" role="tab" aria-selected="false" data-route="download">Download</button>
-      <button class="nav-tab" id="nav-web-music" type="button" role="tab" aria-selected="false" data-route="web-music">Web Music</button>
-    </div>
-
-  <!-- =================================================================== -->
-  <!-- TAB 1: HOME (Default Scrollable Landing Page)                       -->
-  <!-- =================================================================== -->
-  <main id="tab-home" class="tab-panel active" role="tabpanel" aria-labelledby="nav-home">
-    <div class="page-container">
-      <!-- Hero -->
-      <section class="hero-card">
-        <span class="mono-label">Android Release · v5.8.1 · Made by Tafeem</span>
-        <h1 class="hero-title">Veyraq Music</h1>
-        <p class="hero-subtitle">Ad-free music and video streaming for Android, with live word-by-word lyrics. No account needed.</p>
-        <div class="cta-row">
-          <a class="btn-primary" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.1/app-arm64-v8a-release.apk">
-            Download for Android (v5.8.1)
-          </a>
-          <button class="btn-secondary" type="button" data-route="web-music">
-            Listen on Web
-          </button>
-        </div>
-        <div class="pc-status-banner" role="status">
-          <span class="pc-status-dot" aria-hidden="true"></span>
-          <span><strong>Windows / PC:</strong> PC version is under testing and will be launched soon.</span>
-        </div>
-      </section>
-
-      <!-- About Veyraq Music -->
-      <section class="section-block">
-        <span class="mono-label">Overview</span>
-        <h2 class="section-heading">About Veyraq Music</h2>
-        <div class="about-box">
-          Veyraq Music brings songs, music videos, and synchronized word-by-word lyrics together in a clean Liquid Glass interface. You can stream immediately without signing in, save tracks directly to your phone for offline listening, and switch seamlessly between audio and video playback. Built for smooth 120 FPS performance on Android 11 and newer.
-        </div>
-      </section>
-
-      <!-- Features -->
-      <section class="section-block">
-        <span class="mono-label">Capabilities</span>
-        <h2 class="section-heading">Features</h2>
-        <div class="features-grid">
-          <article class="feature-card">
-            <h3>Music Home</h3>
-            <p>Personalized mixes, quick picks, and speed-dial shortcuts arranged in a responsive grid.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Full Player</h3>
-            <p>Rich album artwork backdrop, ambient color extraction, queue controls, and gesture expansion.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Video Home</h3>
-            <p>Dedicated music video discovery feed with instant audio-only handover whenever you lock your screen.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Watch Page</h3>
-            <p>Smooth video playback paired with related recommendations and quick background listening mode.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Live Lyrics</h3>
-            <p>Real-time word-by-word synced lyrics that highlight each syllable as the track plays.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Instant Search</h3>
-            <p>Fast, stable search across songs, albums, artists, and videos with live suggestions.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Offline Downloads</h3>
-            <p>Save tracks directly to your device storage inside the <strong>Downloads/Veyraq</strong> folder.</p>
-          </article>
-          <article class="feature-card">
-            <h3>8 Player Styles</h3>
-            <p>Choose from 8 distinct now-playing layouts to match your visual preference.</p>
-          </article>
-          <article class="feature-card">
-            <h3>9 Icon Themes &amp; Material You</h3>
-            <p>Customize your launcher icon with 9 curated themes plus dynamic Material You tinting.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Liquid Glass Navigation &amp; Mini Player</h3>
-            <p>Translucent floating navigation and mini player with a dedicated on/off setting in Customization.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- How to use -->
-      <section class="section-block">
-        <span class="mono-label">Quick Start</span>
-        <h2 class="section-heading">How to use</h2>
-        <ol class="steps-list">
-          <li class="step-item">
-            <span class="step-num">1</span>
-            <div class="step-body">
-              <h3>Open and play immediately</h3>
-              <p>Launch Veyraq Music with no account required—browse Music Home or tap Search to find any song or video.</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-num">2</span>
-            <div class="step-body">
-              <h3>Follow live word-by-word lyrics</h3>
-              <p>Tap the mini player to open the Full Player and view synchronized lyrics or switch between Music and Video modes.</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-num">3</span>
-            <div class="step-body">
-              <h3>Save music offline</h3>
-              <p>Tap Download on any track to store it cleanly in your phone's <strong>Downloads/Veyraq</strong> folder.</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-num">4</span>
-            <div class="step-body">
-              <h3>Personalize your glass &amp; layout</h3>
-              <p>Open <strong>Settings &gt; Customization</strong> to toggle <strong>Glass navigation and mini player</strong>, pick from 8 player styles, or change among 9 icon themes.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <!-- What's new in 5.8.1 -->
-      <section class="section-block">
-        <span class="mono-label">Release Notes</span>
-        <h2 class="section-heading">What's new in 5.8.1</h2>
-        <ul class="changelog-list">
-          <li>Refined Liquid Glass optics across navigation bars and floating surfaces.</li>
-          <li>Instant search stability improvements for faster, uninterrupted results.</li>
-          <li>Sharper dark and AMOLED contrast for comfortable night listening.</li>
-          <li>Live Hello Kitty Mode theme sync across player and navigation elements.</li>
-          <li>Simplified glass settings inside Customization for one-tap control.</li>
+  <header class="nav">
+    <div class="nav-bar">
+      <a href="#overview" class="brand" aria-label="Veyraq Home">
+        <img src="assets/icon.png" alt="Veyraq logo" width="24" height="24" />
+        <span>Veyraq</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-menu">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#screens">Screens</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#whats-new">What's New</a></li>
+          <li><a href="#download">Download</a></li>
+          <li class="desktop-only-nav"><button type="button" id="open-pc-preview" class="nav-pc-pill">PC Beta</button></li>
         </ul>
-      </section>
-
-      <!-- Footer -->
-      <footer class="site-footer">
-        <p><strong>Made by Tafeem</strong></p>
-        <p>Veyraq is based on Koda by ivorisnoob (GPL-3.0) — <a href="https://github.com/Ivorisnoob/Koda" target="_blank" rel="noopener noreferrer">https://github.com/Ivorisnoob/Koda</a></p>
-        <p>Glass effect inspired by samasante/liquid-glass (MIT).</p>
-      </footer>
+      </nav>
     </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="overview" class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <span class="hero-ver hero-anim">Veyraq 5.8.1 · Android 11+</span>
+          <h1 class="hero-h1 hero-anim d1">Music and video, purely expressive.</h1>
+          <p class="hero-sub hero-anim d2">Ad-free music and video streaming for Android.</p>
+          <div class="hero-actions hero-anim d3">
+            <a class="cta-pill" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.1/app-arm64-v8a-release.apk">
+              Download APK
+            </a>
+            <span class="hero-note">Version 5.8.1 · ARM64 · No account required</span>
+            <div class="desktop-hero-beta">
+              <button type="button" id="hero-pc-preview" class="btn-beta-link">Preview PC Beta UI</button>
+              <span>Desktop version is in beta testing and will be launched soon.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="device-stage hero-anim d4">
+          <div class="device-chassis">
+            <img
+              src="assets/screens/veyraq-music-player.webp"
+              alt="Veyraq music player with live word-by-word lyrics"
+              width="540"
+              height="1230"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENS -->
+    <section id="screens" class="screens-sec">
+      <div class="wrap">
+        <div class="scroll-reveal">
+          <span class="kicker">Interface</span>
+          <h2 class="display-h2">Designed around what you play.</h2>
+          <p class="lead-copy">Seamless transitions between music discovery, real-time synced lyrics, and distraction-free video.</p>
+        </div>
+
+        <div class="screens-grid">
+          <div class="story-list">
+            <article class="story-item active" data-screen="0" tabindex="0">
+              <span class="story-idx">01</span>
+              <h3>Music Home</h3>
+              <p>Curated mixes, quick picks, and your library arranged on a calm Material 3 Expressive surface.</p>
+            </article>
+            <article class="story-item" data-screen="1" tabindex="0">
+              <span class="story-idx">02</span>
+              <h3>Live Word-by-Word Lyrics</h3>
+              <p>Syllable-accurate lyric timing paired with wavy progress bars and cover-adaptive palettes.</p>
+            </article>
+            <article class="story-item" data-screen="2" tabindex="0">
+              <span class="story-idx">03</span>
+              <h3>Video Mode</h3>
+              <p>Switch between audio and video feeds without losing playback state or encountering ads.</p>
+            </article>
+            <article class="story-item" data-screen="3" tabindex="0">
+              <span class="story-idx">04</span>
+              <h3>Watch &amp; Offline</h3>
+              <p>Clean watch view with background playback, local offline downloads, and Standby Mode.</p>
+            </article>
+          </div>
+
+          <div class="sticky-col">
+            <div class="sticky-chassis">
+              <div class="sticky-screen">
+                <img class="active" src="assets/screens/veyraq-music-home.webp" alt="Veyraq Music Home screen" width="540" height="1230" loading="lazy" />
+                <img src="assets/screens/veyraq-music-player.webp" alt="Veyraq Music Player screen" width="540" height="1230" loading="lazy" />
+                <img src="assets/screens/veyraq-video-home.webp" alt="Veyraq Video Home screen" width="540" height="1230" loading="lazy" />
+                <img src="assets/screens/veyraq-watch-page.webp" alt="Veyraq Watch Page screen" width="540" height="1230" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-screens-carousel" aria-label="App screenshots">
+          <article class="mobile-screen-card">
+            <img src="assets/screens/veyraq-music-home.webp" alt="Veyraq Music Home screen" width="540" height="1230" loading="lazy" />
+            <h3>Music Home</h3>
+            <p>Personalized mixes and smart library in Material 3 Expressive.</p>
+          </article>
+          <article class="mobile-screen-card">
+            <img src="assets/screens/veyraq-music-player.webp" alt="Veyraq Music Player screen" width="540" height="1230" loading="lazy" />
+            <h3>Live Word Lyrics</h3>
+            <p>Word-by-word synced lyrics with artwork-adaptive colors.</p>
+          </article>
+          <article class="mobile-screen-card">
+            <img src="assets/screens/veyraq-video-home.webp" alt="Veyraq Video Home screen" width="540" height="1230" loading="lazy" />
+            <h3>Video Mode</h3>
+            <p>Ad-free video feed with instant audio-video switching.</p>
+          </article>
+          <article class="mobile-screen-card">
+            <img src="assets/screens/veyraq-watch-page.webp" alt="Veyraq Watch Page screen" width="540" height="1230" loading="lazy" />
+            <h3>Watch &amp; Stream</h3>
+            <p>Distraction-free watch view and offline downloads.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES (Light #f5f5f7 Editorial Grid) -->
+    <section id="features" class="features-sec">
+      <div class="wrap">
+        <div class="scroll-reveal">
+          <span class="kicker">Capabilities</span>
+          <h2 class="display-h2">Built with restraint and precision.</h2>
+          <p class="lead-copy">Every surface, animation, and playback control is engineered for clarity on Android 11 and newer.</p>
+        </div>
+
+        <div class="editorial-grid scroll-reveal">
+          <div class="ed-cell">
+            <h3>Liquid Glass UI</h3>
+            <p>Refractive translucent overlays and subtle depth layers tuned for high-refresh-rate displays.</p>
+          </div>
+          <div class="ed-cell">
+            <h3>Material 3 Expressive</h3>
+            <p>Organic geometry, spring-physics motion, and tactile controls across every screen.</p>
+          </div>
+          <div class="ed-cell">
+            <h3>Live Word-by-Word Lyrics</h3>
+            <p>Real-time syllable-synced lyrics that move with the vocal cadence of every track.</p>
+          </div>
+          <div class="ed-cell">
+            <h3>Shareable Lyric Cards</h3>
+            <p>Highlight favorite lines and generate clean, artwork-matched lyric cards in one tap.</p>
+          </div>
+          <div class="ed-cell">
+            <h3>Offline Downloads</h3>
+            <p>Cache songs and playlists directly on your device for uninterrupted listening without signal.</p>
+          </div>
+          <div class="ed-cell">
+            <h3>Standby Mode</h3>
+            <p>Ambient full-screen Now Playing display tailored for bedside docks and desk stands.</p>
+          </div>
+          <div class="ed-cell">
+            <h3>Smart Library</h3>
+            <p>Liked songs, offline tracks, playlists, and listening history unified in one clean hub.</p>
+          </div>
+          <div class="ed-cell">
+            <h3>No Account Required</h3>
+            <p>Launch and stream immediately—no login wall, no tracking profile, and zero ads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYER STYLES & THEMES -->
+    <section id="styles" class="styles-sec">
+      <div class="wrap">
+        <div class="scroll-reveal">
+          <span class="kicker">Personalization</span>
+          <h2 class="display-h2">Eight player styles. Adaptive themes.</h2>
+          <p class="lead-copy">Switch between eight distinct Now Playing layouts and tailor your look with 9 icon themes, Material You, dark, or true AMOLED.</p>
+        </div>
+
+        <div class="style-tabs" role="tablist" aria-label="Player styles">
+          <button type="button" class="style-tab active" role="tab" aria-selected="true" data-style="Canvas">Canvas</button>
+          <button type="button" class="style-tab" role="tab" aria-selected="false" data-style="Hero">Hero</button>
+          <button type="button" class="style-tab" role="tab" aria-selected="false" data-style="Gesture">Gesture</button>
+          <button type="button" class="style-tab" role="tab" aria-selected="false" data-style="Dial">Dial</button>
+          <button type="button" class="style-tab" role="tab" aria-selected="false" data-style="Editorial">Editorial</button>
+          <button type="button" class="style-tab" role="tab" aria-selected="false" data-style="Morph">Morph</button>
+          <button type="button" class="style-tab" role="tab" aria-selected="false" data-style="Sticker">Sticker</button>
+          <button type="button" class="style-tab" role="tab" aria-selected="false" data-style="Bento">Bento</button>
+        </div>
+
+        <div class="style-showcase scroll-reveal">
+          <div class="style-panel">
+            <div class="style-panel-inner" id="style-panel-inner">
+              <div class="mini-phone-schematic" id="mini-schematic" data-mode="Canvas" aria-hidden="true">
+                <div class="sch-art"></div>
+                <div class="sch-bars">
+                  <div class="sch-line"></div>
+                  <div class="sch-line short"></div>
+                </div>
+                <div class="sch-controls">
+                  <span class="sch-dot"></span>
+                  <span class="sch-dot play"></span>
+                  <span class="sch-dot"></span>
+                </div>
+              </div>
+
+              <div class="style-info">
+                <span class="kicker" id="style-idx">01 / 08</span>
+                <h3 id="style-title">Canvas</h3>
+                <p id="style-copy">Edge-to-edge album artwork fills the screen while playback controls recede cleanly during listening.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="theme-panel">
+            <div>
+              <span class="kicker">Appearance</span>
+              <h3>9 Icon Themes &amp; Surface Modes</h3>
+            </div>
+            <ul class="theme-list">
+              <li>App Icons <span>9 Custom Themes</span></li>
+              <li>Dynamic Color <span>Material You</span></li>
+              <li>Dark Surfaces <span>Standard &amp; True AMOLED</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT'S NEW & INSTALL GUIDE -->
+    <section id="whats-new" class="release-sec">
+      <div class="wrap release-cols">
+        <div class="release-col scroll-reveal">
+          <span class="kicker">Release 5.8.1</span>
+          <h2>What's New</h2>
+          <ul class="notes-list">
+            <li>Refined Liquid Glass player surfaces with smoother transitions across all 8 player styles.</li>
+            <li>Improved word-by-word live lyric timing and one-tap shareable lyric cards.</li>
+            <li>Enhanced offline download stability and Standby Mode responsiveness on Android 11+.</li>
+          </ul>
+          <a class="release-link" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/tag/v5.8.1" target="_blank" rel="noopener noreferrer">
+            Release v5.8.1 on GitHub &rarr;
+          </a>
+        </div>
+
+        <div class="release-col scroll-reveal">
+          <span class="kicker">Installation</span>
+          <h2>Up and running in three steps.</h2>
+          <ol class="steps-list">
+            <li>
+              <span class="step-num">01</span>
+              <div>
+                <strong>Download the APK</strong>
+                <p>Save the official v5.8.1 ARM64 package directly from GitHub Releases.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">02</span>
+              <div>
+                <strong>Allow installation</strong>
+                <p>Open the downloaded APK and grant install permission when prompted by Android.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">03</span>
+              <div>
+                <strong>Listen immediately</strong>
+                <p>Open Veyraq and stream music or video right away—no sign-in required.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL DOWNLOAD & FOOTER -->
+    <section id="download" class="final-sec">
+      <div class="wrap">
+        <div class="final-inner scroll-reveal">
+          <span class="kicker">Veyraq 5.8.1 · Android 11+</span>
+          <h2>Ready when you are.</h2>
+          <p>Ad-free music and video streaming, built for Android.</p>
+          <a class="cta-pill" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.1/app-arm64-v8a-release.apk">
+            Download APK
+          </a>
+        </div>
+
+        <footer class="footer">
+          <div>Made by Tafeem</div>
+          <nav class="footer-nav" aria-label="Footer">
+            <a href="https://github.com/AbdulTafeem/Lumina" target="_blank" rel="noopener noreferrer">Source Code</a>
+            <a href="https://github.com/AbdulTafeem/Lumina/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License</a>
+            <a href="https://github.com/ivorisnoob/Koda" target="_blank" rel="noopener noreferrer">Based on Koda</a>
+          </nav>
+        </footer>
+      </div>
+    </section>
   </main>
 
-  <!-- =================================================================== -->
-  <!-- TAB 2: DOWNLOAD (APK, Facts Row, 3 Install Steps)                   -->
-  <!-- =================================================================== -->
-  <section id="tab-download" class="tab-panel" role="tabpanel" aria-labelledby="nav-download">
-    <div class="page-container">
-      <div class="hero-card">
-        <span class="mono-label">Direct Android Package · Made by Tafeem</span>
-        <h1 class="hero-title">Download Veyraq Music</h1>
-        <p class="hero-subtitle">Get the latest Android release directly from GitHub Releases. Free, ad-free, and ready to use without creating an account.</p>
+  <div class="phone-bottom-cta">
+    <a class="cta-pill" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.1/app-arm64-v8a-release.apk">
+      Download APK · v5.8.1
+    </a>
+  </div>
 
-        <div class="cta-row">
-          <a class="btn-primary" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.1/app-arm64-v8a-release.apk">
-            Download for Android (v5.8.1)
-          </a>
-          <a class="btn-secondary" href="https://github.com/AbdulTafeem/Veyraq-Releases/releases/tag/v5.8.1" target="_blank" rel="noopener noreferrer">
-            GitHub release
-          </a>
-        </div>
-
-        <div class="facts-row" aria-label="Release specifications">
-          <span class="fact-pill">Version 5.8.1</span>
-          <span class="fact-pill">Android 11 or newer</span>
-          <span class="fact-pill">arm64-v8a</span>
-          <span class="fact-pill">Free</span>
-          <span class="fact-pill">No account</span>
-          <span class="fact-pill">PC · Under Testing</span>
-        </div>
-        <div class="pc-status-banner" role="status">
-          <span class="pc-status-dot" aria-hidden="true"></span>
-          <span><strong>Windows / PC:</strong> PC version is under testing and will be launched soon.</span>
-        </div>
-      </div>
-
-      <section class="section-block">
-        <span class="mono-label">Setup Guide</span>
-        <h2 class="section-heading">How to install</h2>
-        <ol class="steps-list">
-          <li class="step-item">
-            <span class="step-num">1</span>
-            <div class="step-body">
-              <h3>Download the APK</h3>
-              <p>Tap <strong>Download for Android (v5.8.1)</strong> above to save <code>app-arm64-v8a-release.apk</code> to your device.</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-num">2</span>
-            <div class="step-body">
-              <h3>Open the file and allow installation</h3>
-              <p>Open the downloaded APK from your notifications or file manager, and allow installation from this source when Android prompts you.</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-num">3</span>
-            <div class="step-body">
-              <h3>Launch Veyraq Music</h3>
-              <p>Open Veyraq Music from your home screen and start listening right away—no sign-in required.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <footer class="site-footer">
-        <p><strong>Made by Tafeem</strong></p>
-        <p>Veyraq is based on Koda by ivorisnoob (GPL-3.0) — <a href="https://github.com/Ivorisnoob/Koda" target="_blank" rel="noopener noreferrer">https://github.com/Ivorisnoob/Koda</a></p>
-        <p>Glass effect inspired by samasante/liquid-glass (MIT).</p>
-      </footer>
+  <!-- DESKTOP-ONLY PC BETA PREVIEW OVERLAY (Phone view untouched) -->
+  <div id="pc-beta-overlay" role="dialog" aria-modal="true" aria-label="Veyraq Desktop Beta UI Preview">
+    <div class="pc-beta-banner">
+      <img src="assets/icon.png" alt="Veyraq logo" width="18" height="18" />
+      <span class="pc-beta-tag">Beta</span>
+      <span>Desktop version is in beta testing and will be launched soon.</span>
+      <button type="button" id="close-pc-preview" class="pc-beta-close">Back to Site</button>
     </div>
-  </section>
 
-  <!-- =================================================================== -->
-  <!-- TAB 3: WEB MUSIC (Full Interactive Record Wall Scene)               -->
-  <!-- =================================================================== -->
-  <section id="tab-web-music" class="tab-panel" role="tabpanel" aria-labelledby="nav-web-music">
-    <div id="mobile-deck" aria-label="Veyraq Mobile Vinyl Player">
-      <div class="md-header">
-        <span class="md-badge">Made by Tafeem · Mobile Room</span>
-        <button type="button" class="md-shuffle" id="md-shuffle">Random Record</button>
-      </div>
+    <div id="rw-viewport">
+      <div id="rw-canvas">
+        <img
+          id="rw-room-photo"
+          src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090202_4d0fafbd-23da-4c57-9c79-70ab572912b6.png&w=2400&q=88"
+          alt="Minimalist bright white living room wall with vinyl shelf"
+          width="2752"
+          height="1536"
+        />
 
-      <div class="md-stage">
-        <div class="md-turntable">
-          <div class="md-vinyl" id="md-vinyl">
-            <div class="md-vinyl-label" id="md-vinyl-label">
-              <span class="spindle-hole"></span>
-            </div>
-          </div>
-          <div class="md-sleeve" id="md-sleeve">
-            <img id="md-cover" src="assets/cover-0.webp" alt="Album cover" />
-          </div>
-        </div>
-
-        <div class="md-meta">
-          <div class="md-artist" id="md-artist">Odessa Vale</div>
-          <div class="md-title" id="md-title">Cautionary Bloom</div>
-          <div class="md-track" id="md-track">Moth Season · 2017</div>
-        </div>
-
-        <div class="md-controls">
-          <button type="button" class="md-btn" id="md-prev" aria-label="Previous record">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-          </button>
-          <button type="button" class="md-btn primary" id="md-play" aria-label="Play or pause">
-            <svg id="md-icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            <svg id="md-icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-          </button>
-          <button type="button" class="md-btn" id="md-next" aria-label="Next record">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="md-shelf-wrap">
-        <div class="md-shelf-label">Tap any vinyl from the shelf</div>
-        <div class="md-shelf-strip" id="md-shelf-strip"></div>
-      </div>
-    </div>
-    <div id="viewport">
-      <div id="canvas">
-        <img id="room-bg" src="assets/room-bg.webp" alt="Veyraq minimalist living room with projected smart-home music wall" />
-
-        <div id="wall" aria-label="Veyraq Interactive Record Wall">
-          <header class="wall-header">
-            <div class="brand-group">
-              <img class="avatar veyraq-logo-badge" src="assets/veyraq-logo.svg" alt="Veyraq logo" onerror="this.src='assets/icon.png'" />
+        <div id="rw-wall">
+          <div class="rw-header" id="rw-header">
+            <div class="rw-user">
+              <img src="assets/icon.png" alt="Veyraq logo" width="34" height="34" />
               <div>
-                <div class="brand-name">Veyraq</div>
-                <div class="brand-sub">Hi-Fi Analog Room · Made by Tafeem</div>
+                <div class="rw-user-name">Veyraq Desktop</div>
+                <div class="rw-user-sub">Beta UI Preview · Made by Tafeem</div>
               </div>
             </div>
 
-            <div class="hud-right">
-              <div class="studio-badge" aria-label="Decorative studio indicator">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M17.66 6.34l1.41-1.41M16 12a4 4 0 0 0-7.46-2"/>
-                  <path d="M17.5 19H9a5 5 0 1 1 .9-9.92 4.5 4.5 0 0 1 8.52 1.42A3.5 3.5 0 0 1 17.5 19Z"/>
+            <div class="rw-env">
+              <div class="rw-weather" id="rw-weather">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="9" cy="9" r="3.5"/><path d="M9 2v2M9 14v2M2 9h2M14 9h2M4.2 4.2l1.4 1.4M12.4 12.4l1.4 1.4M13.8 4.2l-1.4 1.4"/>
+                  <path d="M9 19h8.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 8.2 13.5"/>
                 </svg>
-                <span class="studio-label">Studio</span>
+                <div>
+                  <div class="rw-w-temp">18°C</div>
+                  <div class="rw-w-desc">Little bit cloudy</div>
+                </div>
               </div>
 
-              <div class="clock-block">
-                <div class="clock-time" id="hud-time">00:00</div>
-                <div class="clock-date" id="hud-date">Monday 1 January</div>
+              <div class="rw-clock">
+                <div class="rw-time" id="rw-time">12:00</div>
+                <div class="rw-date" id="rw-date">Monday 30 November</div>
               </div>
 
-              <div class="hud-rule"></div>
-
-              <button class="bell-btn" id="bell-btn" type="button" aria-label="Pull a random record">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
-                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+              <div class="rw-bell-wrap" id="rw-bell">
+                <span class="rw-divider"></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
                 </svg>
-              </button>
+              </div>
             </div>
-          </header>
-
-          <!-- WALL / SHELF toggle lives ONLY inside WEB MUSIC tab -->
-          <div class="view-toggle" role="tablist" aria-label="Wall or Shelf view">
-            <button class="toggle-btn active" id="btn-wall" type="button" role="tab" aria-selected="true">Wall</button>
-            <button class="toggle-btn" id="btn-shelf" type="button" role="tab" aria-selected="false">Shelf</button>
           </div>
 
-          <div id="cover-row-stage" aria-label="Featured covers">
-            <div id="cover-track"></div>
-            <div id="focus-caption"></div>
+          <div class="rw-toggle" role="group" aria-label="View mode">
+            <button type="button" id="rw-btn-wall" class="active">Wall</button>
+            <button type="button" id="rw-btn-shelf">Shelf</button>
           </div>
 
-          <div id="active-stage" aria-live="polite">
-            <div id="vinyl-disc" role="button" tabindex="0" aria-label="Play record">
-              <div id="vinyl-spin-layer">
-                <div class="vinyl-sheen"></div>
-                <div id="vinyl-label">
-                  <span class="spindle-hole"></span>
+          <div class="rw-cover-strip" id="rw-cover-strip">
+            <div class="rw-cover-track" id="rw-cover-track"></div>
+            <div class="rw-cover-caption" id="rw-cover-caption"></div>
+          </div>
+
+          <div class="rw-stage" id="rw-stage">
+            <div class="rw-vinyl" id="rw-vinyl" role="button" tabindex="0" aria-label="Play record">
+              <div class="rw-vinyl-disc">
+                <div class="rw-vinyl-label" id="rw-vinyl-label">
+                  <span class="rw-spindle"></span>
                 </div>
               </div>
             </div>
 
-            <div id="active-sleeve" role="button" tabindex="0" aria-label="Put the record back"></div>
+            <div class="rw-sleeve" id="rw-sleeve" role="button" tabindex="0" aria-label="Put the record back"></div>
 
-            <div id="tonearm" aria-hidden="true">
-              <div class="arm-pivot"></div>
-              <div id="arm-rod-wrap">
-                <div class="arm-rod"></div>
-                <div class="arm-headshell"></div>
-              </div>
+            <svg class="rw-tonearm" id="rw-tonearm" viewBox="0 0 36 140" fill="none">
+              <circle cx="18" cy="18" r="10" fill="#17181c"/>
+              <circle cx="18" cy="18" r="4" fill="#e9e9ec"/>
+              <line x1="18" y1="18" x2="18" y2="122" stroke="#17181c" stroke-width="2.4"/>
+              <path d="M18 122 L11 134 L16 137 L22 124 Z" fill="#17181c"/>
+            </svg>
+
+            <div class="rw-title-block" id="rw-title-block">
+              <div class="rw-tb-artist" id="rw-tb-artist"></div>
+              <div class="rw-tb-album" id="rw-tb-album"></div>
+              <div class="rw-tb-meta" id="rw-tb-meta"></div>
             </div>
 
-            <div id="title-block">
-              <div class="tb-artist" id="tb-artist"></div>
-              <div class="tb-title" id="tb-title"></div>
-              <div class="tb-meta" id="tb-meta"></div>
-            </div>
-
-            <div id="player-card">
-              <img id="pc-thumb" src="" alt="" />
-              <div class="pc-info">
-                <div class="pc-album" id="pc-album"></div>
-                <div class="pc-track" id="pc-track"></div>
+            <div class="rw-player-card" id="rw-player-card">
+              <div class="rw-pc-thumb" id="rw-pc-thumb"></div>
+              <div class="rw-pc-info" id="rw-pc-info">
+                <div class="rw-pc-line1" id="rw-pc-line1"></div>
+                <div class="rw-pc-line2" id="rw-pc-line2"></div>
               </div>
-              <div class="eq-bars" aria-hidden="true">
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-              </div>
-              <div class="pc-controls">
-                <button class="ctrl-btn" id="btn-prev" type="button" aria-label="Previous record">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+              <div class="rw-eq" id="rw-eq"><span></span><span></span><span></span><span></span></div>
+              <div class="rw-pc-btns">
+                <button type="button" id="rw-prev" aria-label="Previous record">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
                 </button>
-                <button class="ctrl-btn" id="btn-play" type="button" aria-label="Play or pause">
-                  <svg id="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                  <svg id="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                <button type="button" id="rw-play" aria-label="Play or pause">
+                  <svg id="rw-ico-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <svg id="rw-ico-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
                 </button>
-                <button class="ctrl-btn" id="btn-next" type="button" aria-label="Next record">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                <button type="button" id="rw-next" aria-label="Next record">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
                 </button>
               </div>
             </div>
           </div>
 
-          <div id="shelf-hint">Pull a record from the shelf</div>
+          <div class="rw-hint" id="rw-hint">Pull a record from the shelf</div>
         </div>
 
-        <div id="shelf-shadow"></div>
-        <nav id="shelf-ledge" aria-label="Vinyl shelf"></nav>
-
-  <div class="nav-tabs" role="tablist" aria-label="Site sections">
-      <button class="nav-tab active" id="nav-home" type="button" role="tab" aria-selected="true" data-route="home">Home</button>
-      <button class="nav-tab" id="nav-download" type="button" role="tab" aria-selected="false" data-route="download">Download</button>
-      <button class="nav-tab" id="nav-web-music" type="button" role="tab" aria-selected="false" data-route="web-music">Web Music</button>
-    </div>
+        <div id="rw-shelf" role="list" aria-label="Vinyl record shelf"></div>
       </div>
     </div>
-  </section>
+  </div>
 
   <script>
-    /* ===================================================================== */
-    /* RECORD WALL DATA & MECHANICS                                          */
-    /* ===================================================================== */
-    const ILLUSTRATED_ALBUMS = [
-      { title: "Cautionary Bloom", artist: "Odessa Vale", year: 2017, colour: "#f2d312", grade: "VG+", price: "€30", track: "Moth Season", cover: "assets/cover-0.webp" },
-      { title: "Salt Arcade", artist: "The Paper Moths", year: 2011, colour: "#d8ccb0", grade: "NM", price: "€26", track: "Low Tide Hymn", cover: "assets/cover-1.webp" },
-      { title: "Mesa Hours", artist: "Lumen Kato", year: 2019, colour: "#2c8c84", grade: "NM", price: "€28", track: "Dry Lightning", cover: "assets/cover-2.webp" },
-      { title: "Slow Orbit", artist: "Wren Halloway", year: 2021, colour: "#e7c2c3", grade: "M", price: "€34", track: "Apogee", cover: "assets/cover-3.webp" },
-      { title: "Third Summer", artist: "Kid Meridian", year: 2016, colour: "#ee4f4d", grade: "VG+", price: "€24", track: "Blue Jacket", cover: "assets/cover-4.webp" },
-      { title: "Profile in Grey", artist: "Imani Rhodes", year: 2014, colour: "#18181a", grade: "NM", price: "€32", track: "Upturned", cover: "assets/cover-5.webp" },
-      { title: "Kaleido", artist: "Sable Arcade", year: 2009, colour: "#d65f2a", grade: "VG", price: "€19", track: "Diamond Eyes", cover: "assets/cover-6.webp" },
-      { title: "Night Swim", artist: "Nova Tern", year: 2022, colour: "#222a6c", grade: "M", price: "€36", track: "Portal", cover: "assets/cover-7.webp" },
-      { title: "Soft Machines", artist: "Halcyon Dept", year: 2018, colour: "#d61f5b", grade: "NM", price: "€27", track: "Bloomfilter", cover: "assets/cover-8.webp" },
-      { title: "Field Recordings", artist: "Marlo Finch", year: 2013, colour: "#b6995c", grade: "VG+", price: "€22", track: "Bare Tree", cover: "assets/cover-9.webp" },
-      { title: "Red Room", artist: "Ottoline", year: 2020, colour: "#c5141d", grade: "NM", price: "€29", track: "Eyes Closed", cover: "assets/cover-10.webp" },
-      { title: "Static Bloom", artist: "Glass Canyon", year: 2015, colour: "#0d0d0f", grade: "VG+", price: "€25", track: "Carrier Wave", cover: "assets/cover-11.webp" }
-    ];
+    // 1. Scroll-driven Sticky Screens Showcase
+    const stories = Array.from(document.querySelectorAll(".story-item"));
+    const screenImgs = Array.from(document.querySelectorAll(".sticky-screen img"));
 
-    const PLAIN_DATA = [
-      ["Harbour Lights", "Tessa Quill", "#3d6b8e"], ["Paper Planets", "Moss & Ivory", "#8a9a5b"],
-      ["Good Static", "Rue Calder", "#e08a2e"], ["Lowlands", "The Fennel Club", "#5c4a3d"],
-      ["Undertow", "Mira Sol", "#1f4e5f"], ["Golden Hour Tapes", "Bo Lindqvist", "#d9a441"],
-      ["After the Parade", "June Okafor", "#b23a48"], ["Small Engines", "Pilot Year", "#6c757d"],
-      ["Velvet Static", "Anouk Vey", "#6a3d9a"], ["Northern Rooms", "Hollis Park", "#3a5a40"],
-      ["Saltwater Hymns", "Dune Choir", "#7fb7be"], ["Plain Language", "Ada Brandt", "#e9e2d0"],
-      ["Long Division", "Kestrel Hours", "#c1440e"], ["Second Light", "Yuki Marrow", "#f0a6ca"],
-      ["Night Buses", "Tom Ferrant", "#14213d"], ["Green Room", "Sunday Static", "#2a9d8f"],
-      ["Loose Change", "Petra Vale", "#9c6644"], ["Halfway Houses", "The Quiet Sea", "#577590"],
-      ["Tangerine Sky", "Lola Beck", "#f3722c"], ["Open Windows", "Arlo Senn", "#a7c957"],
-      ["Minor Planets", "Odd Numbers", "#4a4e69"], ["Paper Tigers", "Ines Roux", "#e63946"],
-      ["Slow Dissolve", "Hana Whit", "#cdb4db"], ["Bright Corners", "Field Day", "#ffb703"],
-      ["Cold Harbour", "Elias Rook", "#264653"], ["Sugar Glass", "Mono Lake", "#ff8fab"],
-      ["The Long Way", "Cass Arden", "#606c38"], ["Quiet Riot Act", "Vera Lune", "#22223b"],
-      ["Tin Roof", "Delta Fold", "#bc6c25"], ["Swimmers", "Oslo Fern", "#48cae4"],
-      ["Homecoming", "Nell Travers", "#7f5539"], ["Parallels", "Atlas Minor", "#e5e5e5"]
-    ];
-
-    const GRADES = ["VG+", "NM", "VG", "M"];
-    const MOTIFS = ["rings", "stripes", "horizon", "dots", "wave"];
-
-    function isLightColor(hex) {
-      const c = hex.replace("#", "");
-      const r = parseInt(c.slice(0, 2), 16);
-      const g = parseInt(c.slice(2, 4), 16);
-      const b = parseInt(c.slice(4, 6), 16);
-      return (0.299 * r + 0.587 * g + 0.114 * b) > 152;
+    function setActiveScreen(idx) {
+      stories.forEach((s, i) => s.classList.toggle("active", i === idx));
+      screenImgs.forEach((img, i) => img.classList.toggle("active", i === idx));
     }
 
-    function makePlainSleeveDataUrl(item) {
-      const canvas = document.createElement("canvas");
-      canvas.width = 520;
-      canvas.height = 520;
-      const ctx = canvas.getContext("2d");
-      const light = isLightColor(item.colour);
-      const fg = light ? "#17181c" : "#f6f3ec";
-      const shade = light ? "rgba(23,24,28,0.12)" : "rgba(255,255,255,0.14)";
+    stories.forEach((story, idx) => {
+      story.addEventListener("click", () => setActiveScreen(idx));
+      story.addEventListener("focus", () => setActiveScreen(idx));
+    });
 
-      ctx.fillStyle = item.colour;
-      ctx.fillRect(0, 0, 520, 520);
+    if ("IntersectionObserver" in window && stories.length) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) setActiveScreen(Number(e.target.dataset.screen || 0));
+          });
+        },
+        { rootMargin: "-35% 0px -45% 0px", threshold: 0.1 }
+      );
+      stories.forEach((s) => obs.observe(s));
+    }
 
-      ctx.strokeStyle = shade;
-      ctx.fillStyle = shade;
-      ctx.lineWidth = 4;
+    // 2. Interactive Player Styles Selector (with visual schematic transition)
+    const STYLES = {
+      Canvas: { idx: "01 / 08", copy: "Edge-to-edge album artwork fills the screen while playback controls recede cleanly during listening." },
+      Hero: { idx: "02 / 08", copy: "Full-bleed cover art anchored above a tonal bottom deck with an oversized tactile play control." },
+      Gesture: { idx: "03 / 08", copy: "Swipeable artwork carousel engineered for effortless one-handed flicking across your queue." },
+      Dial: { idx: "04 / 08", copy: "Rotary tick-ring instrument that lets you scrub smoothly around a circular groove." },
+      Editorial: { idx: "05 / 08", copy: "Two-tone magazine typography paired with die-cut cover art and crisp pill transport controls." },
+      Morph: { idx: "06 / 08", copy: "Living Material 3 Expressive geometry that shifts organically between shapes as music plays." },
+      Sticker: { idx: "07 / 08", copy: "Die-cut cover sticker with tactile drag, peel, and squash-and-stretch spring physics." },
+      Bento: { idx: "08 / 08", copy: "Modular grid of flat tonal tiles with responsive press physics for transport, lyrics, and queue." }
+    };
 
-      if (item.motif === "rings") {
-        for (let r = 36; r <= 170; r += 26) {
-          ctx.beginPath();
-          ctx.arc(260, 260, r, 0, Math.PI * 2);
-          ctx.stroke();
+    const styleTabs = Array.from(document.querySelectorAll(".style-tab"));
+    const panelInner = document.getElementById("style-panel-inner");
+    const schematic = document.getElementById("mini-schematic");
+    const styleIdx = document.getElementById("style-idx");
+    const styleTitle = document.getElementById("style-title");
+    const styleCopy = document.getElementById("style-copy");
+
+    styleTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.style;
+        const data = STYLES[key];
+        if (!data) return;
+        styleTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) {
+          schematic.dataset.mode = key;
+          styleIdx.textContent = data.idx;
+          styleTitle.textContent = key;
+          styleCopy.textContent = data.copy;
+        } else {
+          panelInner.classList.add("switching");
+          setTimeout(() => {
+            schematic.dataset.mode = key;
+            styleIdx.textContent = data.idx;
+            styleTitle.textContent = key;
+            styleCopy.textContent = data.copy;
+            panelInner.classList.remove("switching");
+          }, 110);
         }
-      } else if (item.motif === "stripes") {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(52, 108, 416, 304);
-        ctx.clip();
-        for (let x = -280; x < 700; x += 28) {
-          ctx.beginPath();
-          ctx.moveTo(x, 108);
-          ctx.lineTo(x + 220, 412);
-          ctx.stroke();
-        }
-        ctx.restore();
-      } else if (item.motif === "horizon") {
-        ctx.beginPath();
-        ctx.arc(260, 255, 76, Math.PI, 0);
-        ctx.fill();
-        ctx.fillRect(52, 265, 416, 95);
-      } else if (item.motif === "dots") {
-        for (let row = 0; row < 5; row++) {
-          for (let col = 0; col < 7; col++) {
-            const rad = 4 + ((row + col) % 4) * 3.5;
-            ctx.beginPath();
-            ctx.arc(105 + col * 52, 165 + row * 48, rad, 0, Math.PI * 2);
-            ctx.fill();
+      });
+    });
+
+    // 3. Reveal-once Scroll Observer
+    const revealNodes = document.querySelectorAll(".scroll-reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObs = new IntersectionObserver(
+        (entries, o) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              o.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      revealNodes.forEach((el) => revealObs.observe(el));
+    } else {
+      revealNodes.forEach((el) => el.classList.add("visible"));
+    }
+
+    // 4. Desktop-only Record Wall Beta Preview
+    (function initDesktopRecordWall() {
+      const overlay = document.getElementById("pc-beta-overlay");
+      const openBtns = [document.getElementById("open-pc-preview"), document.getElementById("hero-pc-preview")].filter(Boolean);
+      const closeBtn = document.getElementById("close-pc-preview");
+      if (!overlay || !openBtns.length) return;
+
+      const ILLUSTRATED = [
+        { title: "Cautionary Bloom", artist: "Odessa Vale", year: 2017, colour: "#f2d312", grade: "VG+", price: 30, track: "Moth Season", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090400_76b6c330-8f70-4c36-835d-34f2bb31b76c.png&w=800&q=85" },
+        { title: "Salt Arcade", artist: "The Paper Moths", year: 2011, colour: "#d8ccb0", grade: "NM", price: 26, track: "Low Tide Hymn", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091108_3bedfa0b-da92-44d1-88ea-c2f3a8693981.png&w=800&q=85" },
+        { title: "Mesa Hours", artist: "Lumen Kato", year: 2019, colour: "#2c8c84", grade: "NM", price: 28, track: "Dry Lightning", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090438_64a26b3b-b0ef-47e6-90e6-d972bca28c84.png&w=800&q=85" },
+        { title: "Slow Orbit", artist: "Wren Halloway", year: 2021, colour: "#e7c2c3", grade: "M", price: 34, track: "Apogee", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090504_0e399c06-9148-4e0c-bbd5-5535103f5ca0.png&w=800&q=85" },
+        { title: "Third Summer", artist: "Kid Meridian", year: 2016, colour: "#ee4f4d", grade: "VG+", price: 24, track: "Blue Jacket", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090544_acb269ad-4031-4c64-8d4b-ab755b86cec1.png&w=800&q=85" },
+        { title: "Profile in Grey", artist: "Imani Rhodes", year: 2014, colour: "#18181a", grade: "NM", price: 32, track: "Upturned", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091343_6b4e429d-c76b-47ba-b24a-32e075a56f13.png&w=800&q=85" },
+        { title: "Kaleido", artist: "Sable Arcade", year: 2009, colour: "#d65f2a", grade: "VG", price: 19, track: "Diamond Eyes", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090724_281119a3-bfb3-43e1-b1d9-115c6464875b.png&w=800&q=85" },
+        { title: "Night Swim", artist: "Nova Tern", year: 2022, colour: "#222a6c", grade: "M", price: 36, track: "Portal", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090751_d9ffd9d8-0b0c-4024-b6a5-b6eb642138a0.png&w=800&q=85" },
+        { title: "Soft Machines", artist: "Halcyon Dept", year: 2018, colour: "#d61f5b", grade: "NM", price: 27, track: "Bloomfilter", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090846_980d0c2a-fb8e-4042-b673-c450a322bbbd.png&w=800&q=85" },
+        { title: "Field Recordings", artist: "Marlo Finch", year: 2013, colour: "#b6995c", grade: "VG+", price: 22, track: "Bare Tree", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091235_e3b77c94-f495-40b5-b2bb-949a99ba064a.png&w=800&q=85" },
+        { title: "Red Room", artist: "Ottoline", year: 2020, colour: "#c5141d", grade: "NM", price: 29, track: "Eyes Closed", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091006_ee5809cd-2a07-4a43-b98a-09c8250bb061.png&w=800&q=85" },
+        { title: "Static Bloom", artist: "Glass Canyon", year: 2015, colour: "#0d0d0f", grade: "VG+", price: 25, track: "Carrier Wave", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091037_9f5d0ca4-8c4a-4348-85da-85a2153b2c61.png&w=800&q=85" }
+      ];
+
+      const PLAIN_RAW = [
+        ["Harbour Lights", "Tessa Quill", "#3d6b8e"], ["Paper Planets", "Moss & Ivory", "#8a9a5b"],
+        ["Good Static", "Rue Calder", "#e08a2e"], ["Lowlands", "The Fennel Club", "#5c4a3d"],
+        ["Undertow", "Mira Sol", "#1f4e5f"], ["Golden Hour Tapes", "Bo Lindqvist", "#d9a441"],
+        ["After the Parade", "June Okafor", "#b23a48"], ["Small Engines", "Pilot Year", "#6c757d"],
+        ["Velvet Static", "Anouk Vey", "#6a3d9a"], ["Northern Rooms", "Hollis Park", "#3a5a40"],
+        ["Saltwater Hymns", "Dune Choir", "#7fb7be"], ["Plain Language", "Ada Brandt", "#e9e2d0"],
+        ["Long Division", "Kestrel Hours", "#c1440e"], ["Second Light", "Yuki Marrow", "#f0a6ca"],
+        ["Night Buses", "Tom Ferrant", "#14213d"], ["Green Room", "Sunday Static", "#2a9d8f"],
+        ["Loose Change", "Petra Vale", "#9c6644"], ["Halfway Houses", "The Quiet Sea", "#577590"],
+        ["Tangerine Sky", "Lola Beck", "#f3722c"], ["Open Windows", "Arlo Senn", "#a7c957"],
+        ["Minor Planets", "Odd Numbers", "#4a4e69"], ["Paper Tigers", "Ines Roux", "#e63946"],
+        ["Slow Dissolve", "Hana Whit", "#cdb4db"], ["Bright Corners", "Field Day", "#ffb703"],
+        ["Cold Harbour", "Elias Rook", "#264653"], ["Sugar Glass", "Mono Lake", "#ff8fab"],
+        ["The Long Way", "Cass Arden", "#606c38"], ["Quiet Riot Act", "Vera Lune", "#22223b"],
+        ["Tin Roof", "Delta Fold", "#bc6c25"], ["Swimmers", "Oslo Fern", "#48cae4"],
+        ["Homecoming", "Nell Travers", "#7f5539"], ["Parallels", "Atlas Minor", "#e5e5e5"]
+      ];
+
+      const GRADES = ["VG+", "NM", "VG", "M"];
+      const PLAIN = PLAIN_RAW.map((p, i) => ({
+        title: p[0], artist: p[1], colour: p[2], year: 1998 + i,
+        grade: GRADES[i % 4], price: 14 + ((i * 5) % 23), track: "Side A · Track 01", motif: i % 5
+      }));
+
+      const SHELF = [];
+      let pCursor = 0;
+      ILLUSTRATED.forEach((ill, idx) => {
+        SHELF.push(ill);
+        const count = ((idx + 1) % 3 === 0) ? 2 : 3;
+        for (let k = 0; k < count && pCursor < PLAIN.length; k++) SHELF.push(PLAIN[pCursor++]);
+      });
+
+      function isLightColor(hex) {
+        const c = hex.replace("#", "");
+        return (0.299 * parseInt(c.substr(0, 2), 16) + 0.587 * parseInt(c.substr(2, 2), 16) + 0.114 * parseInt(c.substr(4, 2), 16)) > 150;
+      }
+
+      function drawPlainCover(alb, size) {
+        const cv = document.createElement("canvas");
+        cv.width = size; cv.height = size;
+        const ctx = cv.getContext("2d");
+        ctx.fillStyle = alb.colour;
+        ctx.fillRect(0, 0, size, size);
+        const light = isLightColor(alb.colour);
+        const fg = light ? "#17181c" : "#f6f3ec";
+        const motifCol = light ? "rgba(23,24,28,0.12)" : "rgba(255,255,255,0.14)";
+        ctx.fillStyle = motifCol;
+        ctx.strokeStyle = motifCol;
+        ctx.lineWidth = Math.max(2, size * 0.015);
+
+        if (alb.motif === 0) {
+          for (let r = 1; r <= 4; r++) { ctx.beginPath(); ctx.arc(size * 0.5, size * 0.52, size * 0.08 * r, 0, Math.PI * 2); ctx.stroke(); }
+        } else if (alb.motif === 1) {
+          for (let x = -size; x < size * 2; x += size * 0.12) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + size * 0.6, size); ctx.stroke(); }
+        } else if (alb.motif === 2) {
+          ctx.beginPath(); ctx.arc(size * 0.5, size * 0.54, size * 0.16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillRect(0, size * 0.58, size, size * 0.14);
+        } else if (alb.motif === 3) {
+          for (let gx = 0; gx < 5; gx++) for (let gy = 0; gy < 5; gy++) {
+            ctx.beginPath(); ctx.arc(size * (0.22 + gx * 0.14), size * (0.26 + gy * 0.12), size * (0.012 + ((gx + gy) % 3) * 0.008), 0, Math.PI * 2); ctx.fill();
           }
-        }
-      } else {
-        const bars = [40, 78, 114, 62, 136, 90, 148, 82, 116, 56, 92, 44];
-        bars.forEach((h, i) => {
-          ctx.beginPath();
-          ctx.roundRect(94 + i * 28, 260 - h / 2, 14, h, 7);
-          ctx.fill();
-        });
-      }
-
-      ctx.fillStyle = fg;
-      ctx.font = "800 18px Manrope, sans-serif";
-      ctx.fillText(item.artist.toUpperCase(), 34, 52);
-
-      ctx.font = "500 16px 'JetBrains Mono', monospace";
-      ctx.textAlign = "right";
-      ctx.fillText(String(item.year), 486, 52);
-
-      ctx.textAlign = "left";
-      ctx.font = "800 32px Manrope, sans-serif";
-      ctx.fillText(item.title, 34, 476);
-
-      return canvas.toDataURL("image/png");
-    }
-
-    const PLAIN_ALBUMS = PLAIN_DATA.map((entry, idx) => {
-      const obj = {
-        title: entry[0],
-        artist: entry[1],
-        colour: entry[2],
-        year: 1998 + idx,
-        grade: GRADES[idx % GRADES.length],
-        price: "€" + (14 + ((idx * 5) % 23)),
-        track: entry[0],
-        motif: MOTIFS[idx % MOTIFS.length],
-        isIllustrated: false
-      };
-      obj.cover = makePlainSleeveDataUrl(obj);
-      return obj;
-    });
-
-    const SHELF_RECORDS = [];
-    let plainPtr = 0;
-    ILLUSTRATED_ALBUMS.forEach((item, i) => {
-      SHELF_RECORDS.push({ ...item, isIllustrated: true, illustratedIndex: i });
-      const followCount = ((i + 1) % 3 === 0) ? 2 : 3;
-      for (let k = 0; k < followCount && plainPtr < PLAIN_ALBUMS.length; k++) {
-        SHELF_RECORDS.push(PLAIN_ALBUMS[plainPtr++]);
-      }
-    });
-    while (plainPtr < PLAIN_ALBUMS.length) {
-      SHELF_RECORDS.push(PLAIN_ALBUMS[plainPtr++]);
-    }
-
-    SHELF_RECORDS.forEach((rec, idx) => {
-      rec.shelfIndex = idx;
-      rec.height = 101 + ((idx * 7 + 3) % 11);
-      rec.tilt = (((idx * 19) % 17) - 8) * 0.1;
-    });
-
-    const viewportEl = document.getElementById("viewport");
-    const canvasEl = document.getElementById("canvas");
-    const wallEl = document.getElementById("wall");
-    const shelfLedgeEl = document.getElementById("shelf-ledge");
-
-        function layoutScene() {
-      const vw = viewportEl.clientWidth || window.innerWidth;
-      const vh = viewportEl.clientHeight || (window.innerHeight - 56);
-      const isMobile = vw <= 768;
-      // On mobile portrait, fit the interactive wall width cleanly into the phone viewport
-      const scale = isMobile
-        ? Math.max(vw / 1060, vh / 893)
-        : Math.max(vw / 1600, vh / 893);
-      const offsetX = isMobile ? -72 * scale : 0;
-      canvasEl.style.transform = `translate(calc(-50% + ${offsetX}px), -50%) scale(${scale})`;
-
-      const wallLeftScreen = (vw / 2) + offsetX + (240 - 800) * scale;
-      const wallRightScreen = (vw / 2) + offsetX + (1265 - 800) * scale;
-      const visibleWallPx = Math.max(300, (Math.min(vw, wallRightScreen) - Math.max(0, wallLeftScreen)) / scale);
-      wallEl.classList.toggle("compact", isMobile || visibleWallPx < 700);
-    }
-    window.addEventListener("resize", layoutScene);
-    layoutScene();
-
-    function refreshClock() {
-      const now = new Date();
-      document.getElementById("hud-time").textContent =
-        String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-      const wd = now.toLocaleDateString("en-GB", { weekday: "long" });
-      const mo = now.toLocaleDateString("en-GB", { month: "long" });
-      document.getElementById("hud-date").textContent = `${wd} ${now.getDate()} ${mo}`;
-    }
-    refreshClock();
-    setInterval(refreshClock, 15000);
-
-    const coverTrackEl = document.getElementById("cover-track");
-    const focusCaptionEl = document.getElementById("focus-caption");
-    let focusedIndex = 5;
-    let pulledRecord = null;
-    let isPlaying = false;
-
-    ILLUSTRATED_ALBUMS.forEach((album, idx) => {
-      const card = document.createElement("div");
-      card.className = "cover-item" + (idx === focusedIndex ? " focused" : "");
-      card.style.backgroundColor = album.colour;
-      const img = document.createElement("img");
-      img.src = album.cover;
-      img.alt = `${album.title} by ${album.artist}`;
-      img.draggable = false;
-      img.onerror = () => { img.style.display = "none"; };
-      card.appendChild(img);
-
-      card.addEventListener("click", () => {
-        if (pulledRecord) return;
-        if (focusedIndex === idx) {
-          const rec = SHELF_RECORDS.find(r => r.isIllustrated && r.illustratedIndex === idx);
-          if (rec) pullRecord(rec);
         } else {
-          setFocusCover(idx);
+          for (let b = 0; b < 9; b++) { const h = size * (0.12 + ((b * 7) % 5) * 0.06); ctx.fillRect(size * (0.18 + b * 0.075), size * 0.52 - h / 2, size * 0.04, h); }
         }
-      });
-      coverTrackEl.appendChild(card);
-    });
 
-    function setFocusCover(idx) {
-      focusedIndex = Math.max(0, Math.min(ILLUSTRATED_ALBUMS.length - 1, idx));
-      coverTrackEl.querySelectorAll(".cover-item").forEach((el, i) => {
-        el.classList.toggle("focused", i === focusedIndex);
-      });
-      const offsetX = (1025 / 2) - (focusedIndex * 129 + 22 + 60);
-      coverTrackEl.style.transform = `translateX(${offsetX}px)`;
-
-      const cur = ILLUSTRATED_ALBUMS[focusedIndex];
-      focusCaptionEl.innerHTML =
-        `<div class="cap-artist">${cur.artist}</div>` +
-        `<div class="cap-title">${cur.title} <span class="cap-year">${cur.year}</span></div>`;
-    }
-    setFocusCover(5);
-
-    const coverStageEl = document.getElementById("cover-row-stage");
-    let dragStartX = 0;
-    let dragging = false;
-    let wheelLock = false;
-
-    coverStageEl.addEventListener("pointerdown", (e) => {
-      if (pulledRecord) return;
-      dragging = true;
-      dragStartX = e.clientX;
-      coverTrackEl.classList.add("dragging");
-    });
-
-    window.addEventListener("pointerup", (e) => {
-      if (!dragging) return;
-      dragging = false;
-      coverTrackEl.classList.remove("dragging");
-      const dx = e.clientX - dragStartX;
-      if (Math.abs(dx) > 36) {
-        const steps = Math.round(-dx / 129) || (dx < 0 ? 1 : -1);
-        setFocusCover(focusedIndex + steps);
+        ctx.fillStyle = fg;
+        ctx.font = `800 ${Math.round(size * 0.052)}px Manrope, sans-serif`;
+        ctx.fillText(alb.artist.toUpperCase(), size * 0.08, size * 0.13);
+        ctx.font = `500 ${Math.round(size * 0.045)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = "right";
+        ctx.fillText(String(alb.year), size * 0.92, size * 0.13);
+        ctx.textAlign = "left";
+        ctx.font = `800 ${Math.round(size * 0.068)}px Manrope, sans-serif`;
+        ctx.fillText(alb.title, size * 0.08, size * 0.90);
+        return cv;
       }
-    });
 
-    coverStageEl.addEventListener("wheel", (e) => {
-      if (pulledRecord) return;
-      e.preventDefault();
-      if (wheelLock) return;
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (Math.abs(delta) > 8) {
-        wheelLock = true;
-        setFocusCover(focusedIndex + (delta > 0 ? 1 : -1));
-        setTimeout(() => { wheelLock = false; }, 260);
-      }
-    }, { passive: false });
+      const canvasEl = document.getElementById("rw-canvas");
+      const shelfEl = document.getElementById("rw-shelf");
+      const trackEl = document.getElementById("rw-cover-track");
+      const stripEl = document.getElementById("rw-cover-strip");
+      const captionEl = document.getElementById("rw-cover-caption");
+      const hintEl = document.getElementById("rw-hint");
+      const sleeveEl = document.getElementById("rw-sleeve");
+      const vinylEl = document.getElementById("rw-vinyl");
+      const vinylLabelEl = document.getElementById("rw-vinyl-label");
+      const tonearmEl = document.getElementById("rw-tonearm");
+      const titleBlockEl = document.getElementById("rw-title-block");
+      const playerCardEl = document.getElementById("rw-player-card");
 
-    const spineButtons = [];
-    SHELF_RECORDS.forEach((rec) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "spine";
-      btn.style.height = `${rec.height}px`;
-      btn.style.backgroundColor = rec.colour;
-      btn.style.color = isLightColor(rec.colour) ? "#17181c" : "#f6f3ec";
-      btn.style.transform = `rotate(${rec.tilt}deg)`;
-      btn.setAttribute("aria-label", `${rec.title} by ${rec.artist}`);
-      btn.innerHTML =
-        `<div class="spine-tooltip"><div class="tt-title">${rec.title}</div><div class="tt-artist">${rec.artist}</div></div>` +
-        `<div class="spine-text"><span class="spine-title">${rec.title}</span><span class="spine-artist">${rec.artist}</span></div>` +
-        `<span class="spine-glyph" aria-hidden="true"></span>`;
+      let focusIdx = 5;
+      let pulledShelfIdx = -1;
+      let isPlaying = false;
+      let visibleWallLeft = 0;
+      let visibleWallWidth = 1025;
 
-      btn.addEventListener("click", () => {
-        if (pulledRecord && pulledRecord.shelfIndex === rec.shelfIndex) {
-          putRecordBack();
-        } else {
-          pullRecord(rec);
-        }
-      });
-      shelfLedgeEl.appendChild(btn);
-      spineButtons.push(btn);
-    });
-
-    let audioCtx = null;
-    let masterGain = null;
-    let crackleSource = null;
-    let arpInterval = null;
-
-    function startGroove(shelfIdx) {
-      stopGrooveImmediate();
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-
-      const now = audioCtx.currentTime;
-      masterGain = audioCtx.createGain();
-      masterGain.gain.setValueAtTime(0.0001, now);
-      masterGain.gain.exponentialRampToValueAtTime(0.16, now + 1.2);
-      masterGain.connect(audioCtx.destination);
-
-      const len = audioCtx.sampleRate * 3;
-      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-      const ch = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) {
-        ch[i] = Math.random() > 0.9965 ? (Math.random() * 2 - 1) * 0.42 : (Math.random() * 2 - 1) * 0.01;
-      }
-      crackleSource = audioCtx.createBufferSource();
-      crackleSource.buffer = buf;
-      crackleSource.loop = true;
-
-      const bp = audioCtx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.frequency.value = 1800;
-      bp.Q.value = 0.9;
-
-      const cg = audioCtx.createGain();
-      cg.gain.value = 0.35;
-      crackleSource.connect(bp);
-      bp.connect(cg);
-      cg.connect(masterGain);
-      crackleSource.start();
-
-      const roots = [130.81, 146.83, 164.81, 174.61, 196.00, 220.00];
-      const scale = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2];
-      const root = roots[shelfIdx % roots.length];
-
-      [0, 2, 3].forEach((deg) => {
-        const osc = audioCtx.createOscillator();
-        const pg = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.value = root * scale[deg];
-        pg.gain.value = 0.07;
-        osc.connect(pg);
-        pg.connect(masterGain);
-        osc.start();
-      });
-
-      let step = 0;
-      const tempo = 330 + (shelfIdx % 5) * 45;
-      arpInterval = setInterval(() => {
-        if (!audioCtx || !masterGain || !isPlaying) return;
-        const t = audioCtx.currentTime;
-        const note = scale[(step * (1 + (shelfIdx % 3))) % scale.length];
-        const osc = audioCtx.createOscillator();
-        const env = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(root * 2 * note, t);
-        env.gain.setValueAtTime(0.0001, t);
-        env.gain.exponentialRampToValueAtTime(0.13, t + 0.03);
-        env.gain.exponentialRampToValueAtTime(0.0001, t + 0.62);
-        osc.connect(env);
-        env.connect(masterGain);
-        osc.start(t);
-        osc.stop(t + 0.68);
-        step++;
-      }, tempo);
-    }
-
-    function stopGroove() {
-      if (arpInterval) { clearInterval(arpInterval); arpInterval = null; }
-      if (audioCtx && masterGain) {
-        const now = audioCtx.currentTime;
-        try {
-          masterGain.gain.cancelScheduledValues(now);
-          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
-        } catch (e) {}
-        const g = masterGain;
-        const c = crackleSource;
-        setTimeout(() => {
-          try { if (c) c.stop(); } catch (e) {}
-          try { g.disconnect(); } catch (e) {}
-        }, 280);
-      }
-      masterGain = null;
-      crackleSource = null;
-    }
-
-    function stopGrooveImmediate() {
-      if (arpInterval) { clearInterval(arpInterval); arpInterval = null; }
-      if (crackleSource) { try { crackleSource.stop(); } catch (e) {} crackleSource = null; }
-      if (masterGain) { try { masterGain.disconnect(); } catch (e) {} masterGain = null; }
-    }
-
-    const btnWall = document.getElementById("btn-wall");
-    const btnShelf = document.getElementById("btn-shelf");
-    const shelfHintEl = document.getElementById("shelf-hint");
-    const activeSleeveEl = document.getElementById("active-sleeve");
-    const vinylDiscEl = document.getElementById("vinyl-disc");
-    const vinylLabelEl = document.getElementById("vinyl-label");
-    const tonearmEl = document.getElementById("tonearm");
-    const titleBlockEl = document.getElementById("title-block");
-    const playerCardEl = document.getElementById("player-card");
-
-    let timers = [];
-    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-
-    function pullRecord(rec) {
-      clearTimers();
-      setPlayback(false);
-
-      spineButtons.forEach((b, i) => b.classList.toggle("pulled", i === rec.shelfIndex));
-      pulledRecord = rec;
-      if (rec.isIllustrated) setFocusCover(rec.illustratedIndex);
-
-      btnWall.classList.remove("active");
-      btnWall.setAttribute("aria-selected", "false");
-      btnShelf.classList.add("active");
-      btnShelf.setAttribute("aria-selected", "true");
-      coverStageEl.classList.add("hidden-out");
-      shelfHintEl.classList.add("hidden");
-
-      vinylDiscEl.classList.remove("out", "playing");
-      tonearmEl.classList.remove("visible", "engaged");
-
-      activeSleeveEl.style.backgroundColor = rec.colour;
-      activeSleeveEl.innerHTML = "";
-      const sImg = document.createElement("img");
-      sImg.src = rec.cover;
-      sImg.alt = rec.title;
-      sImg.onerror = () => { sImg.style.display = "none"; };
-      activeSleeveEl.appendChild(sImg);
-
-      vinylLabelEl.style.backgroundColor = rec.colour;
-      document.getElementById("tb-artist").textContent = rec.artist;
-      document.getElementById("tb-title").textContent = rec.title;
-      document.getElementById("tb-meta").textContent = `${rec.grade} · LP · ${rec.price} · ${rec.year}`;
-
-      const thumb = document.getElementById("pc-thumb");
-      thumb.style.backgroundColor = rec.colour;
-      thumb.src = rec.cover;
-      thumb.onerror = () => { thumb.removeAttribute("src"); };
-      document.getElementById("pc-album").textContent = `${rec.title} · ${rec.artist}`;
-      document.getElementById("pc-track").textContent = rec.track;
-
-      const spineCenterX = (420 - 240) + rec.shelfIndex * 18.3 + 8.7;
-      const targetCenterX = (1025 / 2) - 30;
-      const dx = spineCenterX - targetCenterX;
-      const dy = (669 - 62) - (143 + 260);
-      const sx = 17.4 / 260;
-      const sy = rec.height / 260;
-
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      activeSleeveEl.classList.add("visible");
-      activeSleeveEl.animate([
-        { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, filter: "brightness(0.7)" },
-        { offset: 0.48, transform: `translate(${dx * 0.22}px, ${dy * 0.14}px) scale(0.28, 0.88)`, filter: "brightness(0.9)" },
-        { transform: "translate(0px, 0px) scale(1, 1)", filter: "brightness(1)" }
-      ], {
-        duration: reduced ? 1 : 820,
-        easing: "cubic-bezier(0.3, 0.7, 0.2, 1)",
-        fill: "forwards"
-      });
-
-      timers.push(setTimeout(() => {
-        vinylDiscEl.classList.add("out");
-        tonearmEl.classList.add("visible");
-        titleBlockEl.classList.add("visible");
-        playerCardEl.classList.add("visible");
-      }, reduced ? 1 : 640));
-    }
-
-    function putRecordBack() {
-      if (!pulledRecord) return;
-      clearTimers();
-      setPlayback(false);
-
-      const rec = pulledRecord;
-      vinylDiscEl.classList.remove("out", "playing");
-      tonearmEl.classList.remove("visible", "engaged");
-      titleBlockEl.classList.remove("visible");
-      playerCardEl.classList.remove("visible");
-
-      const spineCenterX = (420 - 240) + rec.shelfIndex * 18.3 + 8.7;
-      const targetCenterX = (1025 / 2) - 30;
-      const dx = spineCenterX - targetCenterX;
-      const dy = (669 - 62) - (143 + 260);
-      const sx = 17.4 / 260;
-      const sy = rec.height / 260;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      timers.push(setTimeout(() => {
-        const anim = activeSleeveEl.animate([
-          { transform: "translate(0px, 0px) scale(1, 1)", filter: "brightness(1)" },
-          { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, filter: "brightness(0.7)" }
-        ], {
-          duration: reduced ? 1 : 520,
-          easing: "cubic-bezier(0.3, 0.7, 0.2, 1)",
-          fill: "forwards"
+      ILLUSTRATED.forEach((alb, i) => {
+        const item = document.createElement("div");
+        item.className = "rw-cover-item";
+        item.innerHTML = `<img src="${alb.cover}" alt="${alb.title}" />`;
+        item.addEventListener("click", () => {
+          if (focusIdx === i) pullRecord(SHELF.indexOf(alb));
+          else setFocus(i);
         });
-        anim.onfinish = () => {
-          activeSleeveEl.classList.remove("visible");
-          spineButtons.forEach(b => b.classList.remove("pulled"));
-          pulledRecord = null;
-          btnShelf.classList.remove("active");
-          btnShelf.setAttribute("aria-selected", "false");
-          btnWall.classList.add("active");
-          btnWall.setAttribute("aria-selected", "true");
-          coverStageEl.classList.remove("hidden-out");
-          shelfHintEl.classList.remove("hidden");
-        };
-      }, reduced ? 1 : 220));
-    }
-
-    /* Immediate reset used when leaving WEB MUSIC tab */
-    function resetRecordWallImmediately() {
-      clearTimers();
-      setPlayback(false);
-      stopGrooveImmediate();
-      activeSleeveEl.getAnimations().forEach(a => a.cancel());
-      activeSleeveEl.classList.remove("visible");
-      vinylDiscEl.classList.remove("out", "playing");
-      tonearmEl.classList.remove("visible", "engaged");
-      titleBlockEl.classList.remove("visible");
-      playerCardEl.classList.remove("visible");
-      spineButtons.forEach(b => b.classList.remove("pulled"));
-      pulledRecord = null;
-      btnShelf.classList.remove("active");
-      btnShelf.setAttribute("aria-selected", "false");
-      btnWall.classList.add("active");
-      btnWall.setAttribute("aria-selected", "true");
-      coverStageEl.classList.remove("hidden-out");
-      shelfHintEl.classList.remove("hidden");
-    }
-
-    function setPlayback(play) {
-      if (play && !pulledRecord) return;
-      isPlaying = play;
-      vinylDiscEl.classList.toggle("playing", isPlaying);
-      tonearmEl.classList.toggle("engaged", isPlaying);
-      playerCardEl.classList.toggle("playing", isPlaying);
-      document.getElementById("icon-play").style.display = isPlaying ? "none" : "block";
-      document.getElementById("icon-pause").style.display = isPlaying ? "block" : "none";
-      if (isPlaying) startGroove(pulledRecord.shelfIndex);
-      else stopGroove();
-    }
-
-    btnWall.addEventListener("click", () => putRecordBack());
-    btnShelf.addEventListener("click", () => {
-      if (!pulledRecord) {
-        const rec = SHELF_RECORDS.find(r => r.isIllustrated && r.illustratedIndex === focusedIndex);
-        if (rec) pullRecord(rec);
-      }
-    });
-    activeSleeveEl.addEventListener("click", () => putRecordBack());
-    vinylDiscEl.addEventListener("click", () => setPlayback(!isPlaying));
-    document.getElementById("btn-play").addEventListener("click", () => setPlayback(!isPlaying));
-    document.getElementById("btn-prev").addEventListener("click", () => {
-      if (!pulledRecord) return;
-      pullRecord(SHELF_RECORDS[(pulledRecord.shelfIndex - 1 + SHELF_RECORDS.length) % SHELF_RECORDS.length]);
-    });
-    document.getElementById("btn-next").addEventListener("click", () => {
-      if (!pulledRecord) return;
-      pullRecord(SHELF_RECORDS[(pulledRecord.shelfIndex + 1) % SHELF_RECORDS.length]);
-    });
-    document.getElementById("bell-btn").addEventListener("click", () => {
-      pullRecord(SHELF_RECORDS[Math.floor(Math.random() * SHELF_RECORDS.length)]);
-    });
-
-    /* ===================================================================== */
-    /* TOP NAVIGATION & URL HASH ROUTING (#home | #download | #web-music)    */
-    /* ===================================================================== */
-    const VALID_ROUTES = ["home", "download", "web-music"];
-    let activeRoute = "home";
-
-    function switchTab(route, pushHash = true) {
-      const target = VALID_ROUTES.includes(route) ? route : "home";
-
-      if (activeRoute === "web-music" && target !== "web-music") {
-        resetRecordWallImmediately();
-      }
-
-      activeRoute = target;
-
-      VALID_ROUTES.forEach((r) => {
-        const btn = document.getElementById(`nav-${r}`);
-        const panel = document.getElementById(`tab-${r}`);
-        const isCurrent = r === target;
-        if (btn) {
-          btn.classList.toggle("active", isCurrent);
-          btn.setAttribute("aria-selected", isCurrent ? "true" : "false");
-        }
-        if (panel) {
-          panel.classList.toggle("active", isCurrent);
-        }
+        trackEl.appendChild(item);
       });
 
-      document.body.classList.toggle("mode-web-music", target === "web-music");
+      SHELF.forEach((alb, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rw-spine";
+        const h = 101 + ((idx * 7) % 11);
+        const lean = (((idx * 13) % 17) - 8) * 0.1;
+        btn.style.height = `${h}px`;
+        btn.style.backgroundColor = alb.colour;
+        btn.style.color = isLightColor(alb.colour) ? "#17181c" : "#f6f3ec";
+        btn.style.setProperty("--lean", `${lean}deg`);
+        btn.style.transform = `rotate(${lean}deg)`;
+        btn.setAttribute("aria-label", `${alb.title} by ${alb.artist}`);
+        btn.innerHTML = `
+          <span class="rw-tooltip"><strong>${alb.title}</strong><span>${alb.artist}</span></span>
+          <span class="rw-spine-text"><span class="rw-spine-title">${alb.title}</span><span class="rw-spine-artist">${alb.artist}</span></span>
+          <span class="rw-spine-glyph"></span>
+        `;
+        btn.addEventListener("click", () => pullRecord(idx));
+        shelfEl.appendChild(btn);
+      });
 
-      if (target === "web-music") {
-        requestAnimationFrame(layoutScene);
-      } else {
-        window.scrollTo({ top: 0, behavior: "instant" });
+      function setFocus(idx) {
+        focusIdx = (idx + ILLUSTRATED.length) % ILLUSTRATED.length;
+        trackEl.querySelectorAll(".rw-cover-item").forEach((el, i) => el.classList.toggle("focused", i === focusIdx));
+        const wallCenter = visibleWallLeft + visibleWallWidth / 2;
+        trackEl.style.transform = `translateX(${wallCenter - (focusIdx * 129 + 82)}px)`;
+        const alb = ILLUSTRATED[focusIdx];
+        captionEl.innerHTML = `<strong>${alb.artist}</strong><span>${alb.title}, ${alb.year}</span>`;
       }
 
-      if (pushHash && window.location.hash !== `#${target}`) {
-        history.pushState(null, "", `#${target}`);
-      }
-    }
+      let dragStartX = null;
+      stripEl.addEventListener("pointerdown", (e) => { dragStartX = e.clientX; });
+      window.addEventListener("pointerup", (e) => {
+        if (dragStartX === null) return;
+        const dx = e.clientX - dragStartX;
+        dragStartX = null;
+        if (Math.abs(dx) > 45) setFocus(focusIdx + (dx < 0 ? 1 : -1));
+      });
 
-    document.querySelectorAll("[data-route]").forEach((el) => {
-      el.addEventListener("click", (e) => {
+      let wheelLock = false;
+      stripEl.addEventListener("wheel", (e) => {
+        if (!overlay.classList.contains("open")) return;
         e.preventDefault();
-        switchTab(el.getAttribute("data-route"), true);
-      });
-    });
+        if (wheelLock) return;
+        wheelLock = true;
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(delta) > 8) setFocus(focusIdx + (delta > 0 ? 1 : -1));
+        setTimeout(() => { wheelLock = false; }, 260);
+      }, { passive: false });
 
-    window.addEventListener("hashchange", () => {
-      const hashRoute = window.location.hash.replace("#", "").toLowerCase();
-      switchTab(hashRoute || "home", false);
-    });
+      let audioCtx = null, masterGain = null, arpTimer = null;
 
-    window.addEventListener("keydown", (e) => {
-      if (activeRoute !== "web-music") return;
-      if (e.key === "Escape") putRecordBack();
-      else if (e.key === " " && pulledRecord) { e.preventDefault(); setPlayback(!isPlaying); }
-      else if (e.key === "ArrowLeft") {
-        if (pulledRecord) pullRecord(SHELF_RECORDS[(pulledRecord.shelfIndex - 1 + SHELF_RECORDS.length) % SHELF_RECORDS.length]);
-        else setFocusCover(focusedIndex - 1);
-      } else if (e.key === "ArrowRight") {
-        if (pulledRecord) pullRecord(SHELF_RECORDS[(pulledRecord.shelfIndex + 1) % SHELF_RECORDS.length]);
-        else setFocusCover(focusedIndex + 1);
-      }
-    });
+      function startGroove(seedIdx) {
+        stopGroove(true);
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
 
-    /* Initialize route from URL hash (defaults to #home) */
-    const initialRoute = window.location.hash.replace("#", "").toLowerCase();
-    if (!initialRoute) {
-      history.replaceState(null, "", "#home");
-    }
-    switchTab(initialRoute || "home", false);
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.gain.exponentialRampToValueAtTime(0.16, audioCtx.currentTime + 1.2);
+        masterGain.connect(audioCtx.destination);
 
-    /* ===================================================================== */
-    /* DEDICATED MOBILE TURNTABLE DECK LOGIC                                 */
-    /* ===================================================================== */
-    (function initMobileDeck() {
-      const deckEl = document.getElementById("mobile-deck");
-      const stripEl = document.getElementById("md-shelf-strip");
-      if (!deckEl || !stripEl) return;
+        const bufSize = audioCtx.sampleRate * 2;
+        const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = Math.random() < 0.0025 ? (Math.random() * 2 - 1) * 0.45 : (Math.random() * 2 - 1) * 0.008;
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = noiseBuf; noise.loop = true;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass"; filter.frequency.value = 1800;
+        noise.connect(filter); filter.connect(masterGain); noise.start();
 
-      let mIndex = 0;
-      let mPlaying = false;
-
-      function renderMobileAlbum(idx, autoPlay = false) {
-        mIndex = (idx + ILLUSTRATED_ALBUMS.length) % ILLUSTRATED_ALBUMS.length;
-        const alb = ILLUSTRATED_ALBUMS[mIndex];
-        document.getElementById("md-cover").src = alb.cover;
-        document.getElementById("md-sleeve").style.backgroundColor = alb.colour;
-        document.getElementById("md-vinyl-label").style.backgroundColor = alb.colour;
-        document.getElementById("md-artist").textContent = alb.artist;
-        document.getElementById("md-title").textContent = alb.title;
-        document.getElementById("md-track").textContent = `${alb.track} · ${alb.grade} · ${alb.year}`;
-
-        stripEl.querySelectorAll(".md-card").forEach((c, i) => {
-          c.classList.toggle("active", i === mIndex);
+        const scale = [0, 2, 4, 7, 9, 12];
+        const rootMidi = 48 + (seedIdx % 12);
+        const midiToFreq = (m) => 440 * Math.pow(2, (m - 69) / 12);
+        [0, 4, 7].forEach((semi) => {
+          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+          osc.type = "triangle"; osc.frequency.value = midiToFreq(rootMidi + semi); g.gain.value = 0.08;
+          osc.connect(g); g.connect(masterGain); osc.start();
         });
 
-        if (autoPlay) setMobilePlay(true);
-        else if (mPlaying) startGroove(mIndex);
+        let step = 0;
+        arpTimer = setInterval(() => {
+          if (!audioCtx || !masterGain) return;
+          const note = rootMidi + 12 + scale[(step * (1 + (seedIdx % 2))) % scale.length];
+          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+          osc.type = "sine"; osc.frequency.value = midiToFreq(note);
+          const now = audioCtx.currentTime;
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(0.14, now + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+          osc.connect(g); g.connect(masterGain); osc.start(now); osc.stop(now + 0.48);
+          step++;
+        }, 340 + (seedIdx % 5) * 45);
       }
 
-      function setMobilePlay(play) {
-        mPlaying = play;
+      function stopGroove(immediate = false) {
+        if (arpTimer) { clearInterval(arpTimer); arpTimer = null; }
+        if (masterGain && audioCtx) {
+          const g = masterGain; masterGain = null;
+          if (!immediate) {
+            g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), audioCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
+          }
+          setTimeout(() => { try { g.disconnect(); } catch {} }, immediate ? 0 : 280);
+        }
+      }
+
+      function setPlaying(play) {
+        if (pulledShelfIdx < 0) return;
         isPlaying = play;
-        deckEl.classList.toggle("playing", mPlaying);
-        document.getElementById("md-icon-play").style.display = mPlaying ? "none" : "block";
-        document.getElementById("md-icon-pause").style.display = mPlaying ? "block" : "none";
-        if (mPlaying) startGroove(mIndex);
-        else stopGroove();
+        vinylEl.classList.toggle("playing", isPlaying);
+        tonearmEl.classList.toggle("playing", isPlaying);
+        playerCardEl.classList.toggle("playing", isPlaying);
+        document.getElementById("rw-ico-play").style.display = isPlaying ? "none" : "block";
+        document.getElementById("rw-ico-pause").style.display = isPlaying ? "block" : "none";
+        if (isPlaying) startGroove(pulledShelfIdx); else stopGroove();
       }
 
-      ILLUSTRATED_ALBUMS.forEach((alb, i) => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "md-card" + (i === 0 ? " active" : "");
-        card.style.backgroundColor = alb.colour;
-        card.setAttribute("aria-label", `${alb.title} by ${alb.artist}`);
-        card.innerHTML = `<img src="${alb.cover}" alt="${alb.title}" />`;
-        card.addEventListener("click", () => renderMobileAlbum(i, true));
-        stripEl.appendChild(card);
+      function pullRecord(shelfIdx) {
+        if (shelfIdx < 0 || shelfIdx >= SHELF.length) return;
+        setPlaying(false);
+        pulledShelfIdx = shelfIdx;
+        const alb = SHELF[shelfIdx];
+
+        shelfEl.querySelectorAll(".rw-spine").forEach((s, i) => s.classList.toggle("pulled", i === shelfIdx));
+        document.getElementById("rw-btn-wall").classList.remove("active");
+        document.getElementById("rw-btn-shelf").classList.add("active");
+        stripEl.classList.add("hidden");
+        hintEl.classList.add("hidden");
+
+        const wallCenter = visibleWallLeft + visibleWallWidth / 2;
+        const targetSleeveLeft = wallCenter - 160;
+        sleeveEl.style.left = `${targetSleeveLeft}px`;
+        vinylEl.style.left = `${targetSleeveLeft + 12}px`;
+        tonearmEl.style.left = `${targetSleeveLeft + 340}px`;
+
+        sleeveEl.innerHTML = "";
+        const thumbEl = document.getElementById("rw-pc-thumb");
+        thumbEl.innerHTML = "";
+        if (alb.cover) {
+          sleeveEl.innerHTML = `<img src="${alb.cover}" alt="${alb.title}" />`;
+          thumbEl.innerHTML = `<img src="${alb.cover}" alt="${alb.title}" />`;
+        } else {
+          sleeveEl.appendChild(drawPlainCover(alb, 260));
+          thumbEl.appendChild(drawPlainCover(alb, 40));
+        }
+
+        vinylLabelEl.style.backgroundColor = alb.colour;
+        document.getElementById("rw-tb-artist").textContent = alb.artist;
+        document.getElementById("rw-tb-album").textContent = alb.title;
+        document.getElementById("rw-tb-meta").textContent = `${alb.grade} · LP · €${alb.price} · ${alb.year}`;
+        document.getElementById("rw-pc-line1").textContent = `${alb.title} · ${alb.artist}`;
+        document.getElementById("rw-pc-line2").textContent = alb.track;
+
+        const spineLeftInWall = 180 + shelfIdx * 18.3;
+        const dx = spineLeftInWall - targetSleeveLeft;
+        sleeveEl.style.transition = "none";
+        sleeveEl.style.filter = "brightness(0.7)";
+        sleeveEl.style.transform = `translate(${dx}px, 340px) scale(${17.4 / 260}, ${106 / 260})`;
+        sleeveEl.classList.add("out");
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            sleeveEl.style.transition = "transform 0.82s cubic-bezier(.3, .7, .2, 1), opacity 0.35s ease, filter 0.6s ease";
+            sleeveEl.style.filter = "brightness(1)";
+            sleeveEl.style.transform = "translate(0, 0) scale(1, 1)";
+          });
+        });
+
+        setTimeout(() => {
+          if (pulledShelfIdx !== shelfIdx) return;
+          vinylEl.classList.add("out");
+          tonearmEl.classList.add("visible");
+          titleBlockEl.classList.add("visible");
+          playerCardEl.classList.add("visible");
+        }, 420);
+      }
+
+      function putRecordBack() {
+        if (pulledShelfIdx < 0) return;
+        setPlaying(false);
+        vinylEl.classList.remove("out");
+        tonearmEl.classList.remove("visible");
+        titleBlockEl.classList.remove("visible");
+        playerCardEl.classList.remove("visible");
+
+        setTimeout(() => {
+          sleeveEl.classList.remove("out");
+          shelfEl.querySelectorAll(".rw-spine").forEach((s) => s.classList.remove("pulled"));
+          pulledShelfIdx = -1;
+          document.getElementById("rw-btn-shelf").classList.remove("active");
+          document.getElementById("rw-btn-wall").classList.add("active");
+          stripEl.classList.remove("hidden");
+          hintEl.classList.remove("hidden");
+        }, 240);
+      }
+
+      function layoutCanvas() {
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const scale = Math.max(vw / 1600, vh / 893);
+        const offsetX = (vw - 1600 * scale) / 2, offsetY = (vh - 893 * scale) / 2;
+        canvasEl.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+
+        const visLeftCanvas = Math.max(240, -offsetX / scale);
+        const visRightCanvas = Math.min(1265, (vw - offsetX) / scale);
+        visibleWallLeft = Math.max(0, visLeftCanvas - 240);
+        visibleWallWidth = Math.max(320, visRightCanvas - visLeftCanvas);
+
+        const headerEl = document.getElementById("rw-header");
+        headerEl.style.left = `${visibleWallLeft + 28}px`;
+        headerEl.style.width = `${Math.max(260, visibleWallWidth - 56)}px`;
+        titleBlockEl.style.left = `${visibleWallLeft + 28}px`;
+        playerCardEl.style.left = `${visibleWallLeft + visibleWallWidth - 264}px`;
+
+        const compact = visibleWallWidth < 700;
+        document.getElementById("rw-weather").style.display = compact ? "none" : "flex";
+        document.getElementById("rw-bell").style.display = compact ? "none" : "flex";
+        document.getElementById("rw-tb-album").style.fontSize = compact ? "27px" : "44px";
+        titleBlockEl.style.maxWidth = compact ? "58%" : "none";
+        document.getElementById("rw-pc-thumb").style.display = compact ? "none" : "block";
+        document.getElementById("rw-pc-info").style.display = compact ? "none" : "block";
+        document.getElementById("rw-eq").style.display = compact ? "none" : "flex";
+        playerCardEl.style.width = compact ? "auto" : "236px";
+        setFocus(focusIdx);
+      }
+
+      function updateClock() {
+        const now = new Date();
+        document.getElementById("rw-time").textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        document.getElementById("rw-date").textContent = `${now.toLocaleDateString("en-GB", { weekday: "long" })} ${now.getDate()} ${now.toLocaleDateString("en-GB", { month: "long" })}`;
+      }
+
+      document.getElementById("rw-btn-wall").addEventListener("click", putRecordBack);
+      document.getElementById("rw-btn-shelf").addEventListener("click", () => { if (pulledShelfIdx < 0) pullRecord(SHELF.indexOf(ILLUSTRATED[focusIdx])); });
+      sleeveEl.addEventListener("click", putRecordBack);
+      vinylEl.addEventListener("click", () => setPlaying(!isPlaying));
+      document.getElementById("rw-play").addEventListener("click", () => setPlaying(!isPlaying));
+      document.getElementById("rw-prev").addEventListener("click", () => { if (pulledShelfIdx >= 0) pullRecord((pulledShelfIdx - 1 + SHELF.length) % SHELF.length); });
+      document.getElementById("rw-next").addEventListener("click", () => { if (pulledShelfIdx >= 0) pullRecord((pulledShelfIdx + 1) % SHELF.length); });
+
+      window.addEventListener("keydown", (e) => {
+        if (!overlay.classList.contains("open")) return;
+        if (e.key === "Escape") { if (pulledShelfIdx >= 0) putRecordBack(); else closeOverlay(); }
+        else if (e.key === " " && pulledShelfIdx >= 0) { e.preventDefault(); setPlaying(!isPlaying); }
+        else if (e.key === "ArrowLeft") { if (pulledShelfIdx >= 0) pullRecord((pulledShelfIdx - 1 + SHELF.length) % SHELF.length); else setFocus(focusIdx - 1); }
+        else if (e.key === "ArrowRight") { if (pulledShelfIdx >= 0) pullRecord((pulledShelfIdx + 1) % SHELF.length); else setFocus(focusIdx + 1); }
       });
 
-      document.getElementById("md-play").addEventListener("click", () => setMobilePlay(!mPlaying));
-      document.getElementById("md-sleeve").addEventListener("click", () => setMobilePlay(!mPlaying));
-      document.getElementById("md-prev").addEventListener("click", () => renderMobileAlbum(mIndex - 1, true));
-      document.getElementById("md-next").addEventListener("click", () => renderMobileAlbum(mIndex + 1, true));
-      document.getElementById("md-shuffle").addEventListener("click", () => {
-        renderMobileAlbum(Math.floor(Math.random() * ILLUSTRATED_ALBUMS.length), true);
-      });
+      function openOverlay() {
+        overlay.classList.add("open");
+        document.body.classList.add("pc-preview-open");
+        layoutCanvas();
+        updateClock();
+      }
 
-      renderMobileAlbum(0, false);
+      function closeOverlay() {
+        setPlaying(false);
+        overlay.classList.remove("open");
+        document.body.classList.remove("pc-preview-open");
+      }
+
+      openBtns.forEach((btn) => btn.addEventListener("click", openOverlay));
+      closeBtn.addEventListener("click", closeOverlay);
+      window.addEventListener("resize", () => { if (overlay.classList.contains("open")) layoutCanvas(); });
+      setInterval(updateClock, 15000);
     })();
   </script>
 </body>
