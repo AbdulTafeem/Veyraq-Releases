@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Veyraq Music — Ad-Free Streaming &amp; Hi-Fi Analog Room (v5.8.1)</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
   <meta name="description" content="Veyraq Music is an ad-free music and video streaming app for Android with live word-by-word lyrics, Liquid Glass optics, and no account needed." />
   <meta property="og:title" content="Veyraq Music — v5.8.1" />
   <meta property="og:description" content="Ad-free music and video streaming for Android, with live word-by-word lyrics. No account needed." />
@@ -1335,6 +1337,21 @@
         word-break: break-word;
       }
     }
+
+    .nav-logo-img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .avatar.veyraq-logo-badge {
+      padding: 4px;
+      background: #17181c;
+      object-fit: contain;
+      border: 1px solid rgba(23, 24, 28, 0.14);
+    }
   </style>
 </head>
 <body>
@@ -1342,7 +1359,7 @@
   <!-- Top Navigation Bar: HOME | DOWNLOAD | WEB MUSIC -->
   <nav class="top-nav" aria-label="Primary navigation">
     <a href="#home" class="nav-brand" data-route="home">
-      <span class="nav-dot" aria-hidden="true"></span>
+      <img class="nav-logo-img" src="assets/icon.png" alt="Veyraq logo" />
       <span class="nav-brand-title">Veyraq Music</span>
       <span class="nav-brand-ver">v5.8.1</span>
     </a>
@@ -1566,22 +1583,12 @@
   <section id="tab-web-music" class="tab-panel" role="tabpanel" aria-labelledby="nav-web-music">
     <div id="viewport">
       <div id="canvas">
-        <img
-          id="room-bg"
-          src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090202_4d0fafbd-23da-4c57-9c79-70ab572912b6.png&w=2400&q=88"
-          alt="Bright minimalist living room with projected smart-home music wall"
-          onerror="this.style.display='none'"
-        />
+        <img id="room-bg" src="assets/room-bg.webp" alt="Veyraq minimalist living room with projected smart-home music wall" />
 
         <div id="wall" aria-label="Veyraq Interactive Record Wall">
           <header class="wall-header">
             <div class="brand-group">
-              <img
-                class="avatar"
-                src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091142_4df1dac5-3f19-4814-8d95-b9e4deee83cf.png&w=160&q=88"
-                alt="Veyraq avatar"
-                onerror="this.style.visibility='hidden'"
-              />
+              <img class="avatar veyraq-logo-badge" src="assets/veyraq-logo.svg" alt="Veyraq logo" onerror="this.src='assets/icon.png'" />
               <div>
                 <div class="brand-name">Veyraq</div>
                 <div class="brand-sub">Hi-Fi Analog Room</div>
@@ -1691,18 +1698,18 @@
     /* RECORD WALL DATA & MECHANICS                                          */
     /* ===================================================================== */
     const ILLUSTRATED_ALBUMS = [
-      { title: "Cautionary Bloom", artist: "Odessa Vale", year: 2017, colour: "#f2d312", grade: "VG+", price: "€30", track: "Moth Season", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090400_76b6c330-8f70-4c36-835d-34f2bb31b76c.png&w=800&q=85" },
-      { title: "Salt Arcade", artist: "The Paper Moths", year: 2011, colour: "#d8ccb0", grade: "NM", price: "€26", track: "Low Tide Hymn", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091108_3bedfa0b-da92-44d1-88ea-c2f3a8693981.png&w=800&q=85" },
-      { title: "Mesa Hours", artist: "Lumen Kato", year: 2019, colour: "#2c8c84", grade: "NM", price: "€28", track: "Dry Lightning", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090438_64a26b3b-b0ef-47e6-90e6-d972bca28c84.png&w=800&q=85" },
-      { title: "Slow Orbit", artist: "Wren Halloway", year: 2021, colour: "#e7c2c3", grade: "M", price: "€34", track: "Apogee", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090504_0e399c06-9148-4e0c-bbd5-5535103f5ca0.png&w=800&q=85" },
-      { title: "Third Summer", artist: "Kid Meridian", year: 2016, colour: "#ee4f4d", grade: "VG+", price: "€24", track: "Blue Jacket", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090544_acb269ad-4031-4c64-8d4b-ab755b86cec1.png&w=800&q=85" },
-      { title: "Profile in Grey", artist: "Imani Rhodes", year: 2014, colour: "#18181a", grade: "NM", price: "€32", track: "Upturned", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091343_6b4e429d-c76b-47ba-b24a-32e075a56f13.png&w=800&q=85" },
-      { title: "Kaleido", artist: "Sable Arcade", year: 2009, colour: "#d65f2a", grade: "VG", price: "€19", track: "Diamond Eyes", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090724_281119a3-bfb3-43e1-b1d9-115c6464875b.png&w=800&q=85" },
-      { title: "Night Swim", artist: "Nova Tern", year: 2022, colour: "#222a6c", grade: "M", price: "€36", track: "Portal", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090751_d9ffd9d8-0b0c-4024-b6a5-b6eb642138a0.png&w=800&q=85" },
-      { title: "Soft Machines", artist: "Halcyon Dept", year: 2018, colour: "#d61f5b", grade: "NM", price: "€27", track: "Bloomfilter", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090846_980d0c2a-fb8e-4042-b673-c450a322bbbd.png&w=800&q=85" },
-      { title: "Field Recordings", artist: "Marlo Finch", year: 2013, colour: "#b6995c", grade: "VG+", price: "€22", track: "Bare Tree", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091235_e3b77c94-f495-40b5-b2bb-949a99ba064a.png&w=800&q=85" },
-      { title: "Red Room", artist: "Ottoline", year: 2020, colour: "#c5141d", grade: "NM", price: "€29", track: "Eyes Closed", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091006_ee5809cd-2a07-4a43-b98a-09c8250bb061.png&w=800&q=85" },
-      { title: "Static Bloom", artist: "Glass Canyon", year: 2015, colour: "#0d0d0f", grade: "VG+", price: "€25", track: "Carrier Wave", cover: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091037_9f5d0ca4-8c4a-4348-85da-85a2153b2c61.png&w=800&q=85" }
+      { title: "Cautionary Bloom", artist: "Odessa Vale", year: 2017, colour: "#f2d312", grade: "VG+", price: "€30", track: "Moth Season", cover: "assets/cover-0.webp" },
+      { title: "Salt Arcade", artist: "The Paper Moths", year: 2011, colour: "#d8ccb0", grade: "NM", price: "€26", track: "Low Tide Hymn", cover: "assets/cover-0.webp" },
+      { title: "Mesa Hours", artist: "Lumen Kato", year: 2019, colour: "#2c8c84", grade: "NM", price: "€28", track: "Dry Lightning", cover: "assets/cover-0.webp" },
+      { title: "Slow Orbit", artist: "Wren Halloway", year: 2021, colour: "#e7c2c3", grade: "M", price: "€34", track: "Apogee", cover: "assets/cover-0.webp" },
+      { title: "Third Summer", artist: "Kid Meridian", year: 2016, colour: "#ee4f4d", grade: "VG+", price: "€24", track: "Blue Jacket", cover: "assets/cover-0.webp" },
+      { title: "Profile in Grey", artist: "Imani Rhodes", year: 2014, colour: "#18181a", grade: "NM", price: "€32", track: "Upturned", cover: "assets/cover-0.webp" },
+      { title: "Kaleido", artist: "Sable Arcade", year: 2009, colour: "#d65f2a", grade: "VG", price: "€19", track: "Diamond Eyes", cover: "assets/cover-0.webp" },
+      { title: "Night Swim", artist: "Nova Tern", year: 2022, colour: "#222a6c", grade: "M", price: "€36", track: "Portal", cover: "assets/cover-0.webp" },
+      { title: "Soft Machines", artist: "Halcyon Dept", year: 2018, colour: "#d61f5b", grade: "NM", price: "€27", track: "Bloomfilter", cover: "assets/cover-0.webp" },
+      { title: "Field Recordings", artist: "Marlo Finch", year: 2013, colour: "#b6995c", grade: "VG+", price: "€22", track: "Bare Tree", cover: "assets/cover-0.webp" },
+      { title: "Red Room", artist: "Ottoline", year: 2020, colour: "#c5141d", grade: "NM", price: "€29", track: "Eyes Closed", cover: "assets/cover-0.webp" },
+      { title: "Static Bloom", artist: "Glass Canyon", year: 2015, colour: "#0d0d0f", grade: "VG+", price: "€25", track: "Carrier Wave", cover: "assets/cover-0.webp" }
     ];
 
     const PLAIN_DATA = [
