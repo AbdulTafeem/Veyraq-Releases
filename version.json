@@ -1,7 +1,11 @@
 {
-  "versionCode": 43,
-  "versionName": "5.8.2",
-  "apkUrl": "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.2/app-arm64-v8a-release.apk",
-  "changelog": "- Tuned 120Hz scrolling, recomposition flow, and Liquid Glass rendering smoothness\n- Refined iOS 26-inspired Liquid Glass navigation bar and floating mini player optics with AGSL shader on API 33+ and Material 3 fallback on API 30-32\n- Tapping the Search button now opens search reliably without unexpected closes\n- Dark and pure-black AMOLED themes have sharper text and icon contrast across every color palette\n- Hello Kitty Mode theme and accent changes now sync immediately across the full player, mini player, and sheets",
-  "forceUpdate": false
+    "versionCode":  44,
+    "versionName":  "5.8.3",
+    "apkUrl":  "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.3/app-arm64-v8a-release.apk",
+    "universalUrl":  "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.3/app-universal-release.apk",
+    "armeabiUrl":  "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.3/app-armeabi-v7a-release.apk",
+    "sha256":  "7355bdef24c83c9d0f220ca3d502ef937374158e21d32b82d8875c47a4899709",
+    "forceUpdate":  false,
+    "changelog":  "- Renamed app to Veyraq Music and updated repository links to Veyraq-Music\n- Upgraded Ribbon Cat Mode 2.0 with 3D satin bow tails, floating cozy charms, aura hearts, interactive tap sparkles, and zero-allocation 60fps geometry caching\n- Fixed solid high-contrast surfaces for the mini player and floating navigation bar when Liquid Glass is off\n- Added custom high-craft vector icons for navigation and playback controls",
+    "releaseDate":  "2026-12-14"
 }
