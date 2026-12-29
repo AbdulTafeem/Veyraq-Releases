@@ -1,7 +1,7 @@
 {
-  "versionCode": 44,
-  "versionName": "5.8.3",
-  "apkUrl": "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.8.3/app-arm64-v8a-release.apk",
-  "changelog": "- Seasonal 120Hz Christmas snowfall with 6-point crystalline flakes and a frosted Mini Player snow cap (auto-closes Jan 1)\n- Fixed return-to-music toggle visibility in Video/YT mode across all screen widths\n- Refined Full Player mascot placement and Liquid Glass spring smoothness",
+  "versionCode": 45,
+  "versionName": "5.9",
+  "apkUrl": "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.9/app-arm64-v8a-release.apk",
+  "changelog": "- Fixed Liked Songs crash and lag with instant cached loading and background playlist assembly\n- Optimized Liquid Glass GPU rendering by removing cyclic layer captures and redundant backdrop blurs\n- Added App language directly to Settings search for one-tap switching\n- Completed full string parity across Hindi, Telugu, Tamil, and Arabic (3,340 strings per locale)",
   "forceUpdate": false
 }
