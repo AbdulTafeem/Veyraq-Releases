@@ -1,7 +1,7 @@
 {
-  "versionCode": 45,
-  "versionName": "5.9",
-  "apkUrl": "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.9/app-arm64-v8a-release.apk",
-  "changelog": "- Fixed Quick Picks play/pause button and playlist mini-bar pause icon\n- Fixed Blossom player Cast & Romanized lyrics controls and removed hardcoded branding\n- Preserved SharedPreferences listeners in release builds via ProGuard rules\n- Fixed Liked Songs crash/lag, Liquid Glass GPU blur pipeline, and 4-language string parity",
+  "versionCode": 46,
+  "versionName": "5.9.1",
+  "apkUrl": "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.9.1/app-arm64-v8a-release.apk",
+  "changelog": "- Fixed Quick Picks play/pause button and playlist mini-bar pause icon\n- Fixed Blossom player Cast & Romanized lyrics controls and removed hardcoded branding\n- Preserved SharedPreferences listeners in release builds via ProGuard rules\n- Excluded debug APKs from release publishing and in-app updater selection",
   "forceUpdate": false
 }
