@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#F5F5F7" />
   <title>Veyraq 5.9.2 &mdash; Music &amp; Video in Motion</title>
-  <meta name="description" content="Veyraq &mdash; the continuous thread connecting music across phone and desktop. Ad-free streaming, Liquid Glass UI, live word-by-word lyrics, 8 player styles, and offline downloads." />
+  <meta name="description" content="Veyraq &mdash; ad-free music and video streaming for Android 11+ and Windows. Zero-interrupt background playback, 120Hz Liquid Glass UI, live word-by-word lyrics, 8 player styles, and offline downloads." />
+  <meta property="og:type" content="website" />
   <meta property="og:title" content="Veyraq 5.9.2 &mdash; Music &amp; Video in Motion" />
-  <meta property="og:description" content="Ad-free music and video streaming for Android 11+ and Windows 10/11 Public Beta." />
+  <meta property="og:description" content="Zero-interrupt background streaming, 120Hz Liquid Glass UI, live lyrics, and offline downloads for Android 11+ and Windows." />
   <meta property="og:image" content="assets/icon.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preload" as="image" href="assets/cover-2.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -46,7 +49,9 @@
       font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-weight: 500;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       overflow-x: clip;
+      scroll-behavior: smooth;
     }
     body { background: var(--bg); color: var(--ink); overflow-x: clip; }
     a { color: inherit; text-decoration: none; }
@@ -71,11 +76,11 @@
       opacity: 0;
     }
     .nav-links {
-      display: flex; align-items: center; gap: calc(24 * var(--n));
+      display: flex; align-items: center; gap: calc(22 * var(--n));
       font-size: calc(14.5 * var(--n)); color: var(--muted);
     }
-    .nav-links a { opacity: 0; transform: translateY(6px); transition: color 0.25s ease; }
-    .nav-links a:hover, .nav-links a.cur { color: var(--ink); }
+    .nav-links a { opacity: 0; transform: translate3d(0, 6px, 0); transition: color 0.25s ease; }
+    .nav-links a:hover, .nav-links a.cur { color: var(--ink); font-weight: 600; }
 
     .nav-cta {
       display: inline-flex; align-items: center; gap: calc(8 * var(--n));
@@ -96,7 +101,7 @@
     body.dark-nav .nav-cta:hover { background: var(--ember); color: #fff; }
 
     /* Story Container */
-    #story { position: relative; height: 1350vh; background: var(--bg); }
+    #story { position: relative; height: 1200vh; background: var(--bg); }
 
     /* Hero Layer */
     .hero {
@@ -136,9 +141,9 @@
       background: var(--ember); color: #fff;
       font-size: 14px; font-weight: 600;
       box-shadow: 0 12px 30px rgba(255, 106, 61, 0.28);
-      transition: transform 0.2s var(--spring);
+      transition: transform 0.2s var(--spring), box-shadow 0.2s ease;
     }
-    .hero-btn-main:hover { transform: translateY(-2px); }
+    .hero-btn-main:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(255, 106, 61, 0.36); }
     .hero-btn-alt {
       padding: 12px 22px; border-radius: 999px;
       background: rgba(11, 11, 13, 0.06); border: 1px solid var(--rule-light);
@@ -220,7 +225,7 @@
     .sky-device-anchor { position: absolute; left: 50%; top: 51%; transform: translate3d(-50%, -50%, 0); }
     .sky-device {
       width: var(--camw); padding: 8px; border-radius: 30px;
-      background: rgba(24, 24, 30, 0.78);
+      background: rgba(24, 24, 30, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.28);
       box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
       will-change: transform;
@@ -237,7 +242,7 @@
     .blackout { position: absolute; inset: 0; z-index: 8; background: var(--dark); opacity: 0; pointer-events: none; will-change: opacity; }
 
     /* Section 2: Horizontal Sideways Manifesto */
-    #manifesto { position: relative; height: 600vh; background: var(--dark); color: #F5F5F7; }
+    #manifesto { position: relative; height: 520vh; background: var(--dark); color: #F5F5F7; }
     .manifesto-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; contain: strict; }
     .m-track {
       position: absolute; left: 0; top: 50%;
@@ -265,11 +270,18 @@
     .m-sparkle { width: calc(var(--mfs) * 0.36); height: calc(var(--mfs) * 0.36); color: var(--ember); opacity: 0; }
 
     /* Section 3: Real Screens, Releases, Install, FAQ & Footer */
-    .final-sec { position: relative; z-index: 20; background: var(--dark); color: #F5F5F7; padding: 76px 0 56px; border-top: 1px solid var(--rule-dark); }
+    .final-sec {
+      position: relative; z-index: 20;
+      background: var(--dark); color: #F5F5F7;
+      padding: 76px 0 56px;
+      border-top: 1px solid var(--rule-dark);
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 1800px;
+    }
     .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-    .sec-head { margin-bottom: 30px; }
+    .sec-head { margin-bottom: 30px; scroll-margin-top: 92px; }
     .sec-head h2 { font-size: clamp(1.85rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; }
-    .sec-head p { color: #8C8F9A; max-width: 58ch; font-size: 1rem; }
+    .sec-head p { color: #8C8F9A; max-width: 60ch; font-size: 1rem; line-height: 1.5; }
 
     .screens-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 72px; }
     .shot-card { padding: 12px; border-radius: 20px; background: var(--dark-surface); border: 1px solid var(--rule-dark); transition: transform 0.25s var(--spring), border-color 0.2s ease; }
@@ -284,6 +296,7 @@
     .wn-tag { display: inline-flex; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255, 106, 61, 0.14); color: var(--ember); font-family: "JetBrains Mono", monospace; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; }
     .wn-card h3 { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.015em; color: #F5F5F7; }
     .wn-card p { font-size: 0.92rem; line-height: 1.55; color: #9A9AA2; }
+
     .arch-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
     .arch-pill { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; padding: 5px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--rule-dark); color: #A1A1AA; transition: border-color 0.2s ease, color 0.2s ease; }
     .arch-pill:hover { border-color: var(--ember); color: #F5F5F7; }
@@ -291,21 +304,22 @@
     .rel-card { padding: 28px; border-radius: 22px; background: var(--dark-surface); border: 1px solid var(--rule-dark); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
     .rel-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--ember); text-transform: uppercase; letter-spacing: 0.06em; }
     .rel-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 0.93rem; color: #A1A1AA; margin-top: 12px; }
-    .rel-list li { padding-left: 16px; position: relative; }
-    .rel-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--ember); }
+    .rel-list li { padding-left: 16px; position: relative; line-height: 1.45; }
+    .rel-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--ember); }
     .rel-btns { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn-ember { padding: 13px 22px; border-radius: 999px; background: var(--ember); color: #fff; font-weight: 600; font-size: 0.9rem; }
-    .btn-ember:hover { opacity: 0.92; }
-    .btn-ghost { padding: 13px 20px; border-radius: 999px; border: 1px solid var(--rule-dark); color: #F5F5F7; font-weight: 600; font-size: 0.9rem; }
+    .btn-ember { padding: 13px 22px; border-radius: 999px; background: var(--ember); color: #fff; font-weight: 600; font-size: 0.9rem; transition: opacity 0.2s ease, transform 0.2s var(--spring); }
+    .btn-ember:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-ghost { padding: 13px 20px; border-radius: 999px; border: 1px solid var(--rule-dark); color: #F5F5F7; font-weight: 600; font-size: 0.9rem; transition: border-color 0.2s ease; }
     .btn-ghost:hover { border-color: #F5F5F7; }
     .sha-bar { padding: 10px 12px; border-radius: 10px; background: #08080A; border: 1px solid var(--rule-dark); font-family: "JetBrains Mono", monospace; font-size: 0.73rem; color: #8C8F9A; word-break: break-all; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .copy-pill { padding: 4px 10px; border-radius: 999px; background: #202028; color: #F5F5F7; font-size: 0.72rem; }
+    .copy-pill { padding: 4px 10px; border-radius: 999px; background: #202028; color: #F5F5F7; font-size: 0.72rem; flex-shrink: 0; transition: background-color 0.2s ease; }
+    .copy-pill:hover { background: var(--ember); color: #fff; }
 
     .steps-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 64px; }
     .step-card { padding: 24px; border-radius: 20px; background: var(--dark-surface); border: 1px solid var(--rule-dark); }
     .step-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; color: var(--ember); display: block; margin-bottom: 6px; }
     .step-card h3 { font-size: 1.04rem; margin-bottom: 6px; }
-    .step-card p { font-size: 0.9rem; color: #8C8F9A; }
+    .step-card p { font-size: 0.9rem; color: #8C8F9A; line-height: 1.5; }
 
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 56px; }
     .faq-row { border-radius: 16px; background: var(--dark-surface); border: 1px solid var(--rule-dark); }
@@ -313,7 +327,7 @@
     .faq-row summary::-webkit-details-marker { display: none; }
     .faq-row summary::after { content: "+"; font-family: "JetBrains Mono", monospace; color: #8C8F9A; }
     .faq-row[open] summary::after { content: "\2212"; color: var(--ember); }
-    .faq-body { padding: 0 20px 16px; font-size: 0.9rem; color: #8C8F9A; border-top: 1px solid var(--rule-dark); padding-top: 12px; }
+    .faq-body { padding: 12px 20px 16px; font-size: 0.9rem; color: #8C8F9A; border-top: 1px solid var(--rule-dark); line-height: 1.55; }
 
     .footer-bar { padding-top: 28px; border-top: 1px solid var(--rule-dark); display: flex; flex-direction: column; gap: 14px; font-size: 0.88rem; color: #8C8F9A; }
     .footer-nav { display: flex; flex-wrap: wrap; gap: 16px 22px; }
@@ -332,6 +346,7 @@
       .sky-br { right: 16px; bottom: 28px; }
     }
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       #story, #manifesto { height: auto !important; }
       .hero, .stage, .manifesto-stage { position: relative !important; height: auto !important; min-height: 75vh; }
       .hero-char { display: inline-block !important; opacity: 1 !important; clip-path: none !important; }
@@ -350,9 +365,9 @@
       <span>Veyraq</span>
     </a>
 
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="#top" data-jump="0" class="cur">Home</a>
-      <a href="#story" data-jump="0.22">Process</a>
+      <a href="#story" data-jump="0.20">Process</a>
       <a href="#story" data-jump="0.72">Listening Room</a>
       <a href="#manifesto">Manifesto</a>
       <a href="#screens">Screens</a>
@@ -412,7 +427,7 @@
         <div class="sky-plate" id="skyPlate"></div>
         <div class="sky-device-anchor">
           <div class="sky-device" id="skyDevice">
-            <img src="assets/screens/veyraq-music-player.webp" alt="Veyraq Now Playing screen" />
+            <img src="assets/screens/veyraq-music-player.webp" alt="Veyraq Now Playing screen" width="540" height="1170" decoding="async" />
           </div>
         </div>
         <div class="sky-tl">
@@ -441,7 +456,7 @@
         <span class="m-word" data-w="that"></span>
         <span class="m-word" data-w="moves"></span>
         <span class="m-word dim" data-w="people."></span>
-        <img class="m-trinket" data-rot="-10deg" src="assets/cover-1.webp" alt="" />
+        <img class="m-trinket" data-rot="-10deg" src="assets/cover-1.webp" alt="" width="120" height="120" loading="lazy" decoding="async" />
         <span class="m-word dim" data-w="Crafting"></span>
         <span class="m-sticker" data-rot="5deg" style="background: var(--lavender);">8 PLAYER STYLES</span>
         <span class="m-word" data-w="Liquid"></span>
@@ -449,7 +464,7 @@
         <svg class="m-sparkle" data-rot="0deg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z"/>
         </svg>
-        <img class="m-trinket" data-rot="8deg" src="assets/cover-4.webp" alt="" />
+        <img class="m-trinket" data-rot="8deg" src="assets/cover-4.webp" alt="" width="120" height="120" loading="lazy" decoding="async" />
         <span class="m-word" data-w="word-by-word"></span>
         <span class="m-sticker" data-rot="-7deg" style="background: var(--ice);">LIVE LYRICS</span>
         <span class="m-word" data-w="lyrics,"></span>
@@ -477,26 +492,26 @@
 
       <div class="screens-grid">
         <figure class="shot-card">
-          <img src="assets/screens/veyraq-music-home.webp" alt="Veyraq Music Home screen" loading="lazy" />
+          <img src="assets/screens/veyraq-music-home.webp" alt="Veyraq Music Home screen" width="540" height="1170" loading="lazy" decoding="async" />
           <figcaption class="shot-cap"><strong>Music Home</strong><span>Smart Library</span></figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="assets/screens/veyraq-music-player.webp" alt="Veyraq Music Player screen" loading="lazy" />
+          <img src="assets/screens/veyraq-music-player.webp" alt="Veyraq Music Player screen" width="540" height="1170" loading="lazy" decoding="async" />
           <figcaption class="shot-cap"><strong>Music Player</strong><span>8 Styles</span></figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="assets/screens/veyraq-video-home.webp" alt="Veyraq Video Home screen" loading="lazy" />
+          <img src="assets/screens/veyraq-video-home.webp" alt="Veyraq Video Home screen" width="540" height="1170" loading="lazy" decoding="async" />
           <figcaption class="shot-cap"><strong>Video Home</strong><span>Ad-Free Feed</span></figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="assets/screens/veyraq-watch-page.webp" alt="Veyraq Watch Page screen" loading="lazy" />
+          <img src="assets/screens/veyraq-watch-page.webp" alt="Veyraq Watch Page screen" width="540" height="1170" loading="lazy" decoding="async" />
           <figcaption class="shot-cap"><strong>Watch Page</strong><span>Clean Playback</span></figcaption>
         </figure>
       </div>
 
       <div id="whats-new" class="sec-head">
         <h2>What&rsquo;s new in v5.9.2</h2>
-        <p>Faster library navigation, Liquid Glass GPU fixes, and native multi-language polish.</p>
+        <p>Zero-interrupt background playback, 120Hz ColorOS 17 UI polish, and R8 Full Mode performance.</p>
       </div>
 
       <div class="whats-new-grid">
@@ -533,9 +548,9 @@
             <span class="rel-kicker">Android 11+ &middot; v5.9.2 (Build 47)</span>
             <h3 style="font-size: 1.35rem; margin-top: 6px;">Veyraq for Android</h3>
             <ul class="rel-list">
-              <li>Instant Liked Songs loading, 120Hz Liquid Glass UI, and true AMOLED black mode.</li>
-              <li>Live word-by-word synced lyrics, 8 player styles, 9 icon themes, and offline downloads.</li>
-              <li>In-app language switcher (English, Hindi, Telugu, Tamil, Arabic) and zero ads.</li>
+              <li>Zero-interrupt background audio with network wake lock and 5-minute read-ahead buffer.</li>
+              <li>120Hz Liquid Glass UI, true AMOLED black mode, 8 player styles, and 9 icon themes.</li>
+              <li>Live word-by-word synced lyrics, offline downloads, 5 languages, and zero ads.</li>
             </ul>
           </div>
           <div style="display:flex; flex-direction:column; gap:10px;">
@@ -549,7 +564,7 @@
             </div>
             <div class="sha-bar">
               <span>ARM64 SHA-256: 59b4b01e71749a2e81df55e610f706987fb1e5cb1b931ae1bbcd9ee8efdd41c1</span>
-              <button type="button" class="copy-pill" onclick="navigator.clipboard.writeText('59b4b01e71749a2e81df55e610f706987fb1e5cb1b931ae1bbcd9ee8efdd41c1');this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+              <button type="button" class="copy-pill" data-copy="59b4b01e71749a2e81df55e610f706987fb1e5cb1b931ae1bbcd9ee8efdd41c1">Copy</button>
             </div>
           </div>
         </article>
@@ -559,8 +574,8 @@
             <span class="rel-kicker">Windows 10/11 &middot; v0.4.3-r2 Public Beta</span>
             <h3 style="font-size: 1.35rem; margin-top: 6px;">Veyraq for Windows (x64)</h3>
             <ul class="rel-list">
-              <li>Portable x64 zip (~76.9 MB) with automatic in-app updates.</li>
-              <li>Listening Room UI, 120fps word-by-word lyrics, and zero ads.</li>
+              <li>Portable x64 zip (~76.9 MB) with automatic in-app updates and zero installer bloat.</li>
+              <li>Listening Room UI, 120fps word-by-word lyrics, lossless support, and zero ads.</li>
             </ul>
           </div>
           <div style="display:flex; flex-direction:column; gap:10px;">
@@ -570,7 +585,7 @@
             </div>
             <div class="sha-bar">
               <span>SHA-256: 2fb9bb6adb88023e4d123aadb6c08610a070787ac7bdaff96b14e7f5f373ac0f</span>
-              <button type="button" class="copy-pill" id="copyShaBtn">Copy</button>
+              <button type="button" class="copy-pill" data-copy="2fb9bb6adb88023e4d123aadb6c08610a070787ac7bdaff96b14e7f5f373ac0f">Copy</button>
             </div>
           </div>
         </article>
@@ -603,15 +618,15 @@
       <div class="faq-list">
         <details class="faq-row">
           <summary>Which Android versions and chips are supported?</summary>
-          <div class="faq-body">Veyraq v5.9.2 supports Android 11 and newer on 64-bit ARM (<code>arm64-v8a</code>) devices.</div>
+          <div class="faq-body">Veyraq v5.9.2 supports Android 11 and newer across 64-bit ARM (<code>arm64-v8a</code>), 32-bit ARM (<code>armeabi-v7a</code>), and Universal builds.</div>
         </details>
         <details class="faq-row">
           <summary>Is an account required to use Veyraq?</summary>
           <div class="faq-body">No. Both the Android app and Windows beta stream ad-free music and video without requiring sign-in.</div>
         </details>
         <details class="faq-row">
-          <summary>How do updates work on the Windows Public Beta?</summary>
-          <div class="faq-body">Veyraq Windows v0.4.3-r2 includes automatic in-app updates, so new beta releases install directly from inside the desktop app.</div>
+          <summary>How do updates work on Android and Windows?</summary>
+          <div class="faq-body">Both apps include built-in update checks against GitHub Releases so you get notified the moment a new build ships.</div>
         </details>
       </div>
 
@@ -642,8 +657,11 @@
     const root = document.documentElement;
     const storyEl = document.getElementById('story');
     const manifestoEl = document.getElementById('manifesto');
+    const screensEl = document.getElementById('screens');
+    const releasesEl = document.getElementById('releases');
     const mTrack = document.getElementById('mTrack');
     const mItems = Array.from(mTrack.children);
+    const navAnchors = Array.from(document.querySelectorAll('#navLinks a'));
 
     // Split Manifesto Words into Characters BEFORE measuring layout widths
     document.querySelectorAll('#mTrack .m-word').forEach((wordEl) => {
@@ -662,6 +680,8 @@
       storySpan: 1,
       manifestoTop: 0,
       manifestoSpan: 1,
+      screensTop: 2000,
+      releasesTop: 3000,
       trackWidth: 1000,
       itemOffsets: []
     };
@@ -696,12 +716,18 @@
       cached.storySpan = Math.max(1, storyEl.offsetHeight - H);
       cached.manifestoTop = manifestoEl.offsetTop;
       cached.manifestoSpan = Math.max(1, manifestoEl.offsetHeight - H);
+      cached.screensTop = screensEl.offsetTop;
+      cached.releasesTop = releasesEl.offsetTop;
       cached.trackWidth = mTrack.scrollWidth;
       cached.itemOffsets = mItems.map((el) => el.offsetLeft);
     }
 
     measureLayout();
-    window.addEventListener('resize', measureLayout);
+    let resizeRaf = 0;
+    window.addEventListener('resize', () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(measureLayout);
+    }, { passive: true });
 
     // 1. 7 Crisp 9x9 Pixel Music Icons & Headline Characters
     const PIXEL_GRIDS = [
@@ -762,7 +788,7 @@
     for (let i = 0; i < 12; i++) {
       const d = document.createElement('div');
       d.className = 'art-card';
-      d.style.backgroundImage = `url("assets/cover-${i}.webp")`;
+      d.style.backgroundImage = url("assets/cover-376.webp");
       cardsLayer.appendChild(d);
       cardEls.push(d);
       cardCurrent.push({ x: W * 0.5, y: H + 320, rot: 0, scale: 1, op: 0 });
@@ -770,13 +796,12 @@
 
     // 3. Nav & CTA Intro Animations
     const navLogo = document.querySelector('.nav-logo');
-    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
     const navCta = document.querySelector('.nav-cta');
     const flyingThread = document.getElementById('flyingThread');
 
     if (!reduced) {
       navLogo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 150, fill: 'forwards', easing: 'cubic-bezier(0.22,1,0.36,1)' });
-      navLinks.forEach((a, i) => {
+      navAnchors.forEach((a, i) => {
         a.animate(
           [{ opacity: 0, transform: 'translate3d(0, 6px, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
           { duration: 320, delay: 200 + i * 35, fill: 'forwards', easing: 'cubic-bezier(0.22,1,0.36,1)' }
@@ -888,6 +913,26 @@
     }
 
     let sy = window.scrollY;
+    let activeNavIdx = -1;
+
+    function updateNavState(scrollY, p, skyDisp) {
+      const isDark = skyDisp > 0.65 || scrollY >= cached.manifestoTop - 60;
+      if (isDark !== lastDarkState) {
+        lastDarkState = isDark;
+        document.body.classList.toggle('dark-nav', isDark);
+      }
+      let idx = 0;
+      if (scrollY >= cached.releasesTop - H * 0.45) idx = 5;
+      else if (scrollY >= cached.screensTop - H * 0.45) idx = 4;
+      else if (scrollY >= cached.manifestoTop - H * 0.3) idx = 3;
+      else if (p >= 0.58) idx = 2;
+      else if (p >= 0.04) idx = 1;
+
+      if (idx !== activeNavIdx) {
+        activeNavIdx = idx;
+        navAnchors.forEach((a, i) => a.classList.toggle('cur', i === idx));
+      }
+    }
 
     document.querySelectorAll('[data-jump]').forEach((link) => {
       link.addEventListener('click', (e) => {
@@ -898,14 +943,26 @@
       });
     });
 
-    const copyBtn = document.getElementById('copyShaBtn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
-        navigator.clipboard?.writeText('2fb9bb6adb88023e4d123aadb6c08610a070787ac7bdaff96b14e7f5f373ac0f');
-        copyBtn.textContent = 'Copied';
-        setTimeout(() => (copyBtn.textContent = 'Copy'), 1800);
+    // Reliable SHA-256 copy handler with fallback
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-copy') || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = 'Copy'), 1600);
       });
-    }
+    });
 
     let processRevealed = false;
     let skyRevealed = false;
@@ -929,8 +986,22 @@
 
     const startTime = performance.now();
     let prevFrame = startTime;
+    let rafRunning = false;
+
+    function scheduleTick() {
+      if (!rafRunning && !document.hidden) {
+        rafRunning = true;
+        prevFrame = performance.now();
+        requestAnimationFrame(tick);
+      }
+    }
 
     function tick(now) {
+      if (document.hidden) {
+        rafRunning = false;
+        return;
+      }
+
       const dt = Math.min(50, now - prevFrame);
       prevFrame = now;
       const t = (now - startTime) / 1000;
@@ -943,13 +1014,23 @@
         sy += (targetY - sy) * sk;
       }
 
+      const p = clamp((sy - cached.storyTop) / cached.storySpan, 0, 1);
+
+      // Pause 120Hz animation loop once intro finishes and user is in static lower sections
+      const inStaticLower = t > 4.6 && sy > cached.manifestoTop + cached.manifestoSpan + H * 1.15 && Math.abs(targetY - sy) < 1;
+      if (inStaticLower) {
+        updateNavState(sy, p, 0);
+        rafRunning = false;
+        return;
+      }
+
       // 1. Intro Thread Flight & Centered Icon-to-Letter Morph (stops completely after t = 4.3s)
       if (!reduced && t <= 4.3) {
         if (t >= 0.33 && t <= 1.35) {
           const fl = sampleFlight(t);
           flyingThread.style.opacity = t > 1.27 ? String(Math.max(0, 1 - (t - 1.27) / 0.06)) : '1';
           const sc = t > 1.27 ? 1 - ((t - 1.27) / 0.06) * 0.4 : 1;
-          flyingThread.style.transform = `translate3d(${fl.x - 28}px, ${fl.y - 28}px, 0) rotate(${fl.ang}deg) scale(${sc})`;
+          flyingThread.style.transform = 	ranslate3d(px, px, 0) rotate(deg) scale();
         } else {
           flyingThread.style.opacity = '0';
         }
@@ -973,7 +1054,7 @@
             const wipe = clamp((local - 0.22) / 0.68, 0, 1) * 100;
             sp.style.display = 'inline-block';
             sp.style.opacity = local > 0.22 ? '1' : '0';
-            sp.style.clipPath = `inset(0 ${100 - wipe}% 0 0)`;
+            sp.style.clipPath = inset(0 % 0 0);
           } else {
             sp.style.display = 'none';
           }
@@ -993,17 +1074,17 @@
             if (local < 0.45) {
               const k = local / 0.45;
               ic.style.opacity = '1';
-              ic.style.transform = `scaleX(${1 + 0.25 * k}) scaleY(${1 - 0.84 * k}) rotate(${-28 * k}deg)`;
+              ic.style.transform = scaleX() scaleY() rotate(deg);
             } else {
               const k = (local - 0.45) / 0.55;
               ic.style.opacity = String(1 - k);
-              ic.style.transform = `scaleX(1.25) scaleY(0.16) rotate(${-28 - 62 * k}deg)`;
+              ic.style.transform = scaleX(1.25) scaleY(0.16) rotate(deg);
             }
           } else {
             const popK = clamp((t - popStart) / 0.3, 0, 1);
             const back = 1 + 1.15 * Math.pow(popK - 1, 3) + 0.15 * Math.pow(popK - 1, 2);
             ic.style.opacity = String(clamp(popK * 3, 0, 1));
-            ic.style.transform = `scale(${back})`;
+            ic.style.transform = scale();
           }
         });
       } else if (!reduced && t > 4.3 && t < 4.5) {
@@ -1018,9 +1099,7 @@
         iconEls.forEach((ic) => (ic.style.display = 'none'));
       }
 
-      // 2. Story Scroll Progress (100% cached arithmetic, zero reflow)
-      const p = clamp((sy - cached.storyTop) / cached.storySpan, 0, 1);
-
+      // 2. Story Scroll Progress
       const scrollDelta = sy - cached.storyTop;
       if (scrollDelta > H * 0.45) {
         heroEl.style.opacity = '0';
@@ -1063,7 +1142,7 @@
         );
       }
 
-      // 3. Compute 12 Card Target Poses (skipped when skyPanel covers full viewport)
+      // 3. Compute 12 Card Target Poses
       let allSettled = true;
       if (skyDisp < 0.96) {
         cardsLayer.style.visibility = 'visible';
@@ -1117,13 +1196,13 @@
 
           const el = cardEls[i];
           el.style.opacity = String(cur.op);
-          el.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0) rotate(${cur.rot}deg) scale(${cur.scale})`;
+          el.style.transform = 	ranslate3d(px, px, 0) rotate(deg) scale();
         }
       } else {
         cardsLayer.style.visibility = 'hidden';
       }
 
-      // 4. GPU-Composited Listening-Room Expansion & Device Zoom (zero blur/clip-path lag)
+      // 4. GPU-Composited Listening-Room Expansion & Device Zoom
       const skyRaw = p < 0.62 ? 0 : clamp((p - 0.62) / 0.12, 0, 1);
       const skyGoal = p >= 0.57 && (allSettled || p > 0.65) ? skyRaw : 0;
       skyDisp += (skyGoal - skyDisp) * (1 - Math.pow(1 - 0.14, dt / 16.67));
@@ -1139,8 +1218,8 @@
         const rad = Math.round(26 * (1 - e));
         skyPanel.style.opacity = String(clamp(skyDisp * 3.5, 0, 1));
         skyPanel.style.borderRadius = rad + 'px';
-        skyPanel.style.transform = `translate3d(0, 0, 0) scale(${winScale})`;
-        skyPlate.style.transform = `translate3d(0, 0, 0) scale(${1.12 - 0.12 * e})`;
+        skyPanel.style.transform = 	ranslate3d(0, 0, 0) scale();
+        skyPlate.style.transform = 	ranslate3d(0, 0, 0) scale();
 
         if (skyDisp > 0.88 && !skyRevealed) {
           skyRevealed = true;
@@ -1164,25 +1243,20 @@
         const devScale = (0.64 + 0.36 * e) * (1 + q * 3.6);
 
         skyDevice.style.transformOrigin = '50% 42%';
-        skyDevice.style.transform = `perspective(900px) translate3d(0, ${bob}px, 0) rotateY(${yawDeg}deg) scale(${devScale})`;
+        skyDevice.style.transform = perspective(900px) translate3d(0, px, 0) rotateY(deg) scale();
 
         const bo = clamp((q - 0.32) / 0.55, 0, 1);
         blackout.style.opacity = String(bo);
       }
 
-      // Dark Nav Toggle (cached state check)
-      const isDark = skyDisp > 0.65 || sy >= cached.manifestoTop - 60;
-      if (isDark !== lastDarkState) {
-        lastDarkState = isDark;
-        document.body.classList.toggle('dark-nav', isDark);
-      }
+      updateNavState(sy, p, skyDisp);
 
-      // 5. Horizontal Sideways Manifesto (100% cached offsets, zero DOM reads)
+      // 5. Horizontal Sideways Manifesto
       const mp = clamp((sy - cached.manifestoTop) / cached.manifestoSpan, 0, 1);
       const startX = mob ? W * 0.08 : W * 0.06;
       const endX = -(cached.trackWidth - W * 0.9);
       const tx = lerp(startX, endX, mp);
-      mTrack.style.transform = `translate3d(${tx}px, -50%, 0)`;
+      mTrack.style.transform = 	ranslate3d(px, -50%, 0);
 
       if (sy + H > cached.manifestoTop + H * 0.1 && sy < cached.manifestoTop + cached.manifestoSpan + H) {
         const triggerX = W * (mob ? 0.92 : 0.86);
@@ -1207,7 +1281,7 @@
               item.animate(
                 [
                   { opacity: 0, transform: 'scale(0) rotate(-14deg)' },
-                  { opacity: 1, transform: `scale(1) rotate(${rot})` }
+                  { opacity: 1, transform: scale(1) rotate() }
                 ],
                 { duration: 460, delay: 90, fill: 'forwards', easing: 'cubic-bezier(0.34,1.56,0.64,1)' }
               );
@@ -1219,125 +1293,17 @@
       requestAnimationFrame(tick);
     }
 
-    requestAnimationFrame(tick);
+    window.addEventListener('scroll', () => {
+      updateNavState(window.scrollY, clamp((window.scrollY - cached.storyTop) / cached.storySpan, 0, 1), skyDisp);
+      scheduleTick();
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) scheduleTick();
+    });
+
+    scheduleTick();
   })();
-  </script>
-  <!-- Seasonal 120Hz Crystalline Christmas Snowfall (Auto-enables Dec 1–31, auto-closes Jan 1) -->
-  <script>
-    (function () {
-      const now = new Date();
-      if (now.getMonth() !== 11) return;
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      const canvas = document.createElement("canvas");
-      canvas.id = "veyraq-christmas-snow";
-      canvas.setAttribute("aria-hidden", "true");
-      Object.assign(canvas.style, {
-        position: "fixed",
-        inset: "0",
-        width: "100vw",
-        height: "100vh",
-        pointerEvents: "none",
-        zIndex: "9998"
-      });
-      document.body.appendChild(canvas);
-
-      const ctx = canvas.getContext("2d");
-      let w = 0, h = 0, dpr = 1;
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      resize();
-      window.addEventListener("resize", resize, { passive: true });
-
-      const COUNT = w < 640 ? 32 : 52;
-      const flakes = Array.from({ length: COUNT }, (_, i) => {
-        const layer = i % 3 === 0 ? 2 : (i % 2 === 0 ? 1 : 0);
-        return {
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: layer === 2 ? 5.5 + Math.random() * 3.2 : (layer === 1 ? 3.2 + Math.random() * 1.8 : 1.5 + Math.random() * 1.0),
-          vy: layer === 2 ? 42 + Math.random() * 24 : (layer === 1 ? 26 + Math.random() * 16 : 14 + Math.random() * 10),
-          amp: layer === 2 ? 18 + Math.random() * 12 : 9 + Math.random() * 8,
-          freq: 0.6 + Math.random() * 0.6,
-          phase: Math.random() * Math.PI * 2,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() < 0.5 ? -1 : 1) * (0.35 + Math.random() * 0.55),
-          alpha: layer === 2 ? 0.78 + Math.random() * 0.18 : (layer === 1 ? 0.58 + Math.random() * 0.22 : 0.38 + Math.random() * 0.22),
-          layer
-        };
-      });
-
-      function drawCrystal(cx, cy, r, rot, alpha, branches) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(rot);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
-        ctx.shadowColor = "rgba(144, 202, 249, 0.55)";
-        ctx.shadowBlur = branches ? 6 : 3;
-        ctx.lineWidth = branches ? 1.4 : 1.1;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        for (let arm = 0; arm < 6; arm++) {
-          const a = (arm * Math.PI) / 3;
-          const ca = Math.cos(a), sa = Math.sin(a);
-          ctx.moveTo(0, 0);
-          ctx.lineTo(ca * r, sa * r);
-          if (branches && r >= 4.5) {
-            const bx = ca * r * 0.56, by = sa * r * 0.56;
-            const bl = r * 0.35;
-            ctx.moveTo(bx, by);
-            ctx.lineTo(bx + Math.cos(a - 0.58) * bl, by + Math.sin(a - 0.58) * bl);
-            ctx.moveTo(bx, by);
-            ctx.lineTo(bx + Math.cos(a + 0.58) * bl, by + Math.sin(a + 0.58) * bl);
-          }
-        }
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      let last = performance.now();
-      let elapsed = 0;
-      function frame(nowMs) {
-        if (new Date().getMonth() !== 11) {
-          canvas.remove();
-          return;
-        }
-        const dt = Math.min((nowMs - last) * 0.001, 0.05);
-        last = nowMs;
-        elapsed += dt;
-
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < flakes.length; i++) {
-          const f = flakes[i];
-          f.y += f.vy * dt;
-          f.x += Math.cos(elapsed * f.freq + f.phase) * f.amp * dt;
-          f.rot += f.vrot * dt;
-
-          if (f.y > h + 14) { f.y = -14; f.x = Math.random() * w; }
-          if (f.x > w + 14) f.x = -14;
-          if (f.x < -14) f.x = w + 14;
-
-          if (f.layer === 2) {
-            drawCrystal(f.x, f.y, f.r, f.rot, f.alpha, true);
-          } else if (f.layer === 1) {
-            drawCrystal(f.x, f.y, f.r, f.rot, f.alpha, false);
-          } else {
-            ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-        requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    })();
   </script>
 </body>
 </html>
