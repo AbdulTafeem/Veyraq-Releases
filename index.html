@@ -73,13 +73,12 @@
     .nav-logo {
       display: inline-flex; align-items: center; gap: calc(10 * var(--n));
       font-weight: 700; font-size: calc(18 * var(--n)); letter-spacing: -0.02em;
-      opacity: 0;
     }
     .nav-links {
       display: flex; align-items: center; gap: calc(22 * var(--n));
       font-size: calc(14.5 * var(--n)); color: var(--muted);
     }
-    .nav-links a { opacity: 0; transform: translate3d(0, 6px, 0); transition: color 0.25s ease; }
+    .nav-links a { transition: color 0.25s ease; }
     .nav-links a:hover, .nav-links a.cur { color: var(--ink); font-weight: 600; }
 
     .nav-cta {
@@ -89,7 +88,6 @@
       border-radius: 999px;
       background: var(--ink); color: var(--bg);
       font-size: calc(14 * var(--n)); font-weight: 600;
-      clip-path: inset(0 0 0 100% round 999px);
       transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--spring);
     }
     .nav-cta:hover { background: var(--ember); color: #fff; transform: translateY(-1px); }
@@ -125,7 +123,7 @@
     }
     .hero-group { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
     .hero-chars { display: inline-flex; align-items: baseline; }
-    .hero-char { display: none; clip-path: inset(0 100% 0 0); opacity: 0; }
+    .hero-char { display: inline-block; }
     .hero-char.sp { width: 0.25em; }
     .hero-icons { display: inline-flex; align-items: center; gap: calc(var(--ic) * 0.2); margin-left: calc(var(--ic) * 0.26); }
     .hero-icons.empty { margin-left: 0; }
@@ -388,7 +386,7 @@
 
       <div class="hero-hl-wrap" role="heading" aria-level="1" aria-label="Veyraq in Motion">
         <div class="hero-group" id="heroGroup">
-          <div class="hero-chars" id="heroChars" aria-hidden="true"></div>
+          <div class="hero-chars" id="heroChars" aria-hidden="true">Veyraq in Motion</div>
           <div class="hero-icons" id="heroIcons" aria-hidden="true"></div>
         </div>
       </div>
@@ -663,7 +661,6 @@
     const mItems = Array.from(mTrack.children);
     const navAnchors = Array.from(document.querySelectorAll('#navLinks a'));
 
-    // Split Manifesto Words into Characters BEFORE measuring layout widths
     document.querySelectorAll('#mTrack .m-word').forEach((wordEl) => {
       const txt = wordEl.dataset.w || '';
       for (const ch of txt) {
@@ -674,7 +671,6 @@
       }
     });
 
-    // Cached layout metrics so tick() does ZERO DOM reads (zero forced reflows)
     let cached = {
       storyTop: 0,
       storySpan: 1,
@@ -729,7 +725,6 @@
       resizeRaf = requestAnimationFrame(measureLayout);
     }, { passive: true });
 
-    // 1. 7 Crisp 9x9 Pixel Music Icons & Headline Characters
     const PIXEL_GRIDS = [
       ['........k','......kkb','....kkwkb','..kkwwkb.','kkwwwkbb.','..kkkbb..','....kb...','....k....','.........'],
       ['...kkk...','..kbbbk..','.kbbbbbk.','kbbwwwbbk','kbbwkwbbk','kbbwwwbbk','.kbbbbbk.','..kbbbk..','...kkk...'],
@@ -744,15 +739,16 @@
     const heroCharsEl = document.getElementById('heroChars');
     const heroIconsEl = document.getElementById('heroIcons');
     const HEADLINE = 'Veyraq in Motion';
+    heroCharsEl.textContent = '';
     const charSpans = [];
     for (const ch of HEADLINE) {
       const s = document.createElement('span');
       s.className = 'hero-char' + (ch === ' ' ? ' sp' : '');
       s.textContent = ch === ' ' ? '\u00A0' : ch;
-      if (reduced) {
-        s.style.display = 'inline-block';
-        s.style.opacity = '1';
-        s.style.clipPath = 'none';
+      if (!reduced) {
+        s.style.display = 'none';
+        s.style.opacity = '0';
+        s.style.clipPath = 'inset(0 100% 0 0)';
       }
       heroCharsEl.appendChild(s);
       charSpans.push(s);
@@ -781,35 +777,33 @@
       return svg;
     });
 
-    // 2. Build 12 Album Cover Cards
     const cardsLayer = document.getElementById('cardsLayer');
     const cardEls = [];
     const cardCurrent = [];
     for (let i = 0; i < 12; i++) {
       const d = document.createElement('div');
       d.className = 'art-card';
-      d.style.backgroundImage = url("assets/cover-376.webp");
+      d.style.backgroundImage = `url("assets/cover-${i}.webp")`;
       cardsLayer.appendChild(d);
       cardEls.push(d);
       cardCurrent.push({ x: W * 0.5, y: H + 320, rot: 0, scale: 1, op: 0 });
     }
 
-    // 3. Nav & CTA Intro Animations
     const navLogo = document.querySelector('.nav-logo');
     const navCta = document.querySelector('.nav-cta');
     const flyingThread = document.getElementById('flyingThread');
 
     if (!reduced) {
-      navLogo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 150, fill: 'forwards', easing: 'cubic-bezier(0.22,1,0.36,1)' });
+      navLogo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 100, fill: 'forwards', easing: 'cubic-bezier(0.22,1,0.36,1)' });
       navAnchors.forEach((a, i) => {
         a.animate(
           [{ opacity: 0, transform: 'translate3d(0, 6px, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
-          { duration: 320, delay: 200 + i * 35, fill: 'forwards', easing: 'cubic-bezier(0.22,1,0.36,1)' }
+          { duration: 320, delay: 150 + i * 35, fill: 'forwards', easing: 'cubic-bezier(0.22,1,0.36,1)' }
         );
       });
       navCta.animate(
         [{ clipPath: 'inset(0 0 0 100% round 999px)' }, { clipPath: 'inset(0 0 0 0% round 999px)' }],
-        { duration: 380, delay: 240, fill: 'forwards', easing: 'cubic-bezier(0.22,1,0.36,1)' }
+        { duration: 380, delay: 200, fill: 'forwards', easing: 'cubic-bezier(0.22,1,0.36,1)' }
       );
     }
 
@@ -837,7 +831,6 @@
       return { x: 0, y: 0, ang: 0 };
     }
 
-    // 4. Pose Calculators for 12 Cards
     const SCATTER_DESK = [
       [0.08, 0.46, -20], [0.20, 0.86, -12], [0.80, 0.84, 14],
       [0.38, 1.03, -8],  [0.92, 0.42, 16],  [0.62, 1.03, 9]
@@ -914,6 +907,7 @@
 
     let sy = window.scrollY;
     let activeNavIdx = -1;
+    let lastDarkState = false;
 
     function updateNavState(scrollY, p, skyDisp) {
       const isDark = skyDisp > 0.65 || scrollY >= cached.manifestoTop - 60;
@@ -943,7 +937,6 @@
       });
     });
 
-    // Reliable SHA-256 copy handler with fallback
     document.querySelectorAll('[data-copy]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const text = btn.getAttribute('data-copy') || '';
@@ -967,7 +960,6 @@
     let processRevealed = false;
     let skyRevealed = false;
     let skyDisp = 0;
-    let lastDarkState = false;
     const revealedManifesto = new Set();
 
     const heroEl = document.getElementById('top');
@@ -1016,7 +1008,6 @@
 
       const p = clamp((sy - cached.storyTop) / cached.storySpan, 0, 1);
 
-      // Pause 120Hz animation loop once intro finishes and user is in static lower sections
       const inStaticLower = t > 4.6 && sy > cached.manifestoTop + cached.manifestoSpan + H * 1.15 && Math.abs(targetY - sy) < 1;
       if (inStaticLower) {
         updateNavState(sy, p, 0);
@@ -1024,13 +1015,12 @@
         return;
       }
 
-      // 1. Intro Thread Flight & Centered Icon-to-Letter Morph (stops completely after t = 4.3s)
       if (!reduced && t <= 4.3) {
         if (t >= 0.33 && t <= 1.35) {
           const fl = sampleFlight(t);
           flyingThread.style.opacity = t > 1.27 ? String(Math.max(0, 1 - (t - 1.27) / 0.06)) : '1';
           const sc = t > 1.27 ? 1 - ((t - 1.27) / 0.06) * 0.4 : 1;
-          flyingThread.style.transform = 	ranslate3d(px, px, 0) rotate(deg) scale();
+          flyingThread.style.transform = `translate3d(${fl.x - 28}px, ${fl.y - 28}px, 0) rotate(${fl.ang}deg) scale(${sc})`;
         } else {
           flyingThread.style.opacity = '0';
         }
@@ -1054,7 +1044,7 @@
             const wipe = clamp((local - 0.22) / 0.68, 0, 1) * 100;
             sp.style.display = 'inline-block';
             sp.style.opacity = local > 0.22 ? '1' : '0';
-            sp.style.clipPath = inset(0 % 0 0);
+            sp.style.clipPath = `inset(0 ${100 - wipe}% 0 0)`;
           } else {
             sp.style.display = 'none';
           }
@@ -1074,17 +1064,17 @@
             if (local < 0.45) {
               const k = local / 0.45;
               ic.style.opacity = '1';
-              ic.style.transform = scaleX() scaleY() rotate(deg);
+              ic.style.transform = `scaleX(${1 + 0.25 * k}) scaleY(${1 - 0.84 * k}) rotate(${-28 * k}deg)`;
             } else {
               const k = (local - 0.45) / 0.55;
               ic.style.opacity = String(1 - k);
-              ic.style.transform = scaleX(1.25) scaleY(0.16) rotate(deg);
+              ic.style.transform = `scaleX(1.25) scaleY(0.16) rotate(${-28 - 62 * k}deg)`;
             }
           } else {
             const popK = clamp((t - popStart) / 0.3, 0, 1);
             const back = 1 + 1.15 * Math.pow(popK - 1, 3) + 0.15 * Math.pow(popK - 1, 2);
             ic.style.opacity = String(clamp(popK * 3, 0, 1));
-            ic.style.transform = scale();
+            ic.style.transform = `scale(${back})`;
           }
         });
       } else if (!reduced && t > 4.3 && t < 4.5) {
@@ -1099,7 +1089,6 @@
         iconEls.forEach((ic) => (ic.style.display = 'none'));
       }
 
-      // 2. Story Scroll Progress
       const scrollDelta = sy - cached.storyTop;
       if (scrollDelta > H * 0.45) {
         heroEl.style.opacity = '0';
@@ -1109,7 +1098,6 @@
         heroEl.style.opacity = String(clamp(1 - scrollDelta / (H * 0.34), 0, 1));
       }
 
-      // Process block reveal
       const procOp = skyDisp > 0.45 ? 0 : clamp((p - 0.045) / 0.03, 0, 1);
       processBox.style.opacity = String(procOp);
       processBox.classList.toggle('live', procOp > 0.5);
@@ -1142,7 +1130,6 @@
         );
       }
 
-      // 3. Compute 12 Card Target Poses
       let allSettled = true;
       if (skyDisp < 0.96) {
         cardsLayer.style.visibility = 'visible';
@@ -1196,13 +1183,12 @@
 
           const el = cardEls[i];
           el.style.opacity = String(cur.op);
-          el.style.transform = 	ranslate3d(px, px, 0) rotate(deg) scale();
+          el.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0) rotate(${cur.rot}deg) scale(${cur.scale})`;
         }
       } else {
         cardsLayer.style.visibility = 'hidden';
       }
 
-      // 4. GPU-Composited Listening-Room Expansion & Device Zoom
       const skyRaw = p < 0.62 ? 0 : clamp((p - 0.62) / 0.12, 0, 1);
       const skyGoal = p >= 0.57 && (allSettled || p > 0.65) ? skyRaw : 0;
       skyDisp += (skyGoal - skyDisp) * (1 - Math.pow(1 - 0.14, dt / 16.67));
@@ -1218,8 +1204,8 @@
         const rad = Math.round(26 * (1 - e));
         skyPanel.style.opacity = String(clamp(skyDisp * 3.5, 0, 1));
         skyPanel.style.borderRadius = rad + 'px';
-        skyPanel.style.transform = 	ranslate3d(0, 0, 0) scale();
-        skyPlate.style.transform = 	ranslate3d(0, 0, 0) scale();
+        skyPanel.style.transform = `translate3d(0, 0, 0) scale(${winScale})`;
+        skyPlate.style.transform = `translate3d(0, 0, 0) scale(${1.12 - 0.12 * e})`;
 
         if (skyDisp > 0.88 && !skyRevealed) {
           skyRevealed = true;
@@ -1243,7 +1229,7 @@
         const devScale = (0.64 + 0.36 * e) * (1 + q * 3.6);
 
         skyDevice.style.transformOrigin = '50% 42%';
-        skyDevice.style.transform = perspective(900px) translate3d(0, px, 0) rotateY(deg) scale();
+        skyDevice.style.transform = `perspective(900px) translate3d(0, ${bob}px, 0) rotateY(${yawDeg}deg) scale(${devScale})`;
 
         const bo = clamp((q - 0.32) / 0.55, 0, 1);
         blackout.style.opacity = String(bo);
@@ -1251,12 +1237,11 @@
 
       updateNavState(sy, p, skyDisp);
 
-      // 5. Horizontal Sideways Manifesto
       const mp = clamp((sy - cached.manifestoTop) / cached.manifestoSpan, 0, 1);
       const startX = mob ? W * 0.08 : W * 0.06;
       const endX = -(cached.trackWidth - W * 0.9);
       const tx = lerp(startX, endX, mp);
-      mTrack.style.transform = 	ranslate3d(px, -50%, 0);
+      mTrack.style.transform = `translate3d(${tx}px, -50%, 0)`;
 
       if (sy + H > cached.manifestoTop + H * 0.1 && sy < cached.manifestoTop + cached.manifestoSpan + H) {
         const triggerX = W * (mob ? 0.92 : 0.86);
@@ -1281,7 +1266,7 @@
               item.animate(
                 [
                   { opacity: 0, transform: 'scale(0) rotate(-14deg)' },
-                  { opacity: 1, transform: scale(1) rotate() }
+                  { opacity: 1, transform: `scale(1) rotate(${rot})` }
                 ],
                 { duration: 460, delay: 90, fill: 'forwards', easing: 'cubic-bezier(0.34,1.56,0.64,1)' }
               );
