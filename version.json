@@ -1,7 +1,7 @@
 {
-  "versionCode": 46,
-  "versionName": "5.9.1",
-  "apkUrl": "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.9.1/app-arm64-v8a-release.apk",
-  "changelog": "- Fixed Quick Picks play/pause button and playlist mini-bar pause icon\n- Fixed Blossom player Cast & Romanized lyrics controls and removed hardcoded branding\n- Preserved SharedPreferences listeners in release builds via ProGuard rules\n- Excluded debug APKs from release publishing and in-app updater selection",
+  "versionCode": 47,
+  "versionName": "5.9.2",
+  "apkUrl": "https://github.com/AbdulTafeem/Veyraq-Releases/releases/download/v5.9.2/app-arm64-v8a-release.apk",
+  "changelog": "- Zero-interrupt background playback with network wake lock and 5-minute read-ahead buffering\n- 120Hz ColorOS 17 UI polish with unified header capsule and high-contrast frosted navigation\n- Faster cold start via R8 Full Mode and complete removal of unused seasonal/cloud clutter",
   "forceUpdate": false
 }
